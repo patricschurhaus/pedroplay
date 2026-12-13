@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Corrida de Meteoritos — Alemãozinho Pedro</title>
+  <!-- Bootstrap Icons via CDN oficial -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <style>
+    :root {
+      /* Paleta GitHub Dark Mode */
+      --gh-bg-canvas: #0d1117;
+      --gh-bg-subtle: #161b22;
+      --gh-bg-elevated: #1c2128;
+      --gh-bg-overlay: #21262d;
+      --gh-border-default: #30363d;
+      --gh-border-muted: #21262d;
+      --gh-text-primary: #e6edf3;
+      --gh-text-secondary: #8b949e;
+      --gh-text-muted: #6e7681;
+
+      /* Cores da Bandeira da Alemanha */
+      --de-black: #000000;
+      --de-red: #dd0000;
+      --de-gold: #ffce00;
+
+      /* Acentos Espaciais */
+      --space-cyan: #38bdf8;
+      --space-orange: #f97316;
+      --space-green: #3fb950;
+      --space-purple: #bc8cff;
+      --space-red: #f85149;
+
+      --font-brand: 'Georgia', 'Times New Roman', Times, serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--gh-bg-canvas);
+      color: var(--gh-text-primary);
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      touch-action: none !important;
+      overscroll-behavior: none;
+    }
+
+    /* ==========================================================================
+       1. Top Bar Mobile-First Minimalista
+       ========================================================================== */
+    .top-bar {
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gh-border-default);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 40;
+      flex-shrink: 0;
+      height: 52px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .brand-link:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: var(--font-brand);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gh-text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--de-gold);
+    }
+
+    @media (max-width: 440px) {
+      .brand-title {
+        display: none;
+      }
+    }
+
+    .hud-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gh-text-primary);
+      white-space: nowrap;
+    }
+
+    .hud-pill i {
+      font-size: 0.95rem;
+    }
+
+    .hud-score i {
+      color: var(--de-gold);
+    }
+
+    .hud-score-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--de-gold);
+    }
+
+    .hud-lives {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .hud-lives i {
+      font-size: 0.92rem;
+      color: var(--de-red);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hud-lives i.lost {
+      color: var(--gh-text-muted);
+      opacity: 0.35;
+      transform: scale(0.85);
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--gh-text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.35rem;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover,
+    .icon-btn:focus-visible {
+      color: var(--de-gold);
+      background-color: var(--gh-bg-elevated);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       2. Área Principal do Jogo (Canvas Fullscreen Mobile-First)
+       ========================================================================== */
+    .game-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--gh-bg-canvas);
+      touch-action: none !important;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none !important;
+    }
+
+    /* Barra de Superpoderes Ativos (Flutuante e Discreta no Topo do Canvas) */
+    .active-powers-bar {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 15;
+      pointer-events: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 92%;
+      max-width: 520px;
+    }
+
+    .power-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(22, 27, 34, 0.88);
+      border: 1px solid var(--gh-border-default);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--gh-text-primary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.2s ease;
+    }
+
+    .power-badge.turbo {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    .power-badge.shield {
+      border-color: var(--space-cyan);
+      color: var(--space-cyan);
+    }
+
+    .power-badge.double {
+      border-color: var(--space-purple);
+      color: var(--space-purple);
+    }
+
+    .power-badge.slow {
+      border-color: var(--space-green);
+      color: var(--space-green);
+    }
+
+    .power-timer {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Tag de Nível Discreta no Canto Superior Esquerdo */
+    .level-chip {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 12;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 27, 34, 0.78);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gh-text-secondary);
+    }
+
+    .level-chip strong {
+      color: var(--gh-text-primary);
+    }
+
+    /* Botões de Toque Esquerda / Direita (Opcional e Ultra-Discreto) */
+    .touch-controls {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 14;
+    }
+
+    .touch-controls.hidden {
+      display: none;
+    }
+
+    .touch-btn {
+      pointer-events: auto;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(22, 27, 34, 0.55);
+      border: 1.5px solid rgba(230, 237, 243, 0.22);
+      color: rgba(230, 237, 243, 0.85);
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .touch-btn:active,
+    .touch-btn.pressed {
+      transform: scale(0.92);
+      border-color: var(--de-gold);
+      background: rgba(255, 206, 0, 0.18);
+      color: var(--de-gold);
+    }
+
+    /* ==========================================================================
+       3. Overlays (Tela Inicial & Fim de Jogo)
+       ========================================================================== */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 17, 23, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92%;
+      overflow-y: auto;
+      background-color: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-subtitle {
+      font-family: var(--font-brand);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--de-red);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-family: var(--font-brand);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gh-text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-title span {
+      color: var(--de-gold);
+    }
+
+    .de-divider {
+      width: 84px;
+      height: 3px;
+      border-radius: 2px;
+      margin: 0 auto 14px;
+      background: linear-gradient(
+        90deg,
+        var(--de-black) 0%,
+        var(--de-black) 33.33%,
+        var(--de-red) 33.33%,
+        var(--de-red) 66.66%,
+        var(--de-gold) 66.66%,
+        var(--de-gold) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--gh-text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .rules-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .rule-box {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--gh-text-primary);
+    }
+
+    .rule-box i {
+      color: var(--de-gold);
+      font-size: 1rem;
+    }
+
+    .rule-box strong {
+      color: var(--de-gold);
+      font-family: var(--font-mono);
+    }
+
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gh-text-secondary);
+      text-align: left;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .level-btn {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--gh-text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .level-btn:last-child {
+      grid-column: span 2;
+    }
+
+    .level-btn:hover {
+      border-color: var(--de-gold);
+      color: var(--gh-text-primary);
+      background-color: var(--gh-bg-elevated);
+    }
+
+    .level-btn.active {
+      background-color: var(--gh-bg-elevated);
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+      box-shadow: 0 0 0 1px rgba(255, 206, 0, 0.3);
+    }
+
+    .level-btn.extreme.active {
+      border-color: var(--de-red);
+      color: #ff7b72;
+      box-shadow: 0 0 0 1px rgba(221, 0, 0, 0.35);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--de-gold);
+      background: linear-gradient(180deg, #ffce00 0%, #e0b400 100%);
+      color: #0d1117;
+      font-family: var(--font-brand);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--gh-border-default);
+      background-color: var(--gh-bg-overlay);
+      color: var(--gh-text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    /* Estatísticas do Fim de Jogo */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--gh-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gh-text-primary);
+    }
+
+    .stat-value.gold {
+      color: var(--de-gold);
+    }
+
+    .record-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 206, 0, 0.14);
+      border: 1px solid var(--de-gold);
+      color: var(--de-gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .record-banner.hidden {
+      display: none;
+    }
+
+    /* ==========================================================================
+       4. Menu Sanduíche Lateral (Drawer Mobile-First)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 295px;
+      max-width: 86vw;
+      height: 100%;
+      background-color: var(--gh-bg-subtle);
+      border-left: 1px solid var(--gh-border-default);
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--gh-border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: var(--font-brand);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gh-text-primary);
+    }
+
+    .drawer-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-option-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gh-border-default);
+      background-color: var(--gh-bg-canvas);
+      color: var(--gh-text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .drawer-option-btn:hover {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    .drawer-option-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .drawer-option-left i {
+      font-size: 1rem;
+      color: var(--gh-text-secondary);
+    }
+
+    .drawer-option-btn:hover .drawer-option-left i {
+      color: var(--de-gold);
+    }
+
+    .toggle-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gh-bg-overlay);
+      color: var(--gh-text-secondary);
+      border: 1px solid var(--gh-border-default);
+    }
+
+    .toggle-pill.on {
+      background: rgba(63, 185, 80, 0.16);
+      border-color: var(--space-green);
+      color: var(--space-green);
+    }
+
+    .power-legend {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--gh-text-secondary);
+    }
+
+    .power-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .power-legend-row i {
+      font-size: 0.95rem;
+      width: 18px;
+      text-align: center;
+    }
+
+    .power-legend-row strong {
+      color: var(--gh-text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Minimalista -->
+  <header class="top-bar">
+    <a href="index.html" class="brand-link" title="Voltar para a Central PedroPlay">
+      <img
+        src="https://raw.githubusercontent.com/patricschurhaus/pedroplay/main/img/logo.png"
+        onerror="this.onerror=null;this.src='img/logo.png';"
+        alt="Logo Alemãozinho Pedro"
+        class="brand-logo"
+      />
+      <span class="brand-title">Corrida <span>Espacial</span></span>
+    </a>
+
+    <div class="hud-center">
+      <div class="hud-pill hud-score" title="Pontuação atual">
+        <i class="bi bi-trophy-fill"></i>
+        <span class="hud-score-val" id="hudScore">0</span>
+      </div>
+      <div class="hud-lives" id="hudLives" aria-label="Vidas restantes"></div>
+    </div>
+
+    <div class="hud-right">
+      <button class="icon-btn" id="pauseBtn" title="Pausar ou continuar" aria-label="Pausar">
+        <i class="bi bi-pause-fill" id="pauseIcon"></i>
+      </button>
+      <button class="icon-btn" id="menuBtn" title="Abrir menu" aria-label="Menu">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Palco Principal do Jogo -->
+  <main class="game-stage" id="gameStage">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Chip Discreto de Nível -->
+    <div class="level-chip" id="levelChip">
+      <i class="bi bi-speedometer2"></i>
+      <strong id="levelChipText">Fácil</strong>
+    </div>
+
+    <!-- Barra de Superpoderes Ativos -->
+    <div class="active-powers-bar" id="activePowersBar"></div>
+
+    <!-- Botões de Toque Laterais (Esquerda / Direita) -->
+    <div class="touch-controls" id="touchControls">
+      <button class="touch-btn" id="btnLeft" aria-label="Mover para esquerda">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button class="touch-btn" id="btnRight" aria-label="Mover para direita">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Overlay Inicial -->
+    <div class="overlay" id="startOverlay">
+      <div class="modal-card">
+        <p class="modal-subtitle">Alemãozinho Pedro</p>
+        <h1 class="modal-title">Corrida de <span>Meteoritos</span></h1>
+        <div class="de-divider"></div>
+        <p class="modal-desc">
+          Guie seu meteorito cometa pelo espaço, passe pelos meteoritos grandes e pequenos para somar pontos e pegue superpoderes!
+        </p>
+
+        <div class="rules-strip">
+          <div class="rule-box">
+            <i class="bi bi-circle-fill"></i>
+            <span>Grande: <strong>+5 pts</strong></span>
+          </div>
+          <div class="rule-box">
+            <i class="bi bi-dot" style="font-size: 1.5rem;"></i>
+            <span>Pequeno: <strong>+3 pts</strong></span>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <i class="bi bi-sliders"></i>
+          <span>Escolha o Nível</span>
+        </div>
+        <div class="level-grid" id="startLevelGrid"></div>
+
+        <button class="primary-btn" id="startGameBtn">
+          <i class="bi bi-play-fill"></i>
+          <span>Iniciar Corrida</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Overlay de Pausa -->
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="modal-card">
+        <p class="modal-subtitle">Jogo Pausado</p>
+        <h2 class="modal-title">Descanso <span>Espacial</span></h2>
+        <div class="de-divider"></div>
+        <p class="modal-desc">Respire fundo! Quando quiser continuar voando pelo espaço, aperte o botão abaixo.</p>
+        <button class="primary-btn" id="resumeGameBtn">
+          <i class="bi bi-play-fill"></i>
+          <span>Continuar</span>
+        </button>
+        <button class="secondary-btn" id="pauseRestartBtn">
+          <i class="bi bi-arrow-clockwise"></i>
+          <span>Recomeçar Partida</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Overlay de Fim de Jogo -->
+    <div class="overlay hidden" id="gameOverOverlay">
+      <div class="modal-card">
+        <p class="modal-subtitle">Fim da Corrida</p>
+        <h2 class="modal-title">Boa <span>Jogada!</span></h2>
+        <div class="de-divider"></div>
+
+        <div class="record-banner hidden" id="newRecordBanner">
+          <i class="bi bi-award-fill"></i>
+          <span>Novo Recorde do PedroPlay!</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Pontos</div>
+            <div class="stat-value gold" id="finalScore">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Recorde</div>
+            <div class="stat-value" id="finalBest">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Grandes (+5)</div>
+            <div class="stat-value" id="finalBig">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pequenos (+3)</div>
+            <div class="stat-value" id="finalSmall">0</div>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <i class="bi bi-sliders"></i>
+          <span>Trocar Nível</span>
+        </div>
+        <div class="level-grid" id="overLevelGrid"></div>
+
+        <button class="primary-btn" id="playAgainBtn">
+          <i class="bi bi-arrow-clockwise"></i>
+          <span>Jogar de Novo</span>
+        </button>
+        <a href="index.html" class="secondary-btn">
+          <i class="bi bi-grid-fill"></i>
+          <span>Voltar ao PedroPlay</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Menu Sanduíche Lateral -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu do jogo">
+    <div class="drawer-header">
+      <span class="drawer-title">Opções do Jogo</span>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Fechar menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <div class="section-label">
+          <i class="bi bi-sliders"></i>
+          <span>Nível de Dificuldade</span>
+        </div>
+        <div class="level-grid" id="drawerLevelGrid" style="margin-bottom: 0;"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">
+          <i class="bi bi-gear"></i>
+          <span>Controles &amp; Som</span>
+        </div>
+
+        <button class="drawer-option-btn" id="toggleSoundBtn">
+          <span class="drawer-option-left">
+            <i class="bi bi-volume-up-fill" id="soundIcon"></i>
+            <span>Efeitos Sonoros</span>
+          </span>
+          <span class="toggle-pill on" id="soundPill">LIGADO</span>
+        </button>
+
+        <button class="drawer-option-btn" id="toggleButtonsBtn">
+          <span class="drawer-option-left">
+            <i class="bi bi-dpad-fill"></i>
+            <span>Botões na Tela</span>
+          </span>
+          <span class="toggle-pill on" id="buttonsPill">LIGADO</span>
+        </button>
+
+        <button class="drawer-option-btn" id="drawerRestartBtn">
+          <span class="drawer-option-left">
+            <i class="bi bi-arrow-clockwise"></i>
+            <span>Recomeçar Corrida</span>
+          </span>
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">
+          <i class="bi bi-lightning-charge-fill"></i>
+          <span>Superpoderes no Espaço</span>
+        </div>
+        <div class="power-legend">
+          <div class="power-legend-row">
+            <i class="bi bi-lightning-charge-fill" style="color: var(--de-gold);"></i>
+            <span><strong>Turbo:</strong> Voa super rápido e invencível!</span>
+          </div>
+          <div class="power-legend-row">
+            <i class="bi bi-shield-fill-check" style="color: var(--space-cyan);"></i>
+            <span><strong>Escudo:</strong> Protege de uma batida.</span>
+          </div>
+          <div class="power-legend-row">
+            <i class="bi bi-stars" style="color: var(--space-purple);"></i>
+            <span><strong>Pontos 2x:</strong> Grande +10, Pequeno +6!</span>
+          </div>
+          <div class="power-legend-row">
+            <i class="bi bi-snow" style="color: var(--space-green);"></i>
+            <span><strong>Câmera Lenta:</strong> Deixa tudo mais calmo.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section" style="margin-top: auto;">
+        <a href="index.html" class="drawer-option-btn">
+          <span class="drawer-option-left">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Voltar para o PedroPlay</span>
+          </span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    /* ==========================================================================
+       1. Configurações dos 5 Níveis pedidos pelo Pedro
+       ========================================================================== */
+    const LEVELS = [
+      {
+        id: 'muito_facil',
+        name: 'Muito Fácil',
+        icon: 'bi-emoji-smile',
+        lives: 5,
+        baseSpeed: 165,
+        maxSpeed: 245,
+        spawnInterval: 1.25,
+        minSpawnInterval: 0.85,
+        powerInterval: 7.5,
+        bigChance: 0.42,
+        extreme: false
+      },
+      {
+        id: 'facil',
+        name: 'Fácil',
+        icon: 'bi-star',
+        lives: 4,
+        baseSpeed: 230,
+        maxSpeed: 330,
+        spawnInterval: 0.96,
+        minSpawnInterval: 0.62,
+        powerInterval: 8.5,
+        bigChance: 0.46,
+        extreme: false
+      },
+      {
+        id: 'dificil',
+        name: 'Difícil',
+        icon: 'bi-fire',
+        lives: 3,
+        baseSpeed: 315,
+        maxSpeed: 450,
+        spawnInterval: 0.72,
+        minSpawnInterval: 0.44,
+        powerInterval: 9.5,
+        bigChance: 0.5,
+        extreme: false
+      },
+      {
+        id: 'bem_dificil',
+        name: 'Bem Difícil',
+        icon: 'bi-lightning-fill',
+        lives: 3,
+        baseSpeed: 400,
+        maxSpeed: 570,
+        spawnInterval: 0.54,
+        minSpawnInterval: 0.31,
+        powerInterval: 10.5,
+        bigChance: 0.54,
+        extreme: false
+      },
+      {
+        id: 'quase_impossivel',
+        name: 'Quase Impossível',
+        icon: 'bi-exclamation-diamond-fill',
+        lives: 2,
+        baseSpeed: 505,
+        maxSpeed: 710,
+        spawnInterval: 0.39,
+        minSpawnInterval: 0.21,
+        powerInterval: 11.5,
+        bigChance: 0.58,
+        extreme: true
+      }
+    ];
+
+    const POWER_TYPES = [
+      { id: 'turbo', name: 'Turbo', color: '#ffce00', duration: 5.5, symbol: 'T' },
+      { id: 'shield', name: 'Escudo', color: '#38bdf8', duration: 9.0, symbol: 'E' },
+      { id: 'double', name: 'Pontos 2x', color: '#bc8cff', duration: 7.5, symbol: '2x' },
+      { id: 'slow', name: 'Câmera Lenta', color: '#3fb950', duration: 6.0, symbol: 'L' }
+    ];
+
+    /* ==========================================================================
+       2. Sintetizador Web Audio API (Sem arquivos externos)
+       ========================================================================== */
+    class SpaceAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = localStorage.getItem('space_sound_muted') === 'true';
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        localStorage.setItem('space_sound_muted', String(this.muted));
+        return this.muted;
+      }
+
+      playTone(freqStart, freqEnd, duration, type = 'sine', volume = 0.06, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, now);
+        if (freqEnd !== freqStart) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+        }
+        gain.gain.setValueAtTime(volume, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      passMeteorite(isBig) {
+        if (isBig) {
+          this.playTone(523.25, 659.25, 0.11, 'triangle', 0.055, 0);
+          this.playTone(783.99, 880, 0.09, 'sine', 0.04, 0.05);
+        } else {
+          this.playTone(440, 587.33, 0.09, 'sine', 0.045, 0);
+        }
+      }
+
+      powerUp(type) {
+        if (type === 'turbo') {
+          this.playTone(320, 960, 0.25, 'sawtooth', 0.045, 0);
+          this.playTone(640, 1280, 0.22, 'triangle', 0.05, 0.08);
+        } else if (type === 'shield') {
+          this.playTone(440, 660, 0.14, 'sine', 0.06, 0);
+          this.playTone(660, 880, 0.18, 'sine', 0.06, 0.08);
+        } else if (type === 'double') {
+          this.playTone(523.25, 523.25, 0.08, 'triangle', 0.06, 0);
+          this.playTone(659.25, 659.25, 0.08, 'triangle', 0.06, 0.07);
+          this.playTone(1046.5, 1046.5, 0.16, 'triangle', 0.06, 0.14);
+        } else {
+          this.playTone(620, 310, 0.26, 'sine', 0.055, 0);
+        }
+      }
+
+      shieldBlock() {
+        this.playTone(720, 360, 0.18, 'triangle', 0.07, 0);
+        this.playTone(900, 540, 0.14, 'sine', 0.05, 0.04);
+      }
+
+      hit() {
+        this.playTone(190, 68, 0.28, 'sawtooth', 0.075, 0);
+        this.playTone(130, 55, 0.24, 'triangle', 0.07, 0.04);
+      }
+
+      gameOver(isRecord) {
+        if (isRecord) {
+          this.playTone(523.25, 523.25, 0.11, 'triangle', 0.06, 0);
+          this.playTone(659.25, 659.25, 0.11, 'triangle', 0.06, 0.1);
+          this.playTone(783.99, 783.99, 0.12, 'triangle', 0.06, 0.2);
+          this.playTone(1046.5, 1046.5, 0.3, 'triangle', 0.07, 0.3);
+        } else {
+          this.playTone(392, 330, 0.16, 'triangle', 0.055, 0);
+          this.playTone(330, 246.94, 0.28, 'triangle', 0.055, 0.14);
+        }
+      }
+    }
+
+    /* ==========================================================================
+       3. Motor do Jogo — Corrida de Meteoritos
+       ========================================================================== */
+    class SpaceMeteoriteGame {
+      constructor() {
+        this.canvas = document.getElementById('gameCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.stage = document.getElementById('gameStage');
+        this.audio = new SpaceAudioEngine();
+
+        // Estado persistido
+        const savedLevelId = localStorage.getItem('pedroplay_space_level') || 'facil';
+        this.currentLevel = LEVELS.find((l) => l.id === savedLevelId) || LEVELS[1];
+        this.highScore = parseInt(localStorage.getItem('pedroplay_space_highscore') || '0', 10) || 0;
+        this.showTouchButtons = localStorage.getItem('pedroplay_space_touch_btns') !== 'false';
+
+        // Estado da partida
+        this.state = 'start'; // 'start' | 'playing' | 'paused' | 'gameover'
+        this.score = 0;
+        this.bigPassed = 0;
+        this.smallPassed = 0;
+        this.lives = this.currentLevel.lives;
+        this.elapsedTime = 0;
+        this.spawnTimer = 0.7;
+        this.powerTimer = 4.5;
+        this.shakeTimer = 0;
+        this.invulnTimer = 0;
+
+        // Superpoderes ativos (segundos restantes)
+        this.powers = {
+          turbo: 0,
+          shield: 0,
+          double: 0,
+          slow: 0
+        };
+
+        // Dimensões lógicas
+        this.width = 400;
+        this.height = 700;
+
+        // Jogador (Meteorito Cometa do Pedro)
+        this.player = {
+          x: 200,
+          y: 560,
+          targetX: null,
+          radius: 22,
+          vx: 0,
+          angle: 0,
+          vertices: this.generateRockVertices(10, 0.84, 1.14)
+        };
+
+        // Entidades
+        this.stars = [];
+        this.meteorites = [];
+        this.powerUps = [];
+        this.particles = [];
+        this.floatingTexts = [];
+
+        // Controles
+        this.keys = { left: false, right: false };
+        this.touchInput = { left: false, right: false, dragging: false };
+
+        // Elementos DOM
+        this.hudScore = document.getElementById('hudScore');
+        this.hudLives = document.getElementById('hudLives');
+        this.levelChipText = document.getElementById('levelChipText');
+        this.activePowersBar = document.getElementById('activePowersBar');
+        this.touchControls = document.getElementById('touchControls');
+        this.startOverlay = document.getElementById('startOverlay');
+        this.pauseOverlay = document.getElementById('pauseOverlay');
+        this.gameOverOverlay = document.getElementById('gameOverOverlay');
+        this.pauseIcon = document.getElementById('pauseIcon');
+        this.drawer = document.getElementById('drawer');
+        this.drawerBackdrop = document.getElementById('drawerBackdrop');
+
+        this.lastFrameTime = performance.now();
+        this.buildLevelButtons();
+        this.bindEvents();
+        this.syncUI();
+        this.resize();
+        this.initStars();
+
+        requestAnimationFrame((t) => this.loop(t));
+      }
+
+      generateRockVertices(sides, minR, maxR) {
+        const verts = [];
+        for (let i = 0; i < sides; i++) {
+          const angle = (Math.PI * 2 * i) / sides;
+          const r = minR + Math.random() * (maxR - minR);
+          verts.push({ angle, r });
+        }
+        return verts;
+      }
+
+      buildLevelButtons() {
+        const containers = [
+          document.getElementById('startLevelGrid'),
+          document.getElementById('overLevelGrid'),
+          document.getElementById('drawerLevelGrid')
+        ];
+
+        containers.forEach((container) => {
+          if (!container) return;
+          container.innerHTML = '';
+          LEVELS.forEach((lvl) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'level-btn' + (lvl.extreme ? ' extreme' : '');
+            btn.dataset.levelId = lvl.id;
+            btn.innerHTML = `<i class="bi ${lvl.icon}"></i><span>${lvl.name}</span>`;
+            btn.addEventListener('click', () => {
+              this.setLevel(lvl.id);
+              if (this.state === 'playing' || this.state === 'paused') {
+                this.closeDrawer();
+                this.startGame();
+              }
+            });
+            container.appendChild(btn);
+          });
+        });
+      }
+
+      setLevel(levelId) {
+        const found = LEVELS.find((l) => l.id === levelId);
+        if (!found) return;
+        this.currentLevel = found;
+        localStorage.setItem('pedroplay_space_level', found.id);
+        this.syncUI();
+      }
+
+      syncUI() {
+        // Atualiza botões de nível ativos
+        document.querySelectorAll('.level-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.levelId === this.currentLevel.id);
+        });
+
+        this.levelChipText.textContent = this.currentLevel.name;
+        this.hudScore.textContent = this.score.toLocaleString('pt-BR');
+        this.renderLives();
+
+        // Som
+        const soundPill = document.getElementById('soundPill');
+        const soundIcon = document.getElementById('soundIcon');
+        if (this.audio.muted) {
+          soundPill.textContent = 'MUDO';
+          soundPill.classList.remove('on');
+          soundIcon.className = 'bi bi-volume-mute-fill';
+        } else {
+          soundPill.textContent = 'LIGADO';
+          soundPill.classList.add('on');
+          soundIcon.className = 'bi bi-volume-up-fill';
+        }
+
+        // Botões na tela
+        const buttonsPill = document.getElementById('buttonsPill');
+        if (this.showTouchButtons) {
+          buttonsPill.textContent = 'LIGADO';
+          buttonsPill.classList.add('on');
+          this.touchControls.classList.remove('hidden');
+        } else {
+          buttonsPill.textContent = 'OCULTO';
+          buttonsPill.classList.remove('on');
+          this.touchControls.classList.add('hidden');
+        }
+      }
+
+      renderLives() {
+        const maxLives = this.currentLevel.lives;
+        let html = '';
+        for (let i = 0; i < maxLives; i++) {
+          const lost = i >= this.lives ? ' lost' : '';
+          html += `<i class="bi bi-heart-fill${lost}"></i>`;
+        }
+        this.hudLives.innerHTML = html;
+      }
+
+      renderActivePowers() {
+        let html = '';
+        const list = [
+          { key: 'turbo', label: 'Turbo', icon: 'bi-lightning-charge-fill', cls: 'turbo' },
+          { key: 'shield', label: 'Escudo', icon: 'bi-shield-fill-check', cls: 'shield' },
+          { key: 'double', label: '2x Pontos', icon: 'bi-stars', cls: 'double' },
+          { key: 'slow', label: 'Lento', icon: 'bi-snow', cls: 'slow' }
+        ];
+        list.forEach((p) => {
+          if (this.powers[p.key] > 0) {
+            const sec = Math.ceil(this.powers[p.key]);
+            html += `
+              <div class="power-badge ${p.cls}">
+                <i class="bi ${p.icon}"></i>
+                <span>${p.label}</span>
+                <span class="power-timer">${sec}s</span>
+              </div>
+            `;
+          }
+        });
+        this.activePowersBar.innerHTML = html;
+      }
+
+      resize() {
+        const rect = this.stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = Math.max(300, rect.width);
+        this.height = Math.max(360, rect.height);
+        this.canvas.width = Math.floor(this.width * dpr);
+        this.canvas.height = Math.floor(this.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        this.player.radius = Math.max(18, Math.min(25, this.width * 0.048));
+        this.player.y = this.height - Math.max(92, this.height * 0.17);
+        if (this.player.x === 0 || this.player.x > this.width) {
+          this.player.x = this.width / 2;
+        }
+        this.player.x = Math.max(this.player.radius + 10, Math.min(this.width - this.player.radius - 10, this.player.x));
+      }
+
+      initStars() {
+        this.stars = [];
+        const count = 85;
+        for (let i = 0; i < count; i++) {
+          this.stars.push({
+            x: Math.random() * this.width,
+            y: Math.random() * this.height,
+            size: 0.8 + Math.random() * 2.1,
+            speed: 35 + Math.random() * 140,
+            alpha: 0.25 + Math.random() * 0.7
+          });
+        }
+      }
+
+      startGame() {
+        this.audio.init();
+        this.state = 'playing';
+        this.score = 0;
+        this.bigPassed = 0;
+        this.smallPassed = 0;
+        this.lives = this.currentLevel.lives;
+        this.elapsedTime = 0;
+        this.spawnTimer = 0.6;
+        this.powerTimer = Math.max(4.0, this.currentLevel.powerInterval * 0.65);
+        this.shakeTimer = 0;
+        this.invulnTimer = 0;
+        this.powers = { turbo: 0, shield: 0, double: 0, slow: 0 };
+
+        this.meteorites = [];
+        this.powerUps = [];
+        this.particles = [];
+        this.floatingTexts = [];
+
+        this.player.x = this.width / 2;
+        this.player.targetX = null;
+        this.player.vx = 0;
+
+        this.startOverlay.classList.add('hidden');
+        this.pauseOverlay.classList.add('hidden');
+        this.gameOverOverlay.classList.add('hidden');
+        this.pauseIcon.className = 'bi bi-pause-fill';
+        this.syncUI();
+        this.renderActivePowers();
+      }
+
+      togglePause() {
+        if (this.state === 'playing') {
+          this.state = 'paused';
+          this.pauseOverlay.classList.remove('hidden');
+          this.pauseIcon.className = 'bi bi-play-fill';
+        } else if (this.state === 'paused') {
+          this.state = 'playing';
+          this.pauseOverlay.classList.add('hidden');
+          this.pauseIcon.className = 'bi bi-pause-fill';
+          this.lastFrameTime = performance.now();
+        }
+      }
+
+      openDrawer() {
+        if (this.state === 'playing') {
+          this.state = 'paused';
+          this.pauseIcon.className = 'bi bi-play-fill';
+        }
+        this.drawer.classList.add('open');
+        this.drawerBackdrop.classList.add('open');
+      }
+
+      closeDrawer() {
+        this.drawer.classList.remove('open');
+        this.drawerBackdrop.classList.remove('open');
+        if (this.state === 'paused' && this.pauseOverlay.classList.contains('hidden')) {
+          this.state = 'playing';
+          this.pauseIcon.className = 'bi bi-pause-fill';
+          this.lastFrameTime = performance.now();
+        }
+      }
+
+      endGame() {
+        this.state = 'gameover';
+        const isRecord = this.score > this.highScore && this.score > 0;
+        if (isRecord) {
+          this.highScore = this.score;
+          localStorage.setItem('pedroplay_space_highscore', String(this.highScore));
+        }
+
+        this.audio.gameOver(isRecord);
+
+        document.getElementById('finalScore').textContent = this.score.toLocaleString('pt-BR');
+        document.getElementById('finalBest').textContent = this.highScore.toLocaleString('pt-BR');
+        document.getElementById('finalBig').textContent = String(this.bigPassed);
+        document.getElementById('finalSmall').textContent = String(this.smallPassed);
+        document.getElementById('newRecordBanner').classList.toggle('hidden', !isRecord);
+
+        this.gameOverOverlay.classList.remove('hidden');
+      }
+
+      bindEvents() {
+        window.addEventListener('resize', () => this.resize());
+
+        // Teclado
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+            this.keys.left = true;
+            this.player.targetX = null;
+          } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+            this.keys.right = true;
+            this.player.targetX = null;
+          } else if (e.key === ' ' || e.key === 'Enter') {
+            if (this.state === 'start' || this.state === 'gameover') {
+              e.preventDefault();
+              this.startGame();
+            }
+          } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+            if (this.drawer.classList.contains('open')) {
+              this.closeDrawer();
+            } else if (this.state === 'playing' || this.state === 'paused') {
+              this.togglePause();
+            }
+          }
+        });
+
+        window.addEventListener('keyup', (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') this.keys.left = false;
+          if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') this.keys.right = false;
+        });
+
+        // Arraste direto no canvas (Toque + Mouse)
+        const handlePointer = (clientX) => {
+          if (this.state !== 'playing') return;
+          const rect = this.canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          this.player.targetX = Math.max(
+            this.player.radius + 10,
+            Math.min(this.width - this.player.radius - 10, x)
+          );
+        };
+
+        this.canvas.addEventListener('pointerdown', (e) => {
+          this.audio.init();
+          this.touchInput.dragging = true;
+          handlePointer(e.clientX);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!this.touchInput.dragging) return;
+          handlePointer(e.clientX);
+        });
+
+        window.addEventListener('pointerup', () => {
+          this.touchInput.dragging = false;
+        });
+
+        window.addEventListener('pointercancel', () => {
+          this.touchInput.dragging = false;
+        });
+
+        // Botões laterais de toque
+        const bindHoldBtn = (el, side) => {
+          const start = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            this.audio.init();
+            this.touchInput[side] = true;
+            this.player.targetX = null;
+            el.classList.add('pressed');
+          };
+          const end = (e) => {
+            if (e) e.preventDefault();
+            this.touchInput[side] = false;
+            el.classList.remove('pressed');
+          };
+          el.addEventListener('pointerdown', start);
+          el.addEventListener('pointerup', end);
+          el.addEventListener('pointerleave', end);
+          el.addEventListener('pointercancel', end);
+        };
+
+        bindHoldBtn(document.getElementById('btnLeft'), 'left');
+        bindHoldBtn(document.getElementById('btnRight'), 'right');
+
+        // Botões de UI
+        document.getElementById('startGameBtn').addEventListener('click', () => this.startGame());
+        document.getElementById('playAgainBtn').addEventListener('click', () => this.startGame());
+        document.getElementById('resumeGameBtn').addEventListener('click', () => this.togglePause());
+        document.getElementById('pauseRestartBtn').addEventListener('click', () => this.startGame());
+        document.getElementById('pauseBtn').addEventListener('click', () => this.togglePause());
+        document.getElementById('menuBtn').addEventListener('click', () => this.openDrawer());
+        document.getElementById('closeDrawerBtn').addEventListener('click', () => this.closeDrawer());
+        this.drawerBackdrop.addEventListener('click', () => this.closeDrawer());
+
+        document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+          this.audio.toggleMute();
+          this.syncUI();
+        });
+
+        document.getElementById('toggleButtonsBtn').addEventListener('click', () => {
+          this.showTouchButtons = !this.showTouchButtons;
+          localStorage.setItem('pedroplay_space_touch_btns', String(this.showTouchButtons));
+          this.syncUI();
+        });
+
+        document.getElementById('drawerRestartBtn').addEventListener('click', () => {
+          this.closeDrawer();
+          this.startGame();
+        });
+      }
+
+      spawnMeteorite() {
+        const isBig = Math.random() < this.currentLevel.bigChance;
+        // Variedade de tamanhos dentro de Grande e Pequeno conforme pedido pelo Pedro
+        const scaleFactor = Math.min(1.15, Math.max(0.82, this.width / 460));
+        const radius = isBig
+          ? (31 + Math.random() * 14) * scaleFactor
+          : (14 + Math.random() * 9) * scaleFactor;
+
+        const margin = radius + 16;
+        let x = margin + Math.random() * Math.max(20, this.width - margin * 2);
+
+        // Evita sobreposição impossível logo no topo
+        for (let tries = 0; tries < 4; tries++) {
+          const tooClose = this.meteorites.some(
+            (m) => m.y < 140 && Math.abs(m.x - x) < m.radius + radius + 34
+          );
+          if (!tooClose) break;
+          x = margin + Math.random() * Math.max(20, this.width - margin * 2);
+        }
+
+        const progress = Math.min(1, this.elapsedTime / 75);
+        const speedBase =
+          this.currentLevel.baseSpeed +
+          (this.currentLevel.maxSpeed - this.currentLevel.baseSpeed) * progress;
+
+        // Meteoritos pequenos são um pouco mais rápidos e ágeis; grandes são imponentes
+        const speedMult = isBig ? 0.88 + Math.random() * 0.22 : 1.05 + Math.random() * 0.26;
+        const palette = isBig
+          ? ['#8b5e3c', '#7c5338', '#6b4c3b', '#935a38']
+          : ['#64748b', '#78716c', '#71717a', '#8c7a6b'];
+        const fillColor = palette[Math.floor(Math.random() * palette.length)];
+
+        // Crateras internas decorativas
+        const craterCount = isBig ? 3 : 1;
+        const craters = [];
+        for (let i = 0; i < craterCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = radius * (0.2 + Math.random() * 0.35);
+          craters.push({
+            ox: Math.cos(ang) * dist,
+            oy: Math.sin(ang) * dist,
+            r: radius * (0.14 + Math.random() * 0.14)
+          });
+        }
+
+        this.meteorites.push({
+          x,
+          y: -radius - 20,
+          radius,
+          isBig,
+          points: isBig ? 5 : 3,
+          speed: speedBase * speedMult,
+          driftX: (Math.random() - 0.5) * (this.currentLevel.extreme ? 58 : 26),
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * (isBig ? 1.5 : 3.2),
+          fillColor,
+          craters,
+          vertices: this.generateRockVertices(isBig ? 11 : 8, 0.8, 1.15),
+          scored: false
+        });
+      }
+
+      spawnPowerUp() {
+        const type = POWER_TYPES[Math.floor(Math.random() * POWER_TYPES.length)];
+        const radius = 21;
+        const margin = radius + 24;
+        const x = margin + Math.random() * Math.max(20, this.width - margin * 2);
+
+        this.powerUps.push({
+          x,
+          y: -30,
+          radius,
+          type: type.id,
+          name: type.name,
+          color: type.color,
+          duration: type.duration,
+          symbol: type.symbol,
+          speed: 170 + Math.random() * 55,
+          pulse: 0
+        });
+      }
+
+      addParticles(x, y, color, count, speedScale = 1) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (40 + Math.random() * 160) * speedScale;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 2 + Math.random() * 3.5,
+            color,
+            life: 0.35 + Math.random() * 0.4,
+            maxLife: 0.75
+          });
+        }
+      }
+
+      addFloatingText(x, y, text, color) {
+        this.floatingTexts.push({
+          x,
+          y,
+          text,
+          color,
+          life: 0.95,
+          maxLife: 0.95
+        });
+      }
+
+      update(dt) {
+        // Estrelas de fundo sempre se movem suavemente
+        const starSpeedMult =
+          this.state === 'playing'
+            ? (this.powers.turbo > 0 ? 3.2 : this.powers.slow > 0 ? 0.45 : 1.0)
+            : 0.35;
+
+        for (const s of this.stars) {
+          s.y += s.speed * starSpeedMult * dt;
+          if (s.y > this.height + 4) {
+            s.y = -4;
+            s.x = Math.random() * this.width;
+          }
+        }
+
+        if (this.state !== 'playing') return;
+
+        this.elapsedTime += dt;
+        if (this.shakeTimer > 0) this.shakeTimer = Math.max(0, this.shakeTimer - dt);
+        if (this.invulnTimer > 0) this.invulnTimer = Math.max(0, this.invulnTimer - dt);
+
+        // Atualiza temporizadores dos superpoderes
+        let powersChanged = false;
+        for (const key of Object.keys(this.powers)) {
+          if (this.powers[key] > 0) {
+            const prevSec = Math.ceil(this.powers[key]);
+            this.powers[key] = Math.max(0, this.powers[key] - dt);
+            if (Math.ceil(this.powers[key]) !== prevSec) {
+              powersChanged = true;
+            }
+          }
+        }
+        if (powersChanged) this.renderActivePowers();
+
+        // Movimento do meteorito do jogador
+        const moveSpeed = Math.max(360, this.width * 0.95) * (this.powers.turbo > 0 ? 1.25 : 1);
+        const dir =
+          (this.keys.right || this.touchInput.right ? 1 : 0) -
+          (this.keys.left || this.touchInput.left ? 1 : 0);
+
+        if (dir !== 0) {
+          this.player.x += dir * moveSpeed * dt;
+          this.player.vx = dir * moveSpeed;
+        } else if (this.player.targetX !== null) {
+          const diff = this.player.targetX - this.player.x;
+          const step = diff * Math.min(1, dt * 14);
+          this.player.x += step;
+          this.player.vx = step / Math.max(0.001, dt);
+        } else {
+          this.player.vx *= 0.85;
+        }
+
+        this.player.x = Math.max(
+          this.player.radius + 10,
+          Math.min(this.width - this.player.radius - 10, this.player.x)
+        );
+        this.player.angle += dt * (this.powers.turbo > 0 ? 5.5 : 2.1);
+
+        // Rastro de fogo contínuo atrás do meteorito do jogador
+        const trailColor =
+          this.powers.turbo > 0
+            ? '#ffce00'
+            : this.powers.shield > 0
+            ? '#38bdf8'
+            : Math.random() < 0.5
+            ? '#f97316'
+            : '#ffce00';
+        this.particles.push({
+          x: this.player.x + (Math.random() - 0.5) * this.player.radius * 0.9,
+          y: this.player.y + this.player.radius * 0.7,
+          vx: (Math.random() - 0.5) * 28,
+          vy: 110 + Math.random() * (this.powers.turbo > 0 ? 220 : 90),
+          size: 2.5 + Math.random() * (this.powers.turbo > 0 ? 5 : 3.2),
+          color: trailColor,
+          life: 0.25 + Math.random() * 0.2,
+          maxLife: 0.45
+        });
+
+        // Multiplicador global de velocidade dos meteoritos
+        const worldSpeedMult =
+          (this.powers.turbo > 0 ? 1.55 : 1.0) * (this.powers.slow > 0 ? 0.52 : 1.0);
+
+        // Spawn de meteoritos
+        this.spawnTimer -= dt * (this.powers.turbo > 0 ? 1.35 : 1.0);
+        if (this.spawnTimer <= 0) {
+          this.spawnMeteorite();
+          const progress = Math.min(1, this.elapsedTime / 70);
+          const nextInterval =
+            this.currentLevel.spawnInterval -
+            (this.currentLevel.spawnInterval - this.currentLevel.minSpawnInterval) * progress;
+          this.spawnTimer = nextInterval * (0.85 + Math.random() * 0.3);
+        }
+
+        // Spawn de superpoderes
+        this.powerTimer -= dt;
+        if (this.powerTimer <= 0) {
+          this.spawnPowerUp();
+          this.powerTimer = this.currentLevel.powerInterval * (0.85 + Math.random() * 0.35);
+        }
+
+        // Atualiza meteoritos
+        for (let i = this.meteorites.length - 1; i >= 0; i--) {
+          const m = this.meteorites[i];
+          m.y += m.speed * worldSpeedMult * dt;
+          m.x += m.driftX * (this.powers.slow > 0 ? 0.5 : 1) * dt;
+          m.rotation += m.rotSpeed * dt;
+
+          // Rebate suave nas bordas laterais
+          if (m.x < m.radius + 6) {
+            m.x = m.radius + 6;
+            m.driftX = Math.abs(m.driftX);
+          } else if (m.x > this.width - m.radius - 6) {
+            m.x = this.width - m.radius - 6;
+            m.driftX = -Math.abs(m.driftX);
+          }
+
+          // Verifica colisão com o jogador (hitbox amigável 82%)
+          const dx = m.x - this.player.x;
+          const dy = m.y - this.player.y;
+          const dist = Math.hypot(dx, dy);
+          const hitDist = (m.radius + this.player.radius) * 0.82;
+
+          if (dist < hitDist) {
+            if (this.powers.turbo > 0) {
+              // No Turbo, o jogador destrói o meteorito e ganha os pontos!
+              this.awardMeteoritePoints(m);
+              this.addParticles(m.x, m.y, '#ffce00', 16, 1.3);
+              this.meteorites.splice(i, 1);
+              continue;
+            } else if (this.powers.shield > 0) {
+              // Escudo protege da batida!
+              this.powers.shield = 0;
+              this.renderActivePowers();
+              this.invulnTimer = 1.1;
+              this.audio.shieldBlock();
+              this.addParticles(m.x, m.y, '#38bdf8', 18, 1.2);
+              this.addFloatingText(this.player.x, this.player.y - 26, 'Escudo!', '#38bdf8');
+              this.meteorites.splice(i, 1);
+              continue;
+            } else if (this.invulnTimer <= 0) {
+              // Perde 1 vida
+              this.lives -= 1;
+              this.renderLives();
+              this.invulnTimer = 1.45;
+              this.shakeTimer = 0.28;
+              this.audio.hit();
+              this.addParticles(this.player.x, this.player.y, '#dd0000', 20, 1.25);
+              this.meteorites.splice(i, 1);
+              if (this.lives <= 0) {
+                this.endGame();
+                return;
+              }
+              continue;
+            }
+          }
+
+          // Pontua assim que o meteorito passa pelo jogador!
+          if (!m.scored && m.y - m.radius > this.player.y + this.player.radius * 0.35) {
+            m.scored = true;
+            this.awardMeteoritePoints(m);
+          }
+
+          if (m.y - m.radius > this.height + 40) {
+            this.meteorites.splice(i, 1);
+          }
+        }
+
+        // Atualiza superpoderes
+        for (let i = this.powerUps.length - 1; i >= 0; i--) {
+          const p = this.powerUps[i];
+          p.y += p.speed * dt;
+          p.pulse += dt * 5;
+
+          const dist = Math.hypot(p.x - this.player.x, p.y - this.player.y);
+          if (dist < p.radius + this.player.radius + 6) {
+            this.powers[p.type] = Math.max(this.powers[p.type], p.duration);
+            this.renderActivePowers();
+            this.audio.powerUp(p.type);
+            this.addParticles(p.x, p.y, p.color, 18, 1.2);
+            this.addFloatingText(p.x, p.y - 16, p.name + '!', p.color);
+            this.powerUps.splice(i, 1);
+            continue;
+          }
+
+          if (p.y - p.radius > this.height + 30) {
+            this.powerUps.splice(i, 1);
+          }
+        }
+
+        // Atualiza partículas
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const pt = this.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) this.particles.splice(i, 1);
+        }
+
+        // Atualiza textos flutuantes
+        for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = this.floatingTexts[i];
+          ft.y -= 44 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) this.floatingTexts.splice(i, 1);
+        }
+      }
+
+      awardMeteoritePoints(m) {
+        const mult = this.powers.double > 0 ? 2 : 1;
+        const pts = m.points * mult;
+        this.score += pts;
+        if (m.isBig) this.bigPassed += 1;
+        else this.smallPassed += 1;
+
+        this.hudScore.textContent = this.score.toLocaleString('pt-BR');
+        this.audio.passMeteorite(m.isBig);
+
+        const labelColor = this.powers.double > 0 ? '#bc8cff' : m.isBig ? '#ffce00' : '#e6edf3';
+        this.addFloatingText(m.x, Math.min(this.height - 40, m.y), `+${pts}`, labelColor);
+      }
+
+      drawRockShape(ctx, x, y, radius, rotation, vertices, fillColor, strokeColor, craters) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+
+        ctx.beginPath();
+        vertices.forEach((v, idx) => {
+          const vx = Math.cos(v.angle) * radius * v.r;
+          const vy = Math.sin(v.angle) * radius * v.r;
+          if (idx === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        });
+        ctx.closePath();
+
+        ctx.fillStyle = fillColor;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = strokeColor;
+        ctx.stroke();
+
+        // Crateras
+        if (craters) {
+          ctx.fillStyle = 'rgba(13, 17, 23, 0.36)';
+          for (const c of craters) {
+            ctx.beginPath();
+            ctx.arc(c.ox, c.oy, c.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      draw() {
+        const ctx = this.ctx;
+        ctx.save();
+
+        // Efeito de tremor suave na colisão
+        if (this.shakeTimer > 0) {
+          const mag = this.shakeTimer * 24;
+          ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+        }
+
+        // Fundo espacial GitHub Dark com leve gradiente de nebulosa
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, this.height);
+        bgGrad.addColorStop(0, '#090d13');
+        bgGrad.addColorStop(0.55, '#0d1117');
+        bgGrad.addColorStop(1, '#121822');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        // Estrelas (viram riscos de velocidade no Turbo!)
+        for (const s of this.stars) {
+          ctx.fillStyle = `rgba(230, 237, 243, ${s.alpha})`;
+          if (this.powers.turbo > 0) {
+            ctx.fillRect(s.x, s.y, s.size * 0.9, s.size * 8);
+          } else {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Partículas
+        for (const pt of this.particles) {
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Superpoderes coletáveis
+        for (const p of this.powerUps) {
+          const glowR = p.radius + 5 + Math.sin(p.pulse) * 3;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + '28';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#161b22';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = p.color;
+          ctx.stroke();
+
+          ctx.fillStyle = p.color;
+          ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(p.symbol, p.x, p.y + 0.5);
+          ctx.restore();
+        }
+
+        // Meteoritos (Grandes e Pequenos)
+        for (const m of this.meteorites) {
+          // Brilho sutil de entrada na atmosfera
+          ctx.save();
+          const trailGrad = ctx.createLinearGradient(m.x, m.y - m.radius * 2.1, m.x, m.y);
+          trailGrad.addColorStop(0, 'rgba(249, 115, 22, 0)');
+          trailGrad.addColorStop(1, m.isBig ? 'rgba(221, 0, 0, 0.34)' : 'rgba(255, 206, 0, 0.22)');
+          ctx.fillStyle = trailGrad;
+          ctx.beginPath();
+          ctx.moveTo(m.x - m.radius * 0.72, m.y);
+          ctx.lineTo(m.x, m.y - m.radius * 2.2);
+          ctx.lineTo(m.x + m.radius * 0.72, m.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          this.drawRockShape(
+            ctx,
+            m.x,
+            m.y,
+            m.radius,
+            m.rotation,
+            m.vertices,
+            m.fillColor,
+            m.isBig ? '#f97316' : '#94a3b8',
+            m.craters
+          );
+
+          // Etiqueta sutil de valor (+5 ou +3) nos meteoritos grandes/pequenos
+          ctx.fillStyle = m.isBig ? 'rgba(255, 206, 0, 0.9)' : 'rgba(230, 237, 243, 0.78)';
+          ctx.font = `700 ${m.isBig ? 12 : 10}px ui-monospace, SFMono-Regular, monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`+${m.points}`, m.x, m.y);
+        }
+
+        // Jogador (Meteorito Cometa do Pedro)
+        const blinkSkip = this.invulnTimer > 0 && Math.floor(this.invulnTimer * 14) % 2 === 0;
+        if (!blinkSkip) {
+          // Aura de Turbo
+          if (this.powers.turbo > 0) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(this.player.x, this.player.y, this.player.radius + 11, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 206, 0, 0.22)';
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Corpo do meteorito cometa do jogador (núcleo dourado/vermelho da Alemanha!)
+          this.drawRockShape(
+            ctx,
+            this.player.x,
+            this.player.y,
+            this.player.radius,
+            this.player.angle,
+            this.player.vertices,
+            this.powers.turbo > 0 ? '#ffce00' : '#dd0000',
+            '#ffce00',
+            [
+              { ox: -5, oy: -4, r: 4 },
+              { ox: 6, oy: 5, r: 3 }
+            ]
+          );
+
+          // Núcleo brilhante central
+          ctx.beginPath();
+          ctx.arc(this.player.x, this.player.y, this.player.radius * 0.34, 0, Math.PI * 2);
+          ctx.fillStyle = '#fffbeb';
+          ctx.fill();
+
+          // Bolha do Escudo Protetor
+          if (this.powers.shield > 0) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(this.player.x, this.player.y, this.player.radius + 9, 0, Math.PI * 2);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2.5;
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Textos flutuantes (+5, +3, Turbo!)
+        for (const ft of this.floatingTexts) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.fillStyle = ft.color;
+          ctx.font = '700 16px ui-monospace, SFMono-Regular, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      loop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - this.lastFrameTime) / 1000));
+        this.lastFrameTime = now;
+        this.update(dt);
+        this.draw();
+        requestAnimationFrame((t) => this.loop(t));
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      new SpaceMeteoriteGame();
+    });
+  </script>
+</body>
+</html>

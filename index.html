@@ -599,7 +599,7 @@
         <i class="bi bi-grid-1x2"></i>
         <span>Jogos Disponíveis</span>
       </span>
-      <span><i class="bi bi-keyboard"></i> Atalhos: Teclas 1, 2, 3, 4 e 5</span>
+      <span><i class="bi bi-keyboard"></i> Atalhos: Teclas 1, 2, 3, 4, 5 e 6</span>
     </div>
 
     <div class="games-grid">
@@ -769,6 +769,39 @@
         </div>
       </a>
 
+      <!-- Jogo 6: Corrida de Meteoritos -->
+      <a href="espaco.html" class="game-card" data-key="6" data-game="espaco">
+        <div>
+          <div class="card-top">
+            <div class="game-icon-wrap" aria-hidden="true">
+              <i class="bi bi-stars"></i>
+            </div>
+            <div class="card-badges">
+              <span class="visit-pill" title="Quantas vezes Corrida de Meteoritos foi acessado">
+                <i class="bi bi-bar-chart-line"></i>
+                <span class="counter-number" id="counter-espaco">0</span>
+                <span>acessos</span>
+              </span>
+              <span class="key-pill" title="Atalho de teclado: Tecla 6">
+                <i class="bi bi-6-square"></i>
+              </span>
+            </div>
+          </div>
+          <p class="card-category">Ação Espacial &amp; Reflexos</p>
+          <h2 class="card-title">Corrida de Meteoritos</h2>
+          <p class="card-desc">
+            Pilote um meteorito cometa em 5 níveis até o Quase Impossível! Passe por meteoritos grandes (+5) e pequenos (+3) e pegue superpoderes como Turbo e Escudo.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="play-cta">
+            <i class="bi bi-play-circle"></i>
+            <span>Iniciar Jogo</span>
+          </span>
+          <i class="bi bi-arrow-right play-arrow-icon" aria-hidden="true"></i>
+        </div>
+      </a>
+
     </div>
   </main>
 
@@ -797,7 +830,7 @@
     class VisitCounterManager {
       constructor() {
         this.namespace = 'patricschurhaus_pedroplay_v1';
-        this.keys = ['index', 'aviao', 'uno', 'xadrez', 'basquete', 'matematica'];
+        this.keys = ['index', 'aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco'];
         this.storagePrefix = 'pedroplay_visits_';
       }
 
@@ -818,6 +851,7 @@
         const xadrezEl = document.getElementById('counter-xadrez');
         const basqueteEl = document.getElementById('counter-basquete');
         const matematicaEl = document.getElementById('counter-matematica');
+        const espacoEl = document.getElementById('counter-espaco');
         const totalGamesEl = document.getElementById('counter-total-games');
 
         const cIndex = this.getLocalCount('index');
@@ -826,6 +860,7 @@
         const cXadrez = this.getLocalCount('xadrez');
         const cBasquete = this.getLocalCount('basquete');
         const cMatematica = this.getLocalCount('matematica');
+        const cEspaco = this.getLocalCount('espaco');
 
         if (indexEl) indexEl.textContent = cIndex.toLocaleString('pt-BR');
         if (aviaoEl) aviaoEl.textContent = cAviao.toLocaleString('pt-BR');
@@ -833,8 +868,9 @@
         if (xadrezEl) xadrezEl.textContent = cXadrez.toLocaleString('pt-BR');
         if (basqueteEl) basqueteEl.textContent = cBasquete.toLocaleString('pt-BR');
         if (matematicaEl) matematicaEl.textContent = cMatematica.toLocaleString('pt-BR');
+        if (espacoEl) espacoEl.textContent = cEspaco.toLocaleString('pt-BR');
         if (totalGamesEl) {
-          totalGamesEl.textContent = (cAviao + cUno + cXadrez + cBasquete + cMatematica).toLocaleString('pt-BR');
+          totalGamesEl.textContent = (cAviao + cUno + cXadrez + cBasquete + cMatematica + cEspaco).toLocaleString('pt-BR');
         }
       }
 
@@ -865,7 +901,7 @@
 
       async syncAllCounts() {
         this.updateDOM();
-        for (const key of ['aviao', 'uno', 'xadrez', 'basquete', 'matematica']) {
+        for (const key of ['aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco']) {
           try {
             const res = await fetch(
               `https://api.counterapi.dev/v1/${this.namespace}/${key}`,

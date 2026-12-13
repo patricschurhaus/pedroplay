@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Xadrez Clássico & Minimalista</title>
+  <title>Xadrez — PedroPlay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
     /* ==========================================================================
-       RESET E DESIGN SYSTEM PREMIUM
+       PEDROPLAY — IDENTIDADE VISUAL GITHUB DARK + ACENTOS DA BANDEIRA DA ALEMANHA
+       MOBILE-FIRST & TABULEIRO PRETO E BRANCO CLÁSSICO
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -18,402 +20,381 @@
     }
 
     :root {
-      /* Paleta Clássica e Sofisticada */
-      --bg-deep: #0b0f14;
-      --bg-panel: rgba(20, 26, 33, 0.92);
-      --bg-panel-border: rgba(255, 255, 255, 0.08);
-      --bg-card: rgba(255, 255, 255, 0.04);
-      --bg-card-hover: rgba(255, 255, 255, 0.09);
+      /* Paleta GitHub Dark */
+      --gh-bg-canvas: #0d1117;
+      --gh-bg-subtle: #161b22;
+      --gh-bg-elevated: #1c2128;
+      --gh-bg-overlay: #21262d;
+      --gh-border-default: #30363d;
+      --gh-border-muted: #21262d;
+      --gh-text-primary: #e6edf3;
+      --gh-text-secondary: #8b949e;
 
-      /* Tabuleiro em Cinzas Refinados */
-      --sq-light: #e2e5e9;
-      --sq-dark: #76828f;
-      --board-border: #161a20;
-      --board-frame: #202630;
+      /* Acentos da Bandeira da Alemanha */
+      --de-black: #000000;
+      --de-red: #dd0000;
+      --de-gold: #ffce00;
 
-      /* Destaques e Acessibilidade */
-      --accent-focus: #38bdf8;
-      --accent-selected: rgba(56, 189, 248, 0.38);
-      --accent-last-move: rgba(226, 232, 240, 0.28);
-      --accent-check: rgba(239, 68, 68, 0.65);
-      --hint-dot-light: rgba(30, 41, 59, 0.38);
-      --hint-dot-dark: rgba(240, 243, 246, 0.45);
-      --hint-capture: rgba(220, 38, 38, 0.6);
+      /* Tabuleiro Preto e Branco Tradicional (Alto Contraste) */
+      --sq-light: #f2f4f7;
+      --sq-dark: #2f3742;
+      --board-frame: #161b22;
+
+      /* Destaques e Dicas */
+      --accent-selected: rgba(56, 189, 248, 0.42);
+      --accent-last-move: rgba(255, 206, 0, 0.24);
+      --accent-check: rgba(221, 0, 0, 0.72);
+      --hint-dot-light: rgba(13, 17, 23, 0.34);
+      --hint-dot-dark: rgba(242, 244, 247, 0.45);
+      --hint-capture: rgba(221, 0, 0, 0.78);
 
       /* Tipografia */
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: 'Georgia', 'Times New Roman', Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
 
-      /* Dimensões Ampliadas (Tabuleiro Gigante e Confortável) */
-      --board-size: min(84vw, 84vh, 700px);
+      /* Tamanho Responsivo do Tabuleiro (Prioridade Mobile-First) */
+      --board-size: min(92vw, 58vh, 560px);
     }
 
-    @media (min-height: 850px) and (min-width: 1200px) {
+    @media (min-width: 768px) {
       :root {
-        --board-size: min(84vw, 86vh, 750px);
+        --board-size: min(76vw, 66vh, 620px);
+      }
+    }
+
+    @media (min-width: 1100px) and (min-height: 820px) {
+      :root {
+        --board-size: min(68vw, 68vh, 660px);
       }
     }
 
     html, body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       overflow-x: hidden;
-      background-color: var(--bg-deep);
-      background-image: 
-        radial-gradient(circle at 50% 0%, #17202c 0%, transparent 65%),
-        radial-gradient(circle at 50% 100%, #10151d 0%, #080a0e 100%);
-      font-family: var(--font-family);
-      color: var(--text-main);
+      background-color: var(--gh-bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--gh-text-primary);
+    }
+
+    body {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Layout da Aplicação */
-    .app-layout {
-      width: 100%;
-      max-width: 1360px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 10px 16px;
-      gap: 10px;
-      margin: 0 auto;
-      justify-content: space-between;
+      min-height: 100dvh;
     }
 
     /* ==========================================================================
-       PAINEL LATERAL DE CONTROLES (HUD ASIDE)
+       CABEÇALHO MINIMALISTA MOBILE-FIRST
        ========================================================================== */
-    .sidebar-right {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 250px;
+    .topbar {
+      width: 100%;
+      background: var(--gh-bg-subtle);
+      border-bottom: 1px solid var(--gh-border-default);
+      position: relative;
+      z-index: 30;
     }
 
-    .controls-card {
-      background: var(--bg-panel);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--bg-panel-border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--de-black) 0%, var(--de-red) 50%, var(--de-gold) 100%);
+      opacity: 0.9;
     }
 
-    .controls-status-row {
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .controls-buttons-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .controls-buttons-grid .btn-icon {
-      justify-content: center;
-      padding: 8px 6px;
-      font-size: 0.78rem;
-    }
-
-    /* Legenda de Cores para Modo Super Elementar */
-    .elementary-legend {
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.72rem;
-    }
-
-    .legend-title {
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.65rem;
-      margin-bottom: 2px;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #cbd5e1;
-    }
-
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .legend-dot.green {
-      background: #10b981;
-      box-shadow: 0 0 6px #10b981;
-    }
-
-    .legend-dot.purple {
-      background: #a855f7;
-      box-shadow: 0 0 6px #a855f7;
-    }
-
-    .legend-dot.red {
-      background: #ef4444;
-      box-shadow: 0 0 6px #ef4444;
-    }
-
-    .legend-dot.gold {
-      background: #facc15;
-      box-shadow: 0 0 6px #facc15;
-    }
-
-    .brand-section {
-      display: flex;
-      align-items: center;
       gap: 10px;
     }
 
-    .brand-icon {
-      width: 32px;
-      height: 32px;
+    .brand-link {
       display: flex;
       align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gh-text-primary);
+      transition: opacity 0.2s ease;
     }
 
-    .brand-icon svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--text-main);
+    .brand-link:hover {
+      opacity: 0.9;
     }
 
-    .brand-titles {
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
       display: flex;
       flex-direction: column;
+      line-height: 1.1;
     }
 
     .brand-title {
+      font-family: var(--font-serif);
       font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #fff;
+      color: var(--gh-text-primary);
     }
 
-    .brand-subtitle {
-      font-size: 0.72rem;
-      font-weight: 400;
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--de-gold);
       letter-spacing: 0.03em;
-      color: var(--text-muted);
     }
 
-    /* Status Central e Relógio */
-    .status-section {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .status-badge {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-main);
-      transition: all 0.25s ease;
     }
 
-    .status-indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #22c55e;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
-      transition: all 0.3s ease;
-    }
-
-    .status-indicator.thinking {
-      background-color: #eab308;
-      box-shadow: 0 0 10px rgba(234, 179, 8, 0.8);
-      animation: pulse 1s infinite alternate;
-    }
-
-    .status-indicator.check {
-      background-color: #ef4444;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
-      animation: pulse 0.6s infinite alternate;
-    }
-
-    @keyframes pulse {
-      from { transform: scale(0.9); opacity: 0.7; }
-      to { transform: scale(1.3); opacity: 1; }
-    }
-
-    .timer-badge {
-      display: flex;
+    .timer-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
       font-variant-numeric: tabular-nums;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-main);
-      background: rgba(0, 0, 0, 0.35);
-      padding: 6px 12px;
+      color: var(--gh-text-primary);
+    }
+
+    .timer-pill i {
+      color: var(--gh-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .timer-badge svg {
-      width: 14px;
-      height: 14px;
-      fill: var(--text-muted);
-    }
-
-    /* Ações de Controle no Topo */
-    .hud-actions {
-      display: flex;
+      border: 1px solid var(--gh-border-default);
+      background: var(--gh-bg-overlay);
+      color: var(--gh-text-primary);
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .btn-icon {
-      background: var(--bg-card);
-      border: 1px solid var(--bg-panel-border);
-      color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 8px;
+      justify-content: center;
+      font-size: 1.35rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
-    .btn-icon:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-icon:active {
-      transform: scale(0.97);
-    }
-
-    .btn-icon.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: #38bdf8;
-    }
-
-    .btn-icon svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
+    .menu-btn:hover, .menu-btn:focus-visible {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+      background: var(--gh-bg-elevated);
+      outline: none;
     }
 
     /* ==========================================================================
-       ÁREA CENTRAL DE JOGO (TABULEIRO + PAINÉIS LATERAIS)
+       ÁREA PRINCIPAL DE JOGO
        ========================================================================== */
-    .game-container {
-      flex: 1;
+    .main-stage {
       width: 100%;
+      max-width: 760px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px 14px;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       FAIXA DESTACADA DA PEÇA SELECIONADA (MOSTRA QUAL É A PEÇA!)
+       ========================================================================== */
+    .piece-info-banner {
+      width: 100%;
+      max-width: calc(var(--board-size) + 32px);
+      min-height: 64px;
+      background: var(--gh-bg-subtle);
+      border: 1.5px solid var(--gh-border-default);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .piece-info-banner.has-piece {
+      border-color: var(--de-gold);
+      background: var(--gh-bg-elevated);
+      box-shadow: 0 4px 16px rgba(255, 206, 0, 0.1);
+    }
+
+    .piece-info-banner.is-check {
+      border-color: var(--de-red);
+      background: rgba(221, 0, 0, 0.12);
+    }
+
+    .piece-banner-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 10px;
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      font-size: 1.45rem;
+      color: var(--de-gold);
+      overflow: hidden;
     }
 
-    /* Painel do Jogador / Adversário */
-    .player-card {
-      background: var(--bg-panel);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--bg-panel-border);
-      border-radius: 12px;
-      padding: 12px 14px;
+    .piece-banner-icon.light-bg {
+      background: #e6edf3;
+      border-color: #cbd5e1;
+    }
+
+    .piece-banner-icon svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+
+    .piece-banner-content {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      width: 220px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      gap: 2px;
     }
 
-    .player-info {
+    .piece-banner-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .piece-banner-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gh-text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .piece-color-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gh-bg-overlay);
+      border: 1px solid var(--gh-border-default);
+      color: var(--de-gold);
+    }
+
+    .piece-color-tag.enemy {
+      color: #f87171;
+      border-color: rgba(221, 0, 0, 0.45);
+    }
+
+    .piece-banner-desc {
+      font-size: 0.84rem;
+      color: var(--gh-text-secondary);
+      line-height: 1.3;
+    }
+
+    .piece-info-banner.has-piece .piece-banner-desc {
+      color: var(--gh-text-primary);
+    }
+
+    /* ==========================================================================
+       BARRAS COMPACTAS DOS JOGADORES (COMPUTADOR & VOCÊ)
+       ========================================================================== */
+    .player-strip {
+      width: 100%;
+      max-width: calc(var(--board-size) + 32px);
+      background: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-muted);
+      border-radius: 10px;
+      padding: 6px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
     }
 
-    .player-name-wrapper {
+    .player-strip-left {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    .player-avatar {
-      width: 28px;
-      height: 28px;
+    .player-dot {
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .player-dot.black {
+      background: #0d1117;
+      border: 1px solid var(--gh-border-default);
+      color: var(--gh-text-primary);
+    }
+
+    .player-dot.white {
+      background: #f2f4f7;
+      border: 1px solid #cbd5e1;
+      color: #0d1117;
+    }
+
+    .player-strip-name {
       font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .player-avatar.white {
-      background: #f1f5f9;
-      color: #0f172a;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
-    }
-
-    .player-avatar.black {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .player-name {
-      font-size: 0.86rem;
       font-weight: 600;
+      color: var(--gh-text-primary);
     }
 
-    .player-role {
-      font-size: 0.68rem;
-      color: var(--text-muted);
+    .player-strip-role {
+      font-size: 0.72rem;
+      color: var(--gh-text-secondary);
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .player-strip-role {
+        display: inline;
+      }
     }
 
     .material-advantage {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #38bdf8;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 206, 0, 0.14);
+      border: 1px solid rgba(255, 206, 0, 0.35);
+      color: var(--de-gold);
       display: none;
     }
 
@@ -421,273 +402,102 @@
       display: inline-block;
     }
 
-    /* Controles de Dificuldade */
-    .card-difficulty-box {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      padding: 6px 10px;
-    }
-
-    .card-difficulty-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
+    .captured-row {
       display: flex;
       align-items: center;
-      gap: 4px;
-    }
-
-    .card-difficulty-select {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #38bdf8;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border-radius: 6px;
-      padding: 6px 8px;
-      outline: none;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s ease;
-      width: 100%;
-    }
-
-    .card-difficulty-select:hover, .card-difficulty-select:focus {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: #38bdf8;
-    }
-
-    .card-difficulty-select option {
-      background: #161b22;
-      color: #f8fafc;
-      font-size: 0.82rem;
-      padding: 6px 8px;
-    }
-
-    /* Seletor de Dificuldade no Topo (HUD) */
-    .hud-difficulty-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--bg-panel-border);
-      border-radius: 8px;
-      padding: 5px 10px;
-      transition: all 0.2s ease;
-    }
-
-    .hud-difficulty-wrapper:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .hud-difficulty-label {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .hud-difficulty-label svg {
-      width: 15px;
-      height: 15px;
-      fill: #38bdf8;
-    }
-
-    .hud-difficulty-select {
-      background: transparent;
-      border: none;
-      color: #38bdf8;
-      font-size: 0.82rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-      font-family: inherit;
-      padding: 2px 4px;
-    }
-
-    .hud-difficulty-select option {
-      background: #161b22;
-      color: #f8fafc;
-      font-size: 0.84rem;
-      padding: 6px 10px;
-    }
-
-    /* Título das Peças Capturadas */
-    .captured-title-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-top: 2px;
-    }
-
-    .captured-pieces-list {
-      display: flex;
+      justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 6px;
-      min-height: 48px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      align-items: center;
-      box-sizing: border-box;
-      transition: all 0.2s ease;
+      gap: 3px;
+      min-height: 26px;
+      flex: 1;
     }
 
     .captured-empty {
       font-size: 0.72rem;
-      color: var(--text-dim);
-      font-style: italic;
-      padding: 2px 4px;
+      color: var(--gh-text-secondary);
+      opacity: 0.75;
     }
 
-    /* ==========================================================================
-       PEÇAS PRETAS COMIDAS PELO JOGADOR (whiteCapturedList)
-       ALTO CONTRASTE E TAMANHO EXPANDIDO (IDEAL PARA CRIANÇAS)
-       ========================================================================== */
-    #whiteCapturedList {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+    .captured-piece-mini {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     #whiteCapturedList .captured-piece-mini {
-      width: 34px;
-      height: 34px;
-      min-width: 34px;
-      min-height: 34px;
-      /* Fundo claro luminoso estilo medalha/troféu para contraste absoluto com a peça preta */
-      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 
-        0 2px 6px rgba(0, 0, 0, 0.45),
-        inset 0 1px 1px #ffffff;
-      cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    #whiteCapturedList .captured-piece-mini:hover {
-      transform: scale(1.18);
-      border-color: #38bdf8;
-      box-shadow: 
-        0 4px 12px rgba(56, 189, 248, 0.5),
-        inset 0 1px 1px #ffffff;
-    }
-
-    #whiteCapturedList .captured-piece-mini svg {
-      width: 28px;
-      height: 28px;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
-    }
-
-    /* Peças brancas capturadas pelo computador (blackCapturedList) */
-    #blackCapturedList {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+      background: #e6edf3;
+      border: 1px solid #cbd5e1;
     }
 
     #blackCapturedList .captured-piece-mini {
-      width: 34px;
-      height: 34px;
-      min-width: 34px;
-      min-height: 34px;
-      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
+      background: #21262d;
+      border: 1px solid var(--gh-border-default);
     }
 
-    #blackCapturedList .captured-piece-mini:hover {
-      transform: scale(1.18);
+    .captured-piece-mini svg {
+      width: 20px;
+      height: 20px;
+      display: block;
     }
 
-    #blackCapturedList .captured-piece-mini svg {
-      width: 28px;
-      height: 28px;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
-    }
-
-    /* Container do Tabuleiro */
-    .board-wrapper {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Moldura Exterior com Coordenadas Notacionais */
+    /* ==========================================================================
+       TABULEIRO 8x8 PRETO E BRANCO CLÁSSICO (CORRIGIDO!)
+       ========================================================================== */
     .board-frame {
       position: relative;
       background: var(--board-frame);
+      border: 2px solid var(--gh-border-default);
       border-radius: 12px;
-      padding: 24px;
-      box-shadow: 
-        0 14px 40px rgba(0, 0, 0, 0.65),
-        0 2px 8px rgba(0, 0, 0, 0.4),
-        inset 0 1px 1px rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
-    /* Coordenadas Notacionais (a-h, 1-8) */
+    @media (min-width: 520px) {
+      .board-frame {
+        padding: 22px;
+      }
+    }
+
     .coord-files, .coord-ranks {
       position: absolute;
       display: flex;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gh-text-secondary);
       pointer-events: none;
     }
 
     .coord-files {
-      left: 24px;
+      left: 16px;
       width: var(--board-size);
       justify-content: space-around;
-      height: 20px;
-      line-height: 20px;
+      height: 16px;
+      line-height: 16px;
     }
 
-    .coord-files.top { top: 2px; }
-    .coord-files.bottom { bottom: 2px; }
+    .coord-files.top { top: 0; }
+    .coord-files.bottom { bottom: 0; }
 
     .coord-ranks {
-      top: 24px;
+      top: 16px;
       height: var(--board-size);
       flex-direction: column;
       justify-content: space-around;
-      width: 20px;
+      width: 16px;
       text-align: center;
-      line-height: calc(var(--board-size) / 8);
     }
 
-    .coord-ranks.left { left: 2px; }
-    .coord-ranks.right { right: 2px; }
+    .coord-ranks.left { left: 0; }
+    .coord-ranks.right { right: 0; }
 
-    /* A Grade 8x8 do Tabuleiro */
+    @media (min-width: 520px) {
+      .coord-files { left: 22px; height: 22px; line-height: 22px; font-size: 0.72rem; }
+      .coord-ranks { top: 22px; width: 22px; font-size: 0.72rem; }
+    }
+
     .chess-board {
       width: var(--board-size);
       height: var(--board-size);
@@ -697,8 +507,32 @@
       position: relative;
       border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5);
+      border: 2px solid #000000;
       touch-action: manipulation;
+    }
+
+    /* Retículo do Teclado: POSITION ABSOLUTE para NUNCA deslocar a grade 8x8! */
+    .board-reticle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12.5%;
+      height: 12.5%;
+      pointer-events: none;
+      z-index: 8;
+      opacity: 0;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .chess-board.keyboard-nav .board-reticle.active {
+      opacity: 1;
+    }
+
+    .board-reticle-inner {
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--de-gold);
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.75);
     }
 
     /* Casas do Tabuleiro */
@@ -710,7 +544,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.15s ease;
     }
 
     .square.light {
@@ -719,6 +552,37 @@
 
     .square.dark {
       background-color: var(--sq-dark);
+    }
+
+    /* Peças Vetoriais SVG — Sempre grandes, visíveis e com alto contraste! */
+    .piece {
+      width: 86%;
+      height: 86%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.14s ease;
+    }
+
+    .piece svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .piece.white-piece svg {
+      filter: drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.45));
+    }
+
+    .piece.black-piece svg {
+      filter: drop-shadow(0 0 1.6px rgba(255, 255, 255, 0.78)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    .square.selected .piece {
+      transform: scale(1.1) translateY(-2px);
     }
 
     /* Destaque de Último Lance */
@@ -732,13 +596,23 @@
       z-index: 1;
     }
 
-    /* Destaque de Seleção da Peça */
+    /* Destaque de Peça Selecionada */
     .square.selected::after {
       content: "";
       position: absolute;
       inset: 0;
       background: var(--accent-selected);
-      box-shadow: inset 0 0 0 3px rgba(56, 189, 248, 0.85);
+      box-shadow: inset 0 0 0 3px #38bdf8;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Destaque de Peça Inspecionada (Preta) */
+    .square.inspected::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 3px var(--de-gold);
       pointer-events: none;
       z-index: 2;
     }
@@ -748,26 +622,25 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, var(--accent-check) 0%, rgba(239, 68, 68, 0.25) 65%, transparent 80%);
+      background: radial-gradient(circle, var(--accent-check) 0%, rgba(221, 0, 0, 0.25) 70%, transparent 85%);
       pointer-events: none;
       z-index: 2;
-      animation: checkPulse 1.2s infinite ease-in-out;
+      animation: checkPulse 1.1s infinite ease-in-out;
     }
 
     @keyframes checkPulse {
-      0%, 100% { opacity: 0.6; }
+      0%, 100% { opacity: 0.65; }
       50% { opacity: 1; }
     }
 
-    /* Dicas Visuais de Movimento (Modo Didático & Super Elementar) */
+    /* Dicas Visuais de Movimento */
     .hint-circle {
       position: absolute;
-      width: 28%;
-      height: 28%;
+      width: 30%;
+      height: 30%;
       border-radius: 50%;
       pointer-events: none;
       z-index: 5;
-      transition: transform 0.15s ease;
     }
 
     .square.light .hint-circle {
@@ -778,128 +651,428 @@
       background: var(--hint-dot-dark);
     }
 
-    /* 1. Bolinha Roxa: Casa em Risco (Perigo para a peça) */
     .hint-circle.danger {
       background: #a855f7 !important;
-      box-shadow: 0 0 12px rgba(168, 85, 247, 0.95), 0 0 4px #c084fc;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.95);
       width: 36%;
       height: 36%;
-      animation: pulseDanger 1.2s infinite ease-in-out;
+      animation: pulseHint 1.2s infinite ease-in-out;
     }
 
-    @keyframes pulseDanger {
-      0%, 100% { transform: scale(0.92); opacity: 0.85; }
-      50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 16px rgba(168, 85, 247, 1); }
-    }
-
-    /* 2. Bolinha Verde: Recomendação de Movimento */
     .hint-circle.recommended {
       background: #10b981 !important;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.95), inset 0 0 5px #ffffff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.95), inset 0 0 4px #ffffff;
       width: 40%;
       height: 40%;
-      animation: pulseRecommended 1.4s infinite ease-in-out;
+      animation: pulseHint 1.3s infinite ease-in-out;
     }
 
-    @keyframes pulseRecommended {
-      0%, 100% { transform: scale(0.95); box-shadow: 0 0 10px rgba(16, 185, 129, 0.8); }
-      50% { transform: scale(1.2); box-shadow: 0 0 20px rgba(16, 185, 129, 1); }
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(0.92); opacity: 0.88; }
+      50% { transform: scale(1.16); opacity: 1; }
     }
 
-    /* Anel de Captura Normal (Vermelho suave) */
+    /* Anel de Captura (fica ao redor da peça inimiga sem tampá-la!) */
     .hint-capture-ring {
       position: absolute;
-      inset: 4px;
-      border: 3.5px solid var(--hint-capture);
+      inset: 3px;
+      border: 4px solid var(--hint-capture);
       border-radius: 50%;
       pointer-events: none;
       z-index: 5;
-      background: rgba(239, 68, 68, 0.14);
-      transition: transform 0.15s ease;
+      background: rgba(221, 0, 0, 0.14);
     }
 
-    /* Anel de Captura em Risco (Roxo) */
     .hint-capture-ring.danger {
-      border: 4px solid #a855f7 !important;
-      background: rgba(168, 85, 247, 0.22) !important;
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.9) !important;
-      animation: pulseDanger 1.2s infinite ease-in-out;
+      border-color: #a855f7 !important;
+      background: rgba(168, 85, 247, 0.2) !important;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.85);
     }
 
-    /* Anel de Captura Recomendada (Verde) */
     .hint-capture-ring.recommended {
-      border: 4.5px solid #10b981 !important;
-      background: rgba(16, 185, 129, 0.28) !important;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 1) !important;
-      animation: pulseRecommended 1.4s infinite ease-in-out;
+      border-color: #10b981 !important;
+      background: rgba(16, 185, 129, 0.22) !important;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.95);
     }
 
-    /* 3. Destaque de Peça Alternativa Sugerida (Dourado Pulsante) */
+    /* Destaque de Peça Alternativa Sugerida (Dourado) */
     .square.suggested-piece::before {
       content: "";
       position: absolute;
       inset: 2px;
-      border: 3px dashed #facc15;
-      border-radius: 6px;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.9), inset 0 0 10px rgba(250, 204, 21, 0.35);
+      border: 3px dashed var(--de-gold);
+      border-radius: 5px;
+      box-shadow: 0 0 14px rgba(255, 206, 0, 0.85), inset 0 0 8px rgba(255, 206, 0, 0.28);
       pointer-events: none;
       z-index: 5;
       animation: pulseSuggested 1.5s infinite ease-in-out;
     }
 
     @keyframes pulseSuggested {
-      0%, 100% { opacity: 0.75; transform: scale(0.97); }
-      50% { opacity: 1; transform: scale(1.02); box-shadow: 0 0 22px rgba(250, 204, 21, 1); }
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
     }
 
     .suggested-badge {
       position: absolute;
-      top: -8px;
-      right: -8px;
-      background: #facc15;
-      color: #0f172a;
-      font-size: 0.65rem;
+      top: 2px;
+      right: 2px;
+      background: var(--de-gold);
+      color: #0d1117;
+      font-size: 0.62rem;
       font-weight: 800;
-      border-radius: 10px;
-      padding: 1px 7px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      border-radius: 6px;
+      padding: 1px 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
       z-index: 7;
       pointer-events: none;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
     }
 
     /* ==========================================================================
-       BARRA INFERIOR / DICAS DE ACESSIBILIDADE
+       TELA INICIAL COM BOTÃO GIGANTE "COMEÇAR PARTIDA"
        ========================================================================== */
-    footer.app-footer {
-      width: 100%;
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px;
-      background: rgba(14, 18, 23, 0.7);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .keyboard-badge {
-      display: inline-flex;
+    .start-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--gh-bg-subtle);
+      border: 1.5px solid var(--gh-border-default);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .start-logo {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .start-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gh-text-primary);
+    }
+
+    .start-divider {
+      width: 110px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--de-black) 0%, var(--de-red) 50%, var(--de-gold) 100%);
+    }
+
+    .start-subtitle {
+      font-size: 0.95rem;
+      color: var(--gh-text-secondary);
+      line-height: 1.45;
+      max-width: 360px;
+    }
+
+    .start-difficulty-group {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .start-difficulty-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gh-text-secondary);
+      display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .kbd-key {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.25);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-family: monospace;
-      font-size: 0.72rem;
-      color: #fff;
+    .custom-select {
+      width: 100%;
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 10px;
+      color: var(--gh-text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
     }
+
+    .custom-select:hover, .custom-select:focus {
+      border-color: var(--de-gold);
+    }
+
+    .custom-select option {
+      background: var(--gh-bg-subtle);
+      color: var(--gh-text-primary);
+    }
+
+    /* BOTÃO GIGANTE "COMEÇAR PARTIDA" */
+    .btn-start-giant {
+      width: 100%;
+      min-height: 76px;
+      padding: 18px 24px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffce00 0%, #f59e0b 100%);
+      color: #0d1117;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(255, 206, 0, 0.35), 0 0 0 3px rgba(255, 206, 0, 0.2);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      animation: startBtnPulse 2.2s infinite ease-in-out;
+    }
+
+    .btn-start-giant i {
+      font-size: 1.9rem;
+    }
+
+    .btn-start-giant:hover, .btn-start-giant:focus-visible {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 36px rgba(255, 206, 0, 0.5), 0 0 0 4px rgba(255, 206, 0, 0.35);
+      outline: none;
+    }
+
+    .btn-start-giant:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes startBtnPulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(255, 206, 0, 0.32), 0 0 0 2px rgba(255, 206, 0, 0.2); }
+      50% { box-shadow: 0 14px 36px rgba(255, 206, 0, 0.55), 0 0 0 6px rgba(255, 206, 0, 0.32); }
+    }
+
+    .start-back-link {
+      font-size: 0.85rem;
+      color: var(--gh-text-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .start-back-link:hover {
+      color: var(--de-gold);
+    }
+
+    /* ==========================================================================
+       MENU SANDUÍCHE LATERAL (DRAWER)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 96;
+      background: var(--gh-bg-subtle);
+      border-left: 1px solid var(--gh-border-default);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gh-border-default);
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gh-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--gh-border-default);
+      background: var(--gh-bg-overlay);
+      color: var(--gh-text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--de-red);
+      color: var(--de-red);
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gh-text-secondary);
+    }
+
+    .drawer-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gh-border-default);
+      background: var(--gh-bg-overlay);
+      color: var(--gh-text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-btn:hover {
+      background: var(--gh-bg-elevated);
+      border-color: var(--de-gold);
+    }
+
+    .drawer-btn.active {
+      border-color: rgba(255, 206, 0, 0.55);
+      background: rgba(255, 206, 0, 0.09);
+      color: var(--de-gold);
+    }
+
+    .drawer-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      color: var(--gh-text-secondary);
+    }
+
+    .drawer-btn.active .drawer-badge {
+      color: var(--de-gold);
+      border-color: rgba(255, 206, 0, 0.45);
+    }
+
+    .legend-card {
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--gh-text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.green { background: #10b981; }
+    .legend-dot.purple { background: #a855f7; }
+    .legend-dot.red { background: #dd0000; }
+    .legend-dot.gold { background: var(--de-gold); }
 
     /* ==========================================================================
        MODAIS (PROMOÇÃO DE PEÃO, FIM DE PARTIDA, AJUDA)
@@ -907,9 +1080,9 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(7, 10, 14, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 100;
       display: flex;
       align-items: center;
@@ -917,7 +1090,7 @@
       padding: 16px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
     }
 
     .modal-overlay.active {
@@ -926,49 +1099,42 @@
     }
 
     .modal-card {
-      background: #161b22;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-default);
       border-radius: 16px;
-      padding: 24px 28px;
+      padding: 24px 22px;
       max-width: 440px;
       width: 100%;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
       gap: 16px;
-      transform: translateY(16px);
-      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: translateY(0);
     }
 
     .modal-title {
+      font-family: var(--font-serif);
       font-size: 1.25rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--gh-text-primary);
       text-align: center;
     }
 
     .modal-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      font-size: 0.9rem;
+      color: var(--gh-text-secondary);
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* Seleção de Promoção de Peão */
     .promotion-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 10px 0;
+      gap: 10px;
     }
 
     .promotion-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--gh-bg-overlay);
+      border: 1px solid var(--gh-border-default);
       border-radius: 12px;
       padding: 12px 6px;
       display: flex;
@@ -976,41 +1142,41 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
     }
 
     .promotion-btn:hover, .promotion-btn.focused {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: var(--accent-focus);
+      background: var(--gh-bg-elevated);
+      border-color: var(--de-gold);
       transform: translateY(-2px);
     }
 
     .promotion-btn svg {
       width: 46px;
       height: 46px;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+      display: block;
     }
 
     .promotion-name {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gh-text-primary);
     }
 
     .promotion-key {
-      font-size: 0.65rem;
-      color: var(--text-dim);
+      font-size: 0.68rem;
+      color: var(--gh-text-secondary);
     }
 
-    /* Modal de Fim de Jogo */
     .result-stats {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
       border-radius: 10px;
       padding: 12px 16px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      text-align: center;
     }
 
     .stat-box {
@@ -1021,305 +1187,278 @@
 
     .stat-label {
       font-size: 0.72rem;
-      color: var(--text-dim);
+      color: var(--gh-text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     .stat-value {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--gh-text-primary);
     }
 
     .modal-btn-primary {
-      background: #2563eb;
-      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #ffce00 0%, #f59e0b 100%);
       border: none;
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #fff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0d1117;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
-      transition: all 0.2s ease;
+      transition: filter 0.18s ease, transform 0.15s ease;
     }
 
     .modal-btn-primary:hover {
-      filter: brightness(1.1);
+      filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
-    .modal-btn-primary:active {
-      transform: translateY(0);
-    }
-
-    /* ==========================================================================
-       RESPONSIVIDADE (DESKTOP, TABLET, MOBILE)
-       ========================================================================== */
-    @media (max-width: 960px) {
-      .game-container {
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .player-card, .sidebar-right, .controls-card {
-        width: 100%;
-        max-width: var(--board-size);
-      }
-
-      :root {
-        --board-size: min(92vw, 64vh, 560px);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .brand-title {
-        font-size: 0.95rem;
-      }
-
-      .board-frame {
-        padding: 16px;
-      }
-
-      .coord-files.top { top: 0px; }
-      .coord-files.bottom { bottom: 0px; }
-      .coord-ranks.left { left: 0px; }
-      .coord-ranks.right { right: 0px; }
-
-      .player-card {
-        padding: 8px 10px;
-      }
-
-      .player-avatar {
-        width: 24px;
-        height: 24px;
-      }
-
-      footer.app-footer {
-        flex-direction: column;
-        gap: 4px;
-        text-align: center;
-      }
+    .kbd-key {
+      background: var(--gh-bg-overlay);
+      border: 1px solid var(--gh-border-default);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--gh-text-primary);
     }
   </style>
 </head>
 <body>
 
-  <div class="app-layout">
-    <!-- ÁREA CENTRAL DE JOGO: COMPUTADOR | TABULEIRO GIGANTE | JOGADOR + CONTROLES -->
-    <main class="game-container">
-      <!-- Painel Esquerdo / Computador (Pretas) -->
-      <aside class="player-card" id="blackPlayerCard">
-        <div class="player-info">
-          <div class="player-name-wrapper">
-            <div class="player-avatar black">♟</div>
-            <div>
-              <div class="player-name">Computador</div>
-              <div class="player-role" id="blackPlayerRole">Pretas • 🌟 Super Elementar (Com Dicas)</div>
-            </div>
-          </div>
-          <span class="material-advantage" id="blackAdvantage">+0</span>
+  <!-- CABEÇALHO MINIMALISTA PEDROPLAY -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link" title="Voltar para a Central PedroPlay">
+        <img
+          src="https://raw.githubusercontent.com/patricschurhaus/pedroplay/main/img/logo.png"
+          onerror="this.onerror=null;this.src='img/logo.png';"
+          alt="Alemãozinho Pedro"
+          class="brand-logo"
+        >
+        <div class="brand-text">
+          <span class="brand-title">Xadrez</span>
+          <span class="brand-sub">PedroPlay</span>
         </div>
+      </a>
 
-        <div class="card-difficulty-box">
-          <label for="cardDifficultySelect" class="card-difficulty-label">
-            <span>Dificuldade da IA:</span>
-          </label>
-          <select id="cardDifficultySelect" class="card-difficulty-select">
-            <option value="super_child" selected>🌟 Super Elementar (Com Cores e Dicas)</option>
-            <option value="child">🎈 Criança (7 anos - Muito Fácil)</option>
-            <option value="easy">🌱 Fácil (Iniciante)</option>
-            <option value="medium">⚖️ Médio (Normal)</option>
-            <option value="hard">🏆 Desafiador (Avançado)</option>
-          </select>
+      <div class="topbar-right">
+        <div class="timer-pill" title="Tempo de partida">
+          <i class="bi bi-clock"></i>
+          <span id="gameTimer">00:00</span>
         </div>
+        <button class="menu-btn" id="btnMenuToggle" aria-label="Abrir menu de opções" title="Menu de opções">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <div class="captured-title-bar">
-          <span>Peças capturadas pela IA</span>
+  <!-- ÁREA PRINCIPAL DE JOGO (MOBILE-FIRST) -->
+  <main class="main-stage">
+
+    <!-- FAIXA BEM VISÍVEL COM O NOME E DESENHO DA PEÇA ESCOLHIDA -->
+    <section class="piece-info-banner" id="pieceInfoBanner" aria-live="polite">
+      <div class="piece-banner-icon" id="pieceBannerIcon">
+        <i class="bi bi-hand-index-thumb"></i>
+      </div>
+      <div class="piece-banner-content">
+        <div class="piece-banner-title-row">
+          <span class="piece-banner-title" id="pieceBannerTitle">Sua vez! Toque em uma peça branca</span>
+          <span class="piece-color-tag" id="pieceColorTag" style="display: none;">Brancas</span>
         </div>
-        <div class="captured-pieces-list" id="blackCapturedList" title="Peças brancas capturadas pelo computador"></div>
-      </aside>
+        <span class="piece-banner-desc" id="pieceBannerDesc">Quando você tocar em uma peça, o nome dela e as dicas aparecem aqui.</span>
+      </div>
+    </section>
 
-      <!-- TABULEIRO CENTRAL (AMPLIADO) -->
-      <div class="board-wrapper">
-        <div class="board-frame">
-          <!-- Letras Notacionais (a-h) -->
-          <div class="coord-files top">
-            <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
-          </div>
-          <div class="coord-files bottom">
-            <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
-          </div>
-          <!-- Números Notacionais (1-8) -->
-          <div class="coord-ranks left">
-            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
-          </div>
-          <div class="coord-ranks right">
-            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
-          </div>
+    <!-- BARRA DO ADVERSÁRIO (COMPUTADOR - PRETAS) -->
+    <section class="player-strip" aria-label="Computador (Pretas)">
+      <div class="player-strip-left">
+        <div class="player-dot black"><i class="bi bi-cpu"></i></div>
+        <span class="player-strip-name">Computador</span>
+        <span class="player-strip-role" id="blackPlayerRole">&bull; Super Elementar</span>
+        <span class="material-advantage" id="blackAdvantage">+0</span>
+      </div>
+      <div class="captured-row" id="blackCapturedList" title="Peças brancas capturadas pelo computador"></div>
+    </section>
 
-          <!-- Grade 8x8 de Casas -->
-          <div class="chess-board" id="chessBoard">
-            <!-- Retículo do Teclado -->
-            <div class="board-reticle active" id="boardReticle">
-              <div class="board-reticle-inner"></div>
-            </div>
-          </div>
-        </div>
+    <!-- TABULEIRO PRETO E BRANCO CLÁSSICO 8x8 -->
+    <div class="board-frame">
+      <div class="coord-files top">
+        <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+      </div>
+      <div class="coord-files bottom">
+        <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+      </div>
+      <div class="coord-ranks left">
+        <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+      </div>
+      <div class="coord-ranks right">
+        <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
       </div>
 
-      <!-- Painel Direito / Jogador Humano (Brancas) + Controles do Jogo -->
-      <div class="sidebar-right">
-        <!-- Card do Jogador Humano -->
-        <aside class="player-card" id="whitePlayerCard">
-          <div class="player-info">
-            <div class="player-name-wrapper">
-              <div class="player-avatar white">♙</div>
-              <div>
-                <div class="player-name">Você</div>
-                <div class="player-role">Brancas • Jogador</div>
-              </div>
-            </div>
-            <span class="material-advantage" id="whiteAdvantage">+0</span>
-          </div>
-          <div class="captured-title-bar">
-            <span>Peças comidas do adversário</span>
-          </div>
-          <div class="captured-pieces-list" id="whiteCapturedList" title="Peças pretas capturadas por você"></div>
-        </aside>
-
-        <!-- Painel Lateral de Controles e Dicas (Substitui o header superior e o histórico) -->
-        <aside class="controls-card" id="gameControlsCard">
-          <!-- Logo / Título -->
-          <div class="brand-section">
-            <div class="brand-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M19 22H5V20H19V22M17 18H7V16H17V18M15 14H9L8 6H16L15 14M12 2C12.55 2 13 2.45 13 3C13 3.55 12.55 4 12 4C11.45 4 11 3.55 11 3C11 2.45 11.45 2 12 2Z"/>
-              </svg>
-            </div>
-            <div class="brand-titles">
-              <span class="brand-title">Xadrez</span>
-              <span class="brand-subtitle">Modo Infantil &bull; Didático</span>
-            </div>
-          </div>
-
-          <!-- Status e Relógio -->
-          <div class="controls-status-row">
-            <div class="status-badge" id="statusBadge">
-              <div class="status-indicator" id="statusIndicator"></div>
-              <span id="statusText">Sua vez (Brancas)</span>
-            </div>
-            <div class="timer-badge" title="Tempo de partida">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 20C16.4 20 20 16.4 20 12C20 7.6 16.4 4 12 4C7.6 4 4 7.6 4 12C4 16.4 7.6 20 12 20M12 2C17.5 2 22 6.5 22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2M12.5 7V12.2L17 14.9L16.2 16.2L11 13V7H12.5Z"/>
-              </svg>
-              <span id="gameTimer">00:00</span>
-            </div>
-          </div>
-
-          <!-- Seletor de Dificuldade da Partida -->
-          <div class="card-difficulty-box">
-            <label for="hudDifficultySelect" class="card-difficulty-label">
-              <span>Dificuldade do Jogo:</span>
-            </label>
-            <select id="hudDifficultySelect" class="card-difficulty-select">
-              <option value="super_child" selected>🌟 Super Elementar (Com Cores e Dicas)</option>
-              <option value="child">🎈 Criança (7 anos - Muito Fácil)</option>
-              <option value="easy">🌱 Fácil (Iniciante)</option>
-              <option value="medium">⚖️ Médio (Normal)</option>
-              <option value="hard">🏆 Desafiador (Avançado)</option>
-            </select>
-          </div>
-
-          <!-- Grade de Botões de Ação -->
-          <div class="controls-buttons-grid">
-            <button class="btn-icon active" id="btnToggleHints" title="Alternar Dicas de Movimento (Modo Didático)">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 2A7 7 0 0 0 5 9C5 11.38 6.19 13.47 8 14.74V17A1 1 0 0 0 9 18H15A1 1 0 0 0 16 17V14.74C17.81 13.47 19 11.38 19 9A7 7 0 0 0 12 2M9 21A1 1 0 0 0 10 22H14A1 1 0 0 0 15 21V20H9V21Z"/>
-              </svg>
-              <span>Dicas</span>
-            </button>
-            <button class="btn-icon active" id="btnToggleSound" title="Ligar/Desligar Efeitos Sonoros">
-              <svg id="soundIconOn" viewBox="0 0 24 24">
-                <path d="M14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23M16.5 12C16.5 10.23 15.5 8.71 14 7.97V16C15.5 15.29 16.5 13.77 16.5 12M3 9V15H7L12 20V4L7 9H3Z"/>
-              </svg>
-              <svg id="soundIconOff" viewBox="0 0 24 24" style="display: none;">
-                <path d="M12 4L9.91 6.09L12 8.18V4M4.27 3L3 4.27L7.73 9H3V15H7L12 20V13.27L16.25 17.53C15.58 18.04 14.83 18.46 14 18.7V20.77C15.38 20.45 16.63 19.82 17.68 18.96L19.73 21L21 19.73L4.27 3M19 12C19 12.82 18.84 13.61 18.55 14.33L20.12 15.9C20.68 14.72 21 13.39 21 12C21 7.72 18.01 4.14 14 3.23V5.29C16.89 6.15 19 8.83 19 12M14 7.97V9.18L16.45 11.63C16.5 11.75 16.5 11.87 16.5 12C16.5 10.23 15.5 8.71 14 7.97Z"/>
-              </svg>
-              <span>Som</span>
-            </button>
-            <button class="btn-icon" id="btnRestart" title="Reiniciar Partida">
-              <svg viewBox="0 0 24 24">
-                <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4C7.58 4 4.01 7.58 4.01 12C4.01 16.42 7.58 20 12 20C15.73 20 18.84 17.45 19.73 14H17.65C16.83 16.33 14.61 18 12 18C8.69 18 6 15.31 6 12C6 8.69 8.69 6 12 6C13.66 6 15.14 6.69 16.22 7.78L13 11H20V4L17.65 6.35Z"/>
-              </svg>
-              <span>Reiniciar</span>
-            </button>
-            <button class="btn-icon" id="btnHelp" title="Instruções e Teclas de Acessibilidade">
-              <svg viewBox="0 0 24 24">
-                <path d="M11 18H13V16H11V18M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2M12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20M12 6C9.79 6 8 7.79 8 10H10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 12 11 11.75 11 15H13C13 12.75 16 12.5 16 10C16 7.79 14.21 6 12 6Z"/>
-              </svg>
-              <span>Ajuda</span>
-            </button>
-          </div>
-
-          <!-- Legenda Visual para o Modo Super Elementar -->
-          <div class="elementary-legend" id="elementaryLegend">
-            <div class="legend-title">Guia de Cores Didáticas:</div>
-            <div class="legend-item">
-              <span class="legend-dot green"></span>
-              <span><strong>Verde:</strong> Melhor jogada da peça</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-dot purple"></span>
-              <span><strong>Roxo:</strong> Cuidado! Casa em risco</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-dot red"></span>
-              <span><strong>Vermelho:</strong> Captura de peça</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-dot gold"></span>
-              <span><strong>Dourado:</strong> Peça sugerida pela IA</span>
-            </div>
-          </div>
-        </aside>
+      <div class="chess-board" id="chessBoard">
+        <div class="board-reticle" id="boardReticle">
+          <div class="board-reticle-inner"></div>
+        </div>
       </div>
-    </main>
+    </div>
 
-    <!-- FOOTER COM GUIA DE CONTROLE E ACESSIBILIDADE -->
-    <footer class="app-footer">
-      <div class="keyboard-badge">
-        <span>🎮 Controles:</span>
-        <span>Toque / Clique nas peças ou navegue com</span>
-        <span class="kbd-key">↑</span>
-        <span class="kbd-key">↓</span>
-        <span class="kbd-key">←</span>
-        <span class="kbd-key">→</span>
-        <span>e</span>
-        <span class="kbd-key">Espaço</span>
+    <!-- BARRA DO JOGADOR (VOCÊ - BRANCAS) -->
+    <section class="player-strip" aria-label="Você (Brancas)">
+      <div class="player-strip-left">
+        <div class="player-dot white"><i class="bi bi-person-fill"></i></div>
+        <span class="player-strip-name">Você</span>
+        <span class="player-strip-role">&bull; Brancas</span>
+        <span class="material-advantage" id="whiteAdvantage">+0</span>
       </div>
-      <div>
-        <span id="aiFooterDescription">Modo Amigável para Crianças &bull; Lances acolhedores e divertidos</span>
+      <div class="captured-row" id="whiteCapturedList" title="Peças pretas capturadas por você"></div>
+    </section>
+
+  </main>
+
+  <!-- TELA INICIAL COM BOTÃO GIGANTE "COMEÇAR PARTIDA" -->
+  <div class="start-overlay" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <div class="start-card">
+      <img
+        src="https://raw.githubusercontent.com/patricschurhaus/pedroplay/main/img/logo.png"
+        onerror="this.onerror=null;this.src='img/logo.png';"
+        alt="Alemãozinho Pedro"
+        class="start-logo"
+      >
+      <h1 class="start-title" id="startTitle">Xadrez do Pedro</h1>
+      <div class="start-divider"></div>
+      <p class="start-subtitle">Tabuleiro preto e branco clássico com o nome de cada peça e dicas fáceis para jogar.</p>
+
+      <div class="start-difficulty-group">
+        <label for="startDifficultySelect" class="start-difficulty-label">
+          <i class="bi bi-sliders"></i>
+          <span>Escolha o nível:</span>
+        </label>
+        <select id="startDifficultySelect" class="custom-select">
+          <option value="super_child" selected>Super Elementar (Com Cores e Dicas)</option>
+          <option value="child">Criança (7 anos - Muito Fácil)</option>
+          <option value="easy">Fácil (Iniciante)</option>
+          <option value="medium">Médio (Normal)</option>
+          <option value="hard">Desafiador (Avançado)</option>
+        </select>
       </div>
-    </footer>
+
+      <button class="btn-start-giant" id="btnStartGame">
+        <i class="bi bi-play-circle-fill"></i>
+        <span>Começar Partida</span>
+      </button>
+
+      <a href="index.html" class="start-back-link">
+        <i class="bi bi-arrow-left"></i>
+        <span>Voltar para a Central PedroPlay</span>
+      </a>
+    </div>
   </div>
+
+  <!-- MENU SANDUÍCHE LATERAL -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer-panel" id="drawerPanel" aria-label="Menu de opções do Xadrez">
+    <div class="drawer-header">
+      <span class="drawer-title"><i class="bi bi-gear-fill"></i> Opções</span>
+      <button class="drawer-close" id="btnCloseDrawer" aria-label="Fechar menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="drawer-section">
+      <label for="drawerDifficultySelect" class="drawer-label">Dificuldade do Computador</label>
+      <select id="drawerDifficultySelect" class="custom-select">
+        <option value="super_child" selected>Super Elementar (Com Dicas)</option>
+        <option value="child">Criança (7 anos - Muito Fácil)</option>
+        <option value="easy">Fácil (Iniciante)</option>
+        <option value="medium">Médio (Normal)</option>
+        <option value="hard">Desafiador (Avançado)</option>
+      </select>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Controles da Partida</span>
+
+      <button class="drawer-btn active" id="btnToggleHints">
+        <span class="drawer-btn-left">
+          <i class="bi bi-lightbulb-fill"></i>
+          <span>Dicas de Movimento</span>
+        </span>
+        <span class="drawer-badge" id="hintsBadge">Ligado</span>
+      </button>
+
+      <button class="drawer-btn active" id="btnToggleSound">
+        <span class="drawer-btn-left">
+          <i class="bi bi-volume-up-fill" id="soundIcon"></i>
+          <span>Efeitos Sonoros</span>
+        </span>
+        <span class="drawer-badge" id="soundBadge">Ligado</span>
+      </button>
+
+      <button class="drawer-btn" id="btnRestart">
+        <span class="drawer-btn-left">
+          <i class="bi bi-arrow-counterclockwise"></i>
+          <span>Nova Partida</span>
+        </span>
+      </button>
+
+      <button class="drawer-btn" id="btnHelp">
+        <span class="drawer-btn-left">
+          <i class="bi bi-question-circle-fill"></i>
+          <span>Como Jogar</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="drawer-section" id="elementaryLegend">
+      <span class="drawer-label">Guia de Cores das Dicas</span>
+      <div class="legend-card">
+        <div class="legend-item">
+          <span class="legend-dot green"></span>
+          <span><strong>Verde:</strong> Melhor jogada da peça</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot purple"></span>
+          <span><strong>Roxo:</strong> Cuidado! Casa em perigo</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot red"></span>
+          <span><strong>Vermelho:</strong> Capturar peça inimiga</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot gold"></span>
+          <span><strong>Dourado:</strong> Peça sugerida pela IA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section" style="margin-top: auto;">
+      <a href="index.html" class="drawer-btn">
+        <span class="drawer-btn-left">
+          <i class="bi bi-house-door-fill"></i>
+          <span>Voltar para o PedroPlay</span>
+        </span>
+      </a>
+    </div>
+  </aside>
 
   <!-- MODAL DE PROMOÇÃO DE PEÃO -->
   <div class="modal-overlay" id="promotionModal">
     <div class="modal-card">
       <h3 class="modal-title">Promover Peão</h3>
-      <p class="modal-desc">Escolha a nova peça para o seu peão que alcançou a última fileira:</p>
+      <p class="modal-desc">Seu Peão chegou ao final do tabuleiro! Escolha qual peça ele vai virar:</p>
       <div class="promotion-grid" id="promotionGrid">
         <button class="promotion-btn focused" data-piece="q">
           <div id="promoIconQ"></div>
-          <span class="promotion-name">Dama</span>
-          <span class="promotion-key">[1 ou D]</span>
+          <span class="promotion-name">Rainha</span>
+          <span class="promotion-key">[1 ou R]</span>
         </button>
         <button class="promotion-btn" data-piece="r">
           <div id="promoIconR"></div>
@@ -1340,12 +1479,12 @@
     </div>
   </div>
 
-  <!-- MODAL DE FIM DE PARTIDA (XEQUE-MATE, EMPATE, ETC.) -->
+  <!-- MODAL DE FIM DE PARTIDA -->
   <div class="modal-overlay" id="resultModal">
     <div class="modal-card">
       <h3 class="modal-title" id="resultTitle">Vitória por Xeque-mate!</h3>
-      <p class="modal-desc" id="resultDesc">Parabéns! Você planejou uma estratégia vitoriosa e venceu o computador.</p>
-      
+      <p class="modal-desc" id="resultDesc">Parabéns! Você venceu o computador!</p>
+
       <div class="result-stats">
         <div class="stat-box">
           <span class="stat-label">Tempo Total</span>
@@ -1358,32 +1497,25 @@
       </div>
 
       <button class="modal-btn-primary" id="btnPlayAgain">
-        <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
-          <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4C7.58 4 4.01 7.58 4.01 12C4.01 16.42 7.58 20 12 20C15.73 20 18.84 17.45 19.73 14H17.65C16.83 16.33 14.61 18 12 18C8.69 18 6 15.31 6 12C6 8.69 8.69 6 12 6C13.66 6 15.14 6.69 16.22 7.78L13 11H20V4L17.65 6.35Z"/>
-        </svg>
+        <i class="bi bi-arrow-counterclockwise"></i>
         <span>Jogar Novamente</span>
       </button>
     </div>
   </div>
 
-  <!-- MODAL DE AJUDA & TECLAS -->
+  <!-- MODAL DE AJUDA -->
   <div class="modal-overlay" id="helpModal">
     <div class="modal-card">
       <h3 class="modal-title">Como Jogar</h3>
-      <p class="modal-desc" style="text-align: left; font-size: 0.82rem;">
-        <strong>1. Toque / Celular ou Tablet:</strong> Toque na sua peça branca para ver as casas válidas e depois toque na casa de destino.<br><br>
-        <strong>2. Mouse:</strong> Clique na peça branca desejada e em seguida na casa para onde deseja movê-la.<br><br>
-        <strong>3. Teclado (Navegação Acessível):</strong><br>
-        &bull; Use as setas <span class="kbd-key">↑</span> <span class="kbd-key">↓</span> <span class="kbd-key">←</span> <span class="kbd-key">→</span> para mover o retículo luminoso pelo tabuleiro.<br>
-        &bull; Pressione <span class="kbd-key">Espaço</span> ou <span class="kbd-key">Enter</span> para selecionar a peça sob o retículo.<br>
-        &bull; Mova o retículo até a casa de destino e pressione <span class="kbd-key">Espaço</span> novamente para confirmar a jogada.<br>
-        &bull; Pressione <span class="kbd-key">Esc</span> para desmarcar ou fechar janelas.
+      <p class="modal-desc" style="text-align: left; font-size: 0.86rem;">
+        <strong>1. Toque ou Mouse:</strong> Toque em qualquer peça branca para ver o <strong>nome dela</strong> lá em cima e as bolinhas mostrando onde ela pode andar. Depois toque na casa escolhida!<br><br>
+        <strong>2. Quer saber qual é uma peça preta?</strong> É só tocar nela que o nome aparece na faixa lá em cima.<br><br>
+        <strong>3. Teclado:</strong> Use as setas <span class="kbd-key">&uarr;</span> <span class="kbd-key">&darr;</span> <span class="kbd-key">&larr;</span> <span class="kbd-key">&rarr;</span> para navegar, <span class="kbd-key">Espaço</span> ou <span class="kbd-key">Enter</span> para selecionar e <span class="kbd-key">Esc</span> para desmarcar.
       </p>
       <button class="modal-btn-primary" id="btnCloseHelp">Entendi, Voltar ao Jogo</button>
     </div>
   </div>
 
-  <!-- JAVASCRIPT COMPLETO EMBUTIDO -->
   <script>
     /* ==========================================================================
        1. BIBLIOTECA DE PEÇAS SVG VETORIAIS DE ALTO CONTRASTE (STAUNTON MINIMALISTA)
@@ -1412,7 +1544,7 @@
     class SynthesizedAudio {
       constructor() {
         this.ctx = null;
-        this.muted = localStorage.getItem('chess_muted') === 'true';
+        this.muted = (localStorage.getItem('chess_sound_muted') ?? localStorage.getItem('chess_muted')) === 'true';
       }
 
       initCtx() {
@@ -1577,9 +1709,29 @@
         });
       }
 
+      playStart() {
+        if (this.muted) return;
+        this.initCtx();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [392.00, 523.25, 659.25].forEach((freq, i) => {
+          const noteTime = t + (i * 0.08);
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, noteTime);
+          gain.gain.setValueAtTime(0.14, noteTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.35);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(noteTime);
+          osc.stop(noteTime + 0.35);
+        });
+      }
+
       toggleMute() {
         this.muted = !this.muted;
-        localStorage.setItem('chess_muted', this.muted);
+        localStorage.setItem('chess_sound_muted', this.muted);
         return this.muted;
       }
     }
@@ -2296,7 +2448,7 @@
     }
 
     /* ==========================================================================
-       5. CONTROLADOR PRINCIPAL DA INTERFACE (UI, EVENTOS E TRÍPLICE ACESSIBILIDADE)
+       5. CONTROLADOR PRINCIPAL DA INTERFACE (MOBILE-FIRST + NOME DAS PEÇAS + TELA INICIAL)
        ========================================================================== */
     class ChessGameController {
       constructor() {
@@ -2304,12 +2456,14 @@
         this.ai = new ChessAI(this.engine);
 
         // Estados de Interação
-        this.selectedSquare = null; // { r, c }
-        this.cursorSquare = { r: 6, c: 4 }; // Inicia focado em e2 (Peão do Rei Branco)
-        this.lastMove = null; // { from: { r, c }, to: { r, c } }
+        this.selectedSquare = null;   // { r, c }
+        this.inspectedSquare = null;  // { r, c } quando toca em peça preta para ver qual é
+        this.cursorSquare = { r: 6, c: 4 };
+        this.lastMove = null;
         this.showHints = true;
         this.isAiThinking = false;
         this.pendingPromotionMove = null;
+        this.matchUnlocked = false;   // Só começa após clicar em "Começar Partida"
 
         // Cronômetro da Partida
         this.timerSeconds = 0;
@@ -2319,22 +2473,40 @@
         // Elementos do DOM
         this.domBoard = document.getElementById('chessBoard');
         this.domReticle = document.getElementById('boardReticle');
-        this.domStatusText = document.getElementById('statusText');
-        this.domStatusIndicator = document.getElementById('statusIndicator');
         this.domGameTimer = document.getElementById('gameTimer');
+
+        // Faixa de Peça Selecionada
+        this.domBanner = document.getElementById('pieceInfoBanner');
+        this.domBannerIcon = document.getElementById('pieceBannerIcon');
+        this.domBannerTitle = document.getElementById('pieceBannerTitle');
+        this.domBannerColorTag = document.getElementById('pieceColorTag');
+        this.domBannerDesc = document.getElementById('pieceBannerDesc');
+
+        // Tela Inicial & Menu Sanduíche
+        this.domStartOverlay = document.getElementById('startOverlay');
+        this.domBtnStartGame = document.getElementById('btnStartGame');
+        this.domStartDiffSelect = document.getElementById('startDifficultySelect');
+        this.domDrawerDiffSelect = document.getElementById('drawerDifficultySelect');
+        this.domBtnMenuToggle = document.getElementById('btnMenuToggle');
+        this.domDrawerBackdrop = document.getElementById('drawerBackdrop');
+        this.domDrawerPanel = document.getElementById('drawerPanel');
+        this.domBtnCloseDrawer = document.getElementById('btnCloseDrawer');
+
+        // Botões do Menu
         this.domBtnHints = document.getElementById('btnToggleHints');
+        this.domHintsBadge = document.getElementById('hintsBadge');
         this.domBtnSound = document.getElementById('btnToggleSound');
+        this.domSoundIcon = document.getElementById('soundIcon');
+        this.domSoundBadge = document.getElementById('soundBadge');
         this.domBtnRestart = document.getElementById('btnRestart');
         this.domBtnHelp = document.getElementById('btnHelp');
+        this.domElementaryLegend = document.getElementById('elementaryLegend');
+
+        // Barras de Peças Capturadas e Vantagem
         this.domWhiteAdv = document.getElementById('whiteAdvantage');
         this.domBlackAdv = document.getElementById('blackAdvantage');
         this.domWhiteCaptured = document.getElementById('whiteCapturedList');
         this.domBlackCaptured = document.getElementById('blackCapturedList');
-
-        // Seletores de Dificuldade (Lateral e Card da IA) e Legenda Didática
-        this.domHudDiffSelect = document.getElementById('hudDifficultySelect');
-        this.domCardDiffSelect = document.getElementById('cardDifficultySelect');
-        this.domElementaryLegend = document.getElementById('elementaryLegend');
 
         // Modais
         this.domPromoModal = document.getElementById('promotionModal');
@@ -2352,7 +2524,6 @@
         this.render();
       }
 
-      // Cria as 64 casas do tabuleiro no DOM
       setupBoardDOM() {
         this.domBoard.innerHTML = '';
         this.domBoard.appendChild(this.domReticle);
@@ -2364,9 +2535,9 @@
             sq.dataset.row = r;
             sq.dataset.col = c;
 
-            // Suporte Touch e Mouse unificado e sem atraso
             sq.addEventListener('click', (e) => {
               e.preventDefault();
+              this.domBoard.classList.remove('keyboard-nav');
               this.handleSquareInteraction(r, c);
             });
 
@@ -2375,8 +2546,25 @@
         }
       }
 
+      openDrawer() {
+        this.domDrawerBackdrop.classList.add('open');
+        this.domDrawerPanel.classList.add('open');
+      }
+
+      closeDrawer() {
+        this.domDrawerBackdrop.classList.remove('open');
+        this.domDrawerPanel.classList.remove('open');
+      }
+
+      startMatch() {
+        this.matchUnlocked = true;
+        this.domStartOverlay.classList.add('hidden');
+        sound.initCtx();
+        sound.playStart();
+        this.render();
+      }
+
       setupEventListeners() {
-        // Inicialização de áudio em qualquer interação do usuário
         const unlockAudio = () => {
           sound.initCtx();
           window.removeEventListener('pointerdown', unlockAudio);
@@ -2385,95 +2573,94 @@
         window.addEventListener('pointerdown', unlockAudio);
         window.addEventListener('keydown', unlockAudio);
 
-        // Seletor de Dificuldade (Sincronização bidirecional entre Topo e Painel da IA)
+        // Botão Gigante "Começar Partida"
+        this.domBtnStartGame.addEventListener('click', () => {
+          this.startMatch();
+        });
+
+        // Menu Sanduíche
+        this.domBtnMenuToggle.addEventListener('click', () => this.openDrawer());
+        this.domBtnCloseDrawer.addEventListener('click', () => this.closeDrawer());
+        this.domDrawerBackdrop.addEventListener('click', () => this.closeDrawer());
+
+        // Seletor de Dificuldade (Tela Inicial e Menu)
         const onDiffChange = (e) => {
-          const newLevel = e.target.value;
-          this.updateDifficultyUI(newLevel);
+          this.updateDifficultyUI(e.target.value);
           sound.playSelect();
+          this.render();
         };
+        this.domStartDiffSelect.addEventListener('change', onDiffChange);
+        this.domDrawerDiffSelect.addEventListener('change', onDiffChange);
 
-        if (this.domHudDiffSelect) {
-          this.domHudDiffSelect.addEventListener('change', onDiffChange);
-        }
-        if (this.domCardDiffSelect) {
-          this.domCardDiffSelect.addEventListener('change', onDiffChange);
-        }
-
-        // Alternador de Dicas de Movimento
+        // Dicas de Movimento
         this.domBtnHints.addEventListener('click', () => {
           this.showHints = !this.showHints;
           this.domBtnHints.classList.toggle('active', this.showHints);
+          this.domHintsBadge.textContent = this.showHints ? 'Ligado' : 'Desligado';
+          sound.playSelect();
           this.render();
         });
 
-        // Alternador de Áudio
+        // Som
         this.domBtnSound.addEventListener('click', () => {
           sound.toggleMute();
           this.updateAudioIcons();
           if (!sound.muted) sound.playSelect();
         });
 
-        // Botão Reiniciar
+        // Reiniciar
         this.domBtnRestart.addEventListener('click', () => {
+          this.closeDrawer();
           this.resetGame();
         });
 
-        // Modais de Ajuda e Fim de Partida
+        // Ajuda
         this.domBtnHelp.addEventListener('click', () => {
+          this.closeDrawer();
           this.domHelpModal.classList.add('active');
         });
         document.getElementById('btnCloseHelp').addEventListener('click', () => {
           this.domHelpModal.classList.remove('active');
         });
+
+        // Jogar Novamente
         document.getElementById('btnPlayAgain').addEventListener('click', () => {
           this.domResultModal.classList.remove('active');
           this.resetGame();
         });
 
-        // Modal de Promoção de Peão
+        // Promoção de Peão
         const promoButtons = this.domPromoModal.querySelectorAll('.promotion-btn');
         promoButtons.forEach(btn => {
           btn.addEventListener('click', () => {
-            const chosen = btn.dataset.piece;
-            this.confirmPromotion(chosen);
+            this.confirmPromotion(btn.dataset.piece);
           });
         });
 
-        // Preenche ícones do modal de promoção com as peças brancas em SVG
         document.getElementById('promoIconQ').innerHTML = PIECE_SVGS.wq;
         document.getElementById('promoIconR').innerHTML = PIECE_SVGS.wr;
         document.getElementById('promoIconB').innerHTML = PIECE_SVGS.wb;
         document.getElementById('promoIconN').innerHTML = PIECE_SVGS.wn;
 
-        // NAVEGAÇÃO COMPLETA POR TECLADO
+        // Teclado
         window.addEventListener('keydown', (e) => this.handleKeyDown(e));
       }
 
       updateDifficultyUI(level) {
         this.ai.setDifficulty(level);
-        if (this.domHudDiffSelect) this.domHudDiffSelect.value = level;
-        if (this.domCardDiffSelect) this.domCardDiffSelect.value = level;
+        if (this.domStartDiffSelect) this.domStartDiffSelect.value = level;
+        if (this.domDrawerDiffSelect) this.domDrawerDiffSelect.value = level;
 
         const roleText = {
-          super_child: 'Pretas • 🌟 Super Elementar (Com Dicas)',
-          child: 'Pretas • 🎈 Criança (7 anos)',
-          easy: 'Pretas • 🌱 Fácil (Iniciante)',
-          medium: 'Pretas • ⚖️ Médio (Normal)',
-          hard: 'Pretas • 🏆 Desafiador (Avançado)'
-        };
-        const footerText = {
-          super_child: 'Nível Super Elementar &bull; Bolinhas roxas indicam perigo e verdes a melhor jogada',
-          child: 'Modo Amigável para Crianças &bull; Lances acolhedores e divertidos',
-          easy: 'Nível Iniciante &bull; Partidas leves com imprecisões frequentes',
-          medium: 'Nível Intermediário &bull; Resposta balanceada e didática',
-          hard: 'Nível Avançado &bull; Jogo posicional e atenção tática'
+          super_child: '• Super Elementar',
+          child: '• Criança (7 anos)',
+          easy: '• Fácil',
+          medium: '• Médio',
+          hard: '• Desafiador'
         };
 
         const roleEl = document.getElementById('blackPlayerRole');
         if (roleEl) roleEl.textContent = roleText[level] || roleText.super_child;
-
-        const footerEl = document.getElementById('aiFooterDescription');
-        if (footerEl) footerEl.innerHTML = footerText[level] || footerText.super_child;
 
         if (this.domElementaryLegend) {
           this.domElementaryLegend.style.display = (level === 'super_child') ? 'flex' : 'none';
@@ -2481,15 +2668,13 @@
       }
 
       updateAudioIcons() {
-        const on = document.getElementById('soundIconOn');
-        const off = document.getElementById('soundIconOff');
         if (sound.muted) {
-          on.style.display = 'none';
-          off.style.display = 'block';
+          this.domSoundIcon.className = 'bi bi-volume-mute-fill';
+          this.domSoundBadge.textContent = 'Mudo';
           this.domBtnSound.classList.remove('active');
         } else {
-          on.style.display = 'block';
-          off.style.display = 'none';
+          this.domSoundIcon.className = 'bi bi-volume-up-fill';
+          this.domSoundBadge.textContent = 'Ligado';
           this.domBtnSound.classList.add('active');
         }
       }
@@ -2519,78 +2704,108 @@
         this.domGameTimer.textContent = '00:00';
         this.engine.reset();
         this.selectedSquare = null;
+        this.inspectedSquare = null;
         this.lastMove = null;
         this.cursorSquare = { r: 6, c: 4 };
         this.isAiThinking = false;
         this.pendingPromotionMove = null;
         this.domResultModal.classList.remove('active');
         this.domPromoModal.classList.remove('active');
+        sound.playStart();
         this.render();
       }
 
       /* ==========================================================================
-         GERENCIAMENTO DE INTERAÇÃO (TOUCH, MOUSE E TECLADO)
+         INTERAÇÃO (TOQUE, MOUSE E TECLADO)
          ========================================================================== */
       handleSquareInteraction(r, c) {
+        if (!this.matchUnlocked) return;
         if (this.isAiThinking) return;
         const status = this.engine.getGameStatus();
         if (status.over) return;
 
-        // Atualiza o cursor do teclado para perfeita sincronia tríplice
         this.cursorSquare = { r, c };
         this.updateReticle();
 
-        const currentTurn = this.engine.turn;
-        if (currentTurn !== 'w') return; // Humano joga de brancas
+        if (this.engine.turn !== 'w') return;
 
         const clickedPiece = this.engine.board[r][c];
 
-        // 1. Se nenhuma peça estiver selecionada
+        // 1. Nenhuma peça selecionada ainda
         if (!this.selectedSquare) {
           if (clickedPiece && clickedPiece[0] === 'w') {
             this.selectedSquare = { r, c };
+            this.inspectedSquare = null;
             sound.playSelect();
+            this.render();
+          } else if (clickedPiece && clickedPiece[0] === 'b') {
+            // Mostra o nome da peça preta para o Pedro saber qual peça é!
+            this.inspectedSquare = { r, c };
+            sound.playSelect();
+            this.render();
+          } else {
+            this.inspectedSquare = null;
             this.render();
           }
           return;
         }
 
-        // 2. Se já houver peça selecionada
+        // 2. Já existe peça branca selecionada
         const legalMoves = this.engine.getLegalMoves('w');
         const selectedMoves = legalMoves.filter(m => m.from.r === this.selectedSquare.r && m.from.c === this.selectedSquare.c);
         const targetMove = selectedMoves.find(m => m.to.r === r && m.to.c === c);
 
         if (targetMove) {
-          // Lance válido!
+          this.inspectedSquare = null;
           if (targetMove.promo) {
-            // Requer escolha de promoção de peão
             this.pendingPromotionMove = { from: targetMove.from, to: targetMove.to, capture: targetMove.capture };
             this.openPromotionModal();
           } else {
             this.executeHumanMove(targetMove);
           }
         } else if (clickedPiece && clickedPiece[0] === 'w') {
-          // Clicou em outra peça branca: alterna seleção
-          this.selectedSquare = { r, c };
+          // Clicou na mesma peça? Desmarca; outra branca? Seleciona a nova
+          if (this.selectedSquare.r === r && this.selectedSquare.c === c) {
+            this.selectedSquare = null;
+          } else {
+            this.selectedSquare = { r, c };
+          }
+          this.inspectedSquare = null;
+          sound.playSelect();
+          this.render();
+        } else if (clickedPiece && clickedPiece[0] === 'b') {
+          // Peça preta que não pode ser capturada agora: desmarca e mostra o nome dela
+          this.selectedSquare = null;
+          this.inspectedSquare = { r, c };
           sound.playSelect();
           this.render();
         } else {
-          // Clicou em casa inválida ou no vazio: desmarca
           this.selectedSquare = null;
+          this.inspectedSquare = null;
           this.render();
         }
       }
 
       handleKeyDown(e) {
-        // Se modal de promoção estiver aberto, atalhos de seleção (1, 2, 3, 4 ou D, T, B, C)
+        // Tela inicial aberta: Enter ou Espaço começa a partida
+        if (!this.matchUnlocked) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.startMatch();
+          }
+          return;
+        }
+
+        // Modal de promoção aberto
         if (this.domPromoModal.classList.contains('active')) {
-          if (e.key === '1' || e.key.toLowerCase() === 'd' || e.key.toLowerCase() === 'q') {
+          const k = e.key.toLowerCase();
+          if (k === '1' || k === 'r' || k === 'd' || k === 'q') {
             this.confirmPromotion('q');
-          } else if (e.key === '2' || e.key.toLowerCase() === 't' || e.key.toLowerCase() === 'r') {
+          } else if (k === '2' || k === 't') {
             this.confirmPromotion('r');
-          } else if (e.key === '3' || e.key.toLowerCase() === 'b') {
+          } else if (k === '3' || k === 'b') {
             this.confirmPromotion('b');
-          } else if (e.key === '4' || e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'n') {
+          } else if (k === '4' || k === 'c' || k === 'n') {
             this.confirmPromotion('n');
           } else if (e.key === 'Escape') {
             this.closePromotionModal();
@@ -2598,22 +2813,21 @@
           return;
         }
 
-        // Fechar modais com Escape
         if (e.key === 'Escape') {
+          this.closeDrawer();
           this.domHelpModal.classList.remove('active');
           this.selectedSquare = null;
+          this.inspectedSquare = null;
           this.render();
           return;
         }
 
-        // Se modal de fim de jogo estiver ativo
         if (this.domResultModal.classList.contains('active') && (e.key === 'Enter' || e.key === ' ')) {
           this.domResultModal.classList.remove('active');
           this.resetGame();
           return;
         }
 
-        // Navegação pelo Retículo do Teclado (Arrow Keys)
         let handled = false;
         if (e.key === 'ArrowUp') {
           this.cursorSquare.r = Math.max(0, this.cursorSquare.r - 1);
@@ -2634,6 +2848,7 @@
 
         if (handled) {
           e.preventDefault();
+          this.domBoard.classList.add('keyboard-nav');
           this.updateReticle();
         }
       }
@@ -2676,19 +2891,18 @@
         const captured = this.engine.applyMove(move);
         this.lastMove = { from: { ...move.from }, to: { ...move.to } };
 
-        // Som de captura ou movimento suave de madeira
         if (captured) {
           sound.playCapture();
         } else {
           sound.playMove();
         }
 
-        // Verifica status após lance
         const statusAfter = this.engine.getGameStatus();
         const san = this.engine.moveToSan(move, movingPiece, statusAfter.inCheck, statusAfter.over && statusAfter.reason === 'checkmate');
 
         this.addMoveToHistory(san, 'w');
         this.selectedSquare = null;
+        this.inspectedSquare = null;
         this.render();
 
         if (statusAfter.over) {
@@ -2700,18 +2914,16 @@
           sound.playCheck();
         }
 
-        // Dispara turno da IA com atraso natural pedagógico (600ms a 1000ms)
         this.triggerAiTurn();
       }
 
       triggerAiTurn() {
         this.isAiThinking = true;
-        this.domStatusText.textContent = 'Computador pensando...';
-        this.domStatusIndicator.className = 'status-indicator thinking';
+        this.updatePieceBanner(this.engine.getGameStatus(), null, null);
 
         let minDelay = 550, maxDelay = 900;
-        if (this.ai.difficulty === 'child') {
-          minDelay = 450; maxDelay = 700;
+        if (this.ai.difficulty === 'child' || this.ai.difficulty === 'super_child') {
+          minDelay = 450; maxDelay = 750;
         } else if (this.ai.difficulty === 'hard') {
           minDelay = 750; maxDelay = 1200;
         }
@@ -2724,10 +2936,10 @@
           const aiMove = this.ai.chooseMove();
           if (!aiMove) {
             this.isAiThinking = false;
+            this.render();
             return;
           }
 
-          // Se o peão da IA promover, escolhe Dama por padrão
           if (aiMove.to.r === 7 && this.engine.board[aiMove.from.r][aiMove.from.c] === 'bp') {
             aiMove.promo = 'q';
           }
@@ -2774,31 +2986,27 @@
         if (status.result === 'white_won') {
           sound.playVictory();
           titleEl.textContent = 'Vitória por Xeque-mate!';
-          titleEl.style.color = '#38bdf8';
-          if (this.ai.difficulty === 'child') {
-            descEl.textContent = 'Parabéns, campeão! 🌟 Você planejou seus lances com sabedoria e venceu a partida de forma brilhante!';
-          } else {
-            descEl.textContent = 'Espetacular! Você superou a defesa do computador e conquistou a partida com maestria.';
-          }
+          titleEl.style.color = '#ffce00';
+          descEl.textContent = 'Parabéns, campeão! Você planejou seus lances com inteligência e venceu a partida!';
         } else if (status.result === 'black_won') {
           sound.playDrawOrDefeat();
-          titleEl.textContent = 'Derrota por Xeque-mate';
+          titleEl.textContent = 'Fim de Partida';
           titleEl.style.color = '#f87171';
-          descEl.textContent = 'O computador encontrou o mate desta vez. Que tal jogar novamente e buscar a revanche?';
+          descEl.textContent = 'O computador venceu desta vez. Que tal clicar em Jogar Novamente para a revanche?';
         } else {
           sound.playDrawOrDefeat();
           titleEl.textContent = 'Empate';
-          titleEl.style.color = '#cbd5e1';
+          titleEl.style.color = '#e6edf3';
           if (status.reason === 'stalemate') {
-            descEl.textContent = 'Partida empatada por Afogamento! O jogador da vez não possui lances legais e o rei não está em xeque.';
+            descEl.textContent = 'Empate por Afogamento! Nenhum lance legal sobrou e o Rei não está em xeque.';
           } else {
-            descEl.textContent = 'Partida empatada por Material Insuficiente para aplicar xeque-mate.';
+            descEl.textContent = 'Empate por Material Insuficiente para dar xeque-mate.';
           }
         }
 
         setTimeout(() => {
           this.domResultModal.classList.add('active');
-        }, 600);
+        }, 550);
       }
 
       addMoveToHistory(san, color) {
@@ -2806,7 +3014,7 @@
       }
 
       /* ==========================================================================
-         SISTEMA INTELIGENTE DE RECOMENDAÇÃO E AVALIAÇÃO DIDÁTICA (SUPER ELEMENTAR)
+         AVALIAÇÃO DIDÁTICA (MODO SUPER ELEMENTAR)
          ========================================================================== */
       scoreWhiteMove(move) {
         const piece = this.engine.board[move.from.r][move.from.c];
@@ -2815,7 +3023,6 @@
         const pieceValues = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
         let score = 0;
 
-        // 1. Simula lance para verificar xeque-mate e segurança
         const sim = this.engine.clone();
         sim.applyMove(move, false);
         const status = sim.getGameStatus();
@@ -2824,7 +3031,6 @@
           return 99999;
         }
 
-        // 2. Recompensa alta por capturar material adversário
         if (move.capture) {
           const capType = move.capture[1];
           score += (pieceValues[capType] || 100) * 1.5;
@@ -2833,90 +3039,41 @@
           }
         }
 
-        // 3. Segurança da casa de destino
         const isAttacked = sim.isSquareAttacked(move.to.r, move.to.c, 'b', sim.board);
         const isDefended = sim.isSquareAttacked(move.to.r, move.to.c, 'w', sim.board);
 
         if (isAttacked) {
           if (!isDefended) {
             score -= (pieceValues[pieceType] || 100);
-          } else {
-            if ((pieceValues[pieceType] || 100) > 100) {
-              score -= ((pieceValues[pieceType] || 100) * 0.4);
-            }
+          } else if ((pieceValues[pieceType] || 100) > 100) {
+            score -= ((pieceValues[pieceType] || 100) * 0.4);
           }
         }
 
-        // 4. Salvar peça atualmente ameaçada (fuga para casa segura)
-        const currentlyAttacked = this.engine.isSquareAttacked(move.from.r, move.from.c, 'b', this.engine.board);
-        if (currentlyAttacked && !isAttacked) {
-          score += (pieceValues[pieceType] || 100);
+        const wasAttacked = this.engine.isSquareAttacked(move.from.r, move.from.c, 'b', this.engine.board);
+        if (wasAttacked && !isAttacked) {
+          score += (pieceValues[pieceType] || 100) * 0.7;
         }
 
-        // 5. Aplicar xeque no rei adversário
-        if (status.inCheck) {
-          score += 45;
-        }
+        if (status.inCheck) score += 45;
+        if (move.isCastling) score += 60;
+        if (move.promo) score += 700;
 
-        // 6. Roque
-        if (move.isCastling) {
-          score += 70;
-        }
-
-        // 7. Controle de centro e desenvolvimento
         const centerDist = Math.abs(3.5 - move.to.r) + Math.abs(3.5 - move.to.c);
         score += (7 - centerDist) * 4;
 
         if ((pieceType === 'n' || pieceType === 'b') && move.from.r === 7) {
-          score += 25;
+          score += 22;
         }
-        if (pieceType === 'p' && (move.from.c === 3 || move.from.c === 4)) {
-          score += 30;
-        }
-
-        if (move.promo === 'q') score += 1000;
 
         return score;
-      }
-
-      getOverallBestWhiteMove() {
-        const legalMoves = this.engine.getLegalMoves('w');
-        if (legalMoves.length === 0) return null;
-
-        let best = null;
-        let maxScore = -Infinity;
-
-        for (const m of legalMoves) {
-          const score = this.scoreWhiteMove(m);
-          if (score > maxScore) {
-            maxScore = score;
-            best = { move: m, score };
-          }
-        }
-        return best;
-      }
-
-      getBestMoveForSelectedPiece(pieceMoves) {
-        if (!pieceMoves || pieceMoves.length === 0) return null;
-
-        let best = null;
-        let maxScore = -Infinity;
-
-        for (const m of pieceMoves) {
-          const score = this.scoreWhiteMove(m);
-          if (score > maxScore) {
-            maxScore = score;
-            best = { move: m, score };
-          }
-        }
-        return best;
       }
 
       isMoveDangerousForWhite(move) {
         const piece = this.engine.board[move.from.r][move.from.c];
         if (!piece) return false;
         const pieceType = piece[1];
-        const pieceVal = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 }[pieceType] || 100;
+        const pieceValues = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
 
         const sim = this.engine.clone();
         sim.applyMove(move, false);
@@ -2925,30 +3082,166 @@
         if (!isAttacked) return false;
 
         const isDefended = sim.isSquareAttacked(move.to.r, move.to.c, 'w', sim.board);
-        // Se atacado e desprotegido, com certeza fica em perigo!
         if (!isDefended) return true;
 
-        // Se for peça de valor alto (Dama, Torre, Cavalo, Bispo):
-        // Se for atacada por peão adversário, a troca é muito prejudicial
-        const pawnAttacked = (move.to.r - 1 >= 0) && (
-          (move.to.c - 1 >= 0 && sim.board[move.to.r - 1][move.to.c - 1] === 'bp') ||
-          (move.to.c + 1 <= 7 && sim.board[move.to.r - 1][move.to.c + 1] === 'bp')
-        );
-        if (pawnAttacked && pieceVal > 100) return true;
+        if (move.capture) {
+          const capVal = pieceValues[move.capture[1]] || 100;
+          const myVal = pieceValues[pieceType] || 100;
+          return myVal > capVal + 50;
+        }
 
-        // Dama e Torre atacadas mesmo defendidas representam risco de troca prejudicial
-        if (pieceType === 'q' || pieceType === 'r') return true;
+        return (pieceValues[pieceType] || 100) >= 300;
+      }
 
-        return false;
+      getBestMoveForSelectedPiece(validDestinations) {
+        if (!validDestinations || validDestinations.length === 0) return null;
+        let best = null;
+        let maxScore = -Infinity;
+        for (const m of validDestinations) {
+          const s = this.scoreWhiteMove(m);
+          if (s > maxScore) {
+            maxScore = s;
+            best = { move: m, score: s };
+          }
+        }
+        return best;
+      }
+
+      getOverallBestWhiteMove() {
+        const allLegal = this.engine.getLegalMoves('w');
+        if (allLegal.length === 0) return null;
+        let best = null;
+        let maxScore = -Infinity;
+        for (const m of allLegal) {
+          const s = this.scoreWhiteMove(m);
+          if (s > maxScore) {
+            maxScore = s;
+            best = { move: m, score: s };
+          }
+        }
+        return best;
       }
 
       /* ==========================================================================
-         RENDERIZAÇÃO VISUAL COMPLETA DO TABULEIRO E PAINÉIS
+         DADOS AMIGÁVEIS DAS PEÇAS (COM RAINHA!)
+         ========================================================================== */
+      getPieceDetails(code) {
+        if (!code) return null;
+        const info = {
+          p: { name: 'Peão', tip: 'Anda para frente (1 ou 2 casas no início) e captura na diagonal.' },
+          n: { name: 'Cavalo', tip: 'Pula em formato de L e pode saltar por cima das outras peças!' },
+          b: { name: 'Bispo', tip: 'Anda pelas diagonais quantas casas livres quiser.' },
+          r: { name: 'Torre', tip: 'Anda em linha reta: frente, trás e para os lados.' },
+          q: { name: 'Rainha', tip: 'A peça mais forte! Anda em linha reta e nas diagonais.' },
+          k: { name: 'Rei', tip: 'Anda 1 casa para qualquer lado. Proteja sempre o seu Rei!' }
+        };
+        const base = info[code[1]] || { name: 'Peça', tip: '' };
+        const isWhite = code[0] === 'w';
+        return {
+          name: base.name,
+          tip: base.tip,
+          isWhite,
+          colorLabel: isWhite ? 'Sua peça (Brancas)' : 'Computador (Pretas)'
+        };
+      }
+
+      getPieceName(code) {
+        const d = this.getPieceDetails(code);
+        if (!d) return 'Peça';
+        return d.name;
+      }
+
+      updatePieceBanner(status, suggestedPiece, validCount) {
+        this.domBanner.classList.remove('has-piece', 'is-check');
+        this.domBannerIcon.classList.remove('light-bg');
+
+        // 1. Computador pensando
+        if (this.isAiThinking) {
+          this.domBannerIcon.innerHTML = '<i class="bi bi-cpu-fill"></i>';
+          this.domBannerTitle.textContent = 'Computador pensando...';
+          this.domBannerColorTag.style.display = 'none';
+          this.domBannerDesc.textContent = 'Aguarde um segundinho enquanto as Pretas escolhem o lance.';
+          return;
+        }
+
+        // 2. Fim de jogo
+        if (status.over) {
+          this.domBannerIcon.innerHTML = '<i class="bi bi-trophy-fill"></i>';
+          this.domBannerTitle.textContent =
+            status.result === 'white_won' ? 'Você venceu!' :
+            status.result === 'black_won' ? 'Vitória do Computador' : 'Partida Empatada';
+          this.domBannerColorTag.style.display = 'none';
+          this.domBannerDesc.textContent = 'Abra o menu ou clique em Jogar Novamente para outra partida.';
+          return;
+        }
+
+        // 3. Peça branca selecionada pelo Pedro!
+        if (this.selectedSquare) {
+          const code = this.engine.board[this.selectedSquare.r][this.selectedSquare.c];
+          const details = this.getPieceDetails(code);
+          if (details) {
+            this.domBanner.classList.add('has-piece');
+            this.domBannerIcon.innerHTML = PIECE_SVGS[code] || '';
+            this.domBannerTitle.textContent = details.name;
+            this.domBannerColorTag.textContent = details.colorLabel;
+            this.domBannerColorTag.classList.remove('enemy');
+            this.domBannerColorTag.style.display = 'inline-block';
+
+            if (validCount === 0) {
+              this.domBannerDesc.textContent = `${details.name} está bloqueado agora. Escolha outra peça branca!`;
+            } else if (this.ai.difficulty === 'super_child' && suggestedPiece) {
+              const suggCode = this.engine.board[suggestedPiece.r][suggestedPiece.c];
+              const suggName = this.getPieceName(suggCode);
+              this.domBannerDesc.textContent = `${details.tip} Dica: mover o(a) ${suggName} (em dourado) é ainda melhor!`;
+            } else if (this.ai.difficulty === 'super_child') {
+              this.domBannerDesc.textContent = `${details.tip} Siga a bolinha verde!`;
+            } else {
+              this.domBannerDesc.textContent = details.tip;
+            }
+            return;
+          }
+        }
+
+        // 4. Peça preta tocada para saber qual é!
+        if (this.inspectedSquare) {
+          const code = this.engine.board[this.inspectedSquare.r][this.inspectedSquare.c];
+          const details = this.getPieceDetails(code);
+          if (details) {
+            this.domBanner.classList.add('has-piece');
+            this.domBannerIcon.classList.add('light-bg');
+            this.domBannerIcon.innerHTML = PIECE_SVGS[code] || '';
+            this.domBannerTitle.textContent = details.name;
+            this.domBannerColorTag.textContent = details.colorLabel;
+            this.domBannerColorTag.classList.add('enemy');
+            this.domBannerColorTag.style.display = 'inline-block';
+            this.domBannerDesc.textContent = `${details.tip} Toque em uma peça branca para mover.`;
+            return;
+          }
+        }
+
+        // 5. Rei em Xeque
+        if (status.inCheck) {
+          this.domBanner.classList.add('is-check');
+          this.domBannerIcon.innerHTML = '<i class="bi bi-exclamation-triangle-fill" style="color: #ef4444;"></i>';
+          this.domBannerTitle.textContent = 'Atenção: seu Rei está em Xeque!';
+          this.domBannerColorTag.style.display = 'none';
+          this.domBannerDesc.textContent = 'Proteja o seu Rei movendo ele ou bloqueando o ataque.';
+          return;
+        }
+
+        // 6. Padrão: Sua vez
+        this.domBannerIcon.innerHTML = '<i class="bi bi-hand-index-thumb"></i>';
+        this.domBannerTitle.textContent = 'Sua vez! Toque em uma peça branca';
+        this.domBannerColorTag.style.display = 'none';
+        this.domBannerDesc.textContent = 'Toque em qualquer peça para ver o nome dela e onde ela pode andar.';
+      }
+
+      /* ==========================================================================
+         RENDERIZAÇÃO DO TABULEIRO E PAINÉIS
          ========================================================================== */
       render() {
         const status = this.engine.getGameStatus();
 
-        // 1. Calcula Melhor Lance Geral e Avaliação Didática
         let overallBestMove = null;
         let suggestedPiece = null;
         let bestMoveForSelectedPiece = null;
@@ -2957,164 +3250,110 @@
           overallBestMove = this.getOverallBestWhiteMove();
         }
 
-        // 2. Calcula Casas Válidas para Peça Selecionada
         let validDestinations = [];
         if (this.selectedSquare && !this.isAiThinking) {
           const legalMoves = this.engine.getLegalMoves(this.engine.turn);
           validDestinations = legalMoves.filter(m => m.from.r === this.selectedSquare.r && m.from.c === this.selectedSquare.c);
           bestMoveForSelectedPiece = this.getBestMoveForSelectedPiece(validDestinations);
 
-          // Modo Super Elementar: Verifica se a peça clicada é ideal ou se sugere outra
           if (this.ai.difficulty === 'super_child' && overallBestMove) {
-            const isOptimalPiece = (this.selectedSquare.r === overallBestMove.move.from.r && this.selectedSquare.c === overallBestMove.move.from.c);
+            const isOptimalPiece = (
+              this.selectedSquare.r === overallBestMove.move.from.r &&
+              this.selectedSquare.c === overallBestMove.move.from.c
+            );
             const scoreDiff = (overallBestMove.score || 0) - (bestMoveForSelectedPiece ? bestMoveForSelectedPiece.score : 0);
 
             if (!isOptimalPiece && scoreDiff >= 30) {
               suggestedPiece = overallBestMove.move.from;
-              if (this.domStatusText) {
-                const suggCode = this.engine.board[suggestedPiece.r][suggestedPiece.c];
-                const suggName = this.getPieceName(suggCode || 'wp');
-                this.domStatusText.textContent = `💡 Dica: Mover o ${suggName} (em destaque) é mais vantajoso!`;
-              }
-            } else {
-              if (this.domStatusText) {
-                this.domStatusText.textContent = '⭐ Ótima peça! Siga a bolinha verde brilhante.';
-              }
             }
           }
         }
 
-        // 3. Atualiza Status do HUD se não estiver em dica de peça
-        if (!this.isAiThinking && (!this.selectedSquare || this.ai.difficulty !== 'super_child')) {
-          if (status.over) {
-            this.domStatusText.textContent = status.result === 'white_won' ? 'Vitória das Brancas!' : status.result === 'black_won' ? 'Vitória das Pretas!' : 'Partida Empatada';
-            this.domStatusIndicator.className = 'status-indicator';
-          } else if (status.inCheck) {
-            this.domStatusText.textContent = status.turn === 'w' ? 'Atenção: Você está em Xeque!' : 'Xeque no Rei adversário!';
-            this.domStatusIndicator.className = 'status-indicator check';
-          } else {
-            this.domStatusText.textContent = status.turn === 'w' ? 'Sua vez (Brancas)' : 'Aguardando o adversário...';
-            this.domStatusIndicator.className = 'status-indicator';
-          }
-        }
+        // Atualiza a Faixa Grande com o Nome da Peça!
+        this.updatePieceBanner(status, suggestedPiece, validDestinations.length);
 
-        // Posição de rei sob xeque
         const checkedKingPos = status.inCheck ? this.engine.findKing(status.turn) : null;
 
-        // 4. Renderiza cada casa 8x8
         const squareEls = this.domBoard.querySelectorAll('.square');
         squareEls.forEach(sq => {
           const r = parseInt(sq.dataset.row, 10);
           const c = parseInt(sq.dataset.col, 10);
           const piece = this.engine.board[r][c];
 
-          // Limpa classes e elementos filhos anteriores
           sq.className = `square ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
           sq.innerHTML = '';
 
-          // Destaque de último lance jogado
           if (this.lastMove) {
             if (this.lastMove.from.r === r && this.lastMove.from.c === c) sq.classList.add('last-move-from');
             if (this.lastMove.to.r === r && this.lastMove.to.c === c) sq.classList.add('last-move-to');
           }
 
-          // Destaque de peça selecionada
           if (this.selectedSquare && this.selectedSquare.r === r && this.selectedSquare.c === c) {
             sq.classList.add('selected');
           }
 
-          // Destaque de Rei em Xeque
+          if (this.inspectedSquare && this.inspectedSquare.r === r && this.inspectedSquare.c === c) {
+            sq.classList.add('inspected');
+          }
+
           if (checkedKingPos && checkedKingPos.r === r && checkedKingPos.c === c) {
             sq.classList.add('in-check');
           }
 
-          // Destaque de Peça Alternativa Sugerida pela IA (Super Elementar)
           if (suggestedPiece && suggestedPiece.r === r && suggestedPiece.c === c) {
             sq.classList.add('suggested-piece');
             const badge = document.createElement('div');
             badge.className = 'suggested-badge';
-            badge.textContent = '💡 Dica';
-            badge.title = 'A IA sugere mover esta peça!';
+            badge.innerHTML = '<i class="bi bi-lightbulb-fill"></i> Dica';
             sq.appendChild(badge);
           }
 
-          // Dicas Visuais de Movimento (Modo Didático / Super Elementar)
           if (this.showHints && validDestinations.length > 0) {
             const destMove = validDestinations.find(m => m.to.r === r && m.to.c === c);
             if (destMove) {
               const isCapture = destMove.capture || destMove.isEnPassant;
               const isSuper = (this.ai.difficulty === 'super_child');
-              const isRecommended = isSuper && bestMoveForSelectedPiece && (bestMoveForSelectedPiece.move.to.r === r && bestMoveForSelectedPiece.move.to.c === c);
+              const isRecommended = isSuper && bestMoveForSelectedPiece && (
+                bestMoveForSelectedPiece.move.to.r === r && bestMoveForSelectedPiece.move.to.c === c
+              );
               const isDangerous = isSuper && !isRecommended && this.isMoveDangerousForWhite(destMove);
 
               if (isCapture) {
                 const ring = document.createElement('div');
                 ring.className = 'hint-capture-ring';
-                if (isRecommended) {
-                  ring.classList.add('recommended');
-                  ring.title = 'Melhor captura recomendada! ⭐';
-                } else if (isDangerous) {
-                  ring.classList.add('danger');
-                  ring.title = 'Cuidado! Captura em casa vigiada pelo adversário!';
-                } else {
-                  ring.title = 'Capturar peça adversária';
-                }
+                if (isRecommended) ring.classList.add('recommended');
+                else if (isDangerous) ring.classList.add('danger');
                 sq.appendChild(ring);
               } else {
                 const dot = document.createElement('div');
                 dot.className = 'hint-circle';
-                if (isRecommended) {
-                  dot.classList.add('recommended');
-                  dot.title = 'Melhor jogada recomendada para esta peça! ⭐';
-                } else if (isDangerous) {
-                  dot.classList.add('danger');
-                  dot.title = 'Cuidado! Mover para cá colocará a peça em risco!';
-                } else {
-                  dot.title = 'Casa válida';
-                }
+                if (isRecommended) dot.classList.add('recommended');
+                else if (isDangerous) dot.classList.add('danger');
                 sq.appendChild(dot);
               }
             }
           }
 
-          // Renderiza Peça em SVG Vetorial
           if (piece) {
             const pieceContainer = document.createElement('div');
-            pieceContainer.className = 'piece';
+            pieceContainer.className = `piece ${piece[0] === 'w' ? 'white-piece' : 'black-piece'}`;
             pieceContainer.innerHTML = PIECE_SVGS[piece] || '';
             sq.appendChild(pieceContainer);
           }
         });
 
-        // 5. Renderiza Painéis de Peças Capturadas e Vantagem Material
         this.renderCapturedPanels();
-
-        // 6. Atualiza Retículo do Teclado
         this.updateReticle();
-      }
-
-      getPieceName(code) {
-        const names = {
-          p: 'Peão',
-          n: 'Cavalo',
-          b: 'Bispo',
-          r: 'Torre',
-          q: 'Dama',
-          k: 'Rei'
-        };
-        const color = code[0] === 'w' ? 'branco' : 'preto';
-        return `${names[code[1]] || 'Peça'} ${color}`;
       }
 
       renderCapturedPanels() {
         const sortOrder = { q: 1, r: 2, b: 3, n: 4, p: 5 };
 
-        // Peças pretas capturadas pelas brancas (comidas do adversário)
         this.domWhiteCaptured.innerHTML = '';
         if (this.engine.capturedPieces.w.length === 0) {
           const empty = document.createElement('span');
           empty.className = 'captured-empty';
-          empty.textContent = 'Nenhuma peça capturada ainda';
+          empty.textContent = 'Nenhuma capturada';
           this.domWhiteCaptured.appendChild(empty);
         } else {
           this.engine.capturedPieces.w
@@ -3129,12 +3368,11 @@
             });
         }
 
-        // Peças brancas capturadas pelas pretas (computador)
         this.domBlackCaptured.innerHTML = '';
         if (this.engine.capturedPieces.b.length === 0) {
           const empty = document.createElement('span');
           empty.className = 'captured-empty';
-          empty.textContent = 'Nenhuma peça capturada ainda';
+          empty.textContent = 'Nenhuma capturada';
           this.domBlackCaptured.appendChild(empty);
         } else {
           this.engine.capturedPieces.b
@@ -3149,11 +3387,9 @@
             });
         }
 
-        // Cálculo da Vantagem Material
         const valMap = { p: 1, n: 3, b: 3, r: 5, q: 9 };
         let whiteScore = 0;
         let blackScore = 0;
-
         for (let r = 0; r < 8; r++) {
           for (let c = 0; c < 8; c++) {
             const piece = this.engine.board[r][c];
@@ -3181,7 +3417,6 @@
       }
     }
 
-    // Inicialização da Aplicação após carregamento do DOM
     document.addEventListener('DOMContentLoaded', () => {
       window.chessApp = new ChessGameController();
     });
