@@ -9,7 +9,7 @@ Este documento descreve a arquitetura, a identidade visual, os padrões de proje
 > [!IMPORTANT]
 > **REGRAS ESTRITAS DE INTERAÇÃO (VÁLIDAS PARA TODOS OS CHATS DESTE PROJETO):**
 > 1. **Proibido Gerar Código Sem Autorização Explícita:** O assistente (Antigravity/Gemini) **NUNCA** deve criar código, escrever ou alterar arquivos de jogos antes da autorização explícita: **"pode criar"**.
-> 2. **Narração em Voz Alta:** Regra de síntese de voz revogada por Patric em 01/11/2026. Comunicação textual direta.
+> 2. **Narração em Voz Alta:** Sempre falar todas as respostas em voz alta para o Pedro via síntese de voz (PowerShell `System.Speech.Synthesis.SpeechSynthesizer` em `pt-BR`), regra reativada em 16/12/2026.
 > 3. **Design Obrigatório Mobile-First:** **Todos os jogos criados desta plataforma devem ser pensados mobile first.** A tela de celulares e tablets não pode sofrer poluição visual; elementos secundários devem ser acomodados em menu sanduíche (`☰`), controles devem ser nativos para toque e a área útil de jogo deve ser sempre priorizada.
 > 4. **Linguagem Acessível e Acolhedora:** Comunicação adaptada para uma criança de 7 anos e seu pai Patric, em português brasileiro claro, caloroso e encorajador.
 > 5. **Ciclo de Planejamento e Criação:**
@@ -37,6 +37,8 @@ c:\Users\patri\Documents\Pedro\
 ├── xadrez.html      # Xadrez Clássico & Minimalista com IA Multinível e Modo Didático
 ├── basquete.html    # Basquete Kids: Arremessos 3D em 1ª Pessoa, Teleporte (1, 2, 3) e Níveis
 ├── matematica.html  # Matemática Kids: Contas Armadas de Menos (-) e Mais (+) Mobile-First
+├── espaco.html      # Corrida de Meteoritos: Ação Espacial & Reflexos em 5 Níveis
+├── garrafa.html     # Desafio da Garrafa: Bottle Flip de Estante em Estante com Salto Duplo
 ├── img/
 │   └── logo.png     # Logomarca oficial do canal "Alemãozinho Pedro"
 ├── .gitignore       # Ignora capturas de tela temporárias na raiz
@@ -215,6 +217,26 @@ Aplicação educativa e interativa com visual sóbrio estilo GitHub Dark Mode pr
 
 ---
 
+### 4.6. Desafio da Garrafa — `garrafa.html`
+**Título:** *Desafio da Garrafa — Alemãozinho Pedro*
+
+Jogo estilo *Bottle Flip* mobile-first em rolagem lateral onde a criança controla uma garrafa de água (com rótulo nas cores da Alemanha e água animada no interior) que precisa pular de estante em estante, usar salto duplo para desviar de obstáculos e cair em pé na plataforma da Linha de Chegada.
+
+#### Arquitetura Interna e Classes
+- **`BottleAudio`:** Sintetizador Web Audio API para salto, salto duplo, pouso em pé com som de garrafa/água, queda e fanfarra de vitória, com mudo salvo em `localStorage` (`garrafa_sound_muted`).
+- **`ConfettiEffect`:** Sistema de partículas de confetes em Canvas sobreposto ao vencer cada fase.
+- **`BottleFlipGame` (Motor Canvas 2D & Game Loop):**
+  - **Controles Mobile-First e Teclado:** 1 toque na tela (ou `Espaço`/`Seta Cima`/`W`) faz a garrafa pular e girar; 2º toque no ar executa o **Salto Duplo**.
+  - **Exatamente os 5 Obstáculos Combinados:**
+    1. Livros empilhados (`books`)
+    2. Vasinhos (`vase`)
+    3. Caixas (`box`)
+    4. Abajures (`lamp`)
+    5. Estantes que se mexem verticalmente (`moving`)
+  - **5 Fases Progressivas com Linha de Chegada:** Plataforma final quadriculada com bandeira animada, barra de progresso no topo e seletor de fases no menu sanduíche (`☰`).
+
+---
+
 ## 5. Padrões de Estado (`localStorage`)
 
 | Chave `localStorage` | Módulo | Descrição |
@@ -225,6 +247,8 @@ Aplicação educativa e interativa com visual sóbrio estilo GitHub Dark Mode pr
 | `pedroplay_visits_xadrez` | `index.html` | Contador de acessos ao jogo `xadrez.html`. |
 | `pedroplay_visits_basquete` | `index.html` | Contador de acessos ao jogo `basquete.html`. |
 | `pedroplay_visits_matematica` | `index.html` | Contador de acessos ao jogo `matematica.html`. |
+| `pedroplay_visits_espaco` | `index.html` | Contador de acessos ao jogo `espaco.html`. |
+| `pedroplay_visits_garrafa` | `index.html` | Contador de acessos ao jogo `garrafa.html`. |
 | `uno_muted` | `uno.html` | Estado de silenciamento do áudio no UNO (`'true'` / `'false'`). |
 | `chess_sound_muted` | `xadrez.html` | Estado de silenciamento do áudio no Xadrez (`'true'` / `'false'`). |
 | `chess_difficulty` | `xadrez.html` | Nível de dificuldade selecionado (`'super_child'`, `'child'`, `'easy'`, `'medium'`, `'hard'`). |
@@ -234,6 +258,8 @@ Aplicação educativa e interativa com visual sóbrio estilo GitHub Dark Mode pr
 | `pedroplay_math_highscore` | `matematica.html` | Recorde máximo de pontos no desafio de Matemática. |
 | `pedroplay_math_op` | `matematica.html` | Operação selecionada (`'minus'`, `'plus'`, `'mixed'`). |
 | `pedroplay_math_level` | `matematica.html` | Nível de dificuldade selecionado (`1`, `2`, `3`). |
+| `garrafa_sound_muted` | `garrafa.html` | Estado de silenciamento do áudio no Desafio da Garrafa (`'true'` / `'false'`). |
+| `garrafa_completed_levels` | `garrafa.html` | Lista JSON das fases concluídas no Desafio da Garrafa. |
 
 ---
 

@@ -599,7 +599,7 @@
         <i class="bi bi-grid-1x2"></i>
         <span>Jogos Disponíveis</span>
       </span>
-      <span><i class="bi bi-keyboard"></i> Atalhos: Teclas 1, 2, 3, 4, 5 e 6</span>
+      <span><i class="bi bi-keyboard"></i> Atalhos: Teclas 1, 2, 3, 4, 5, 6 e 7</span>
     </div>
 
     <div class="games-grid">
@@ -802,6 +802,39 @@
         </div>
       </a>
 
+      <!-- Jogo 7: Desafio da Garrafa -->
+      <a href="garrafa.html" class="game-card" data-key="7" data-game="garrafa">
+        <div>
+          <div class="card-top">
+            <div class="game-icon-wrap" aria-hidden="true">
+              <i class="bi bi-droplet-half"></i>
+            </div>
+            <div class="card-badges">
+              <span class="visit-pill" title="Quantas vezes Desafio da Garrafa foi acessado">
+                <i class="bi bi-bar-chart-line"></i>
+                <span class="counter-number" id="counter-garrafa">0</span>
+                <span>acessos</span>
+              </span>
+              <span class="key-pill" title="Atalho de teclado: Tecla 7">
+                <i class="bi bi-7-square"></i>
+              </span>
+            </div>
+          </div>
+          <p class="card-category">Habilidade &amp; Bottle Flip</p>
+          <h2 class="card-title">Desafio da Garrafa</h2>
+          <p class="card-desc">
+            Pule de estante em estante com salto duplo, desvie de livros, vasinhos, caixas, abajures e estantes que se mexem, e caia em pé na Linha de Chegada!
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="play-cta">
+            <i class="bi bi-play-circle"></i>
+            <span>Iniciar Jogo</span>
+          </span>
+          <i class="bi bi-arrow-right play-arrow-icon" aria-hidden="true"></i>
+        </div>
+      </a>
+
     </div>
   </main>
 
@@ -830,7 +863,7 @@
     class VisitCounterManager {
       constructor() {
         this.namespace = 'patricschurhaus_pedroplay_v1';
-        this.keys = ['index', 'aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco'];
+        this.keys = ['index', 'aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco', 'garrafa'];
         this.storagePrefix = 'pedroplay_visits_';
       }
 
@@ -852,6 +885,7 @@
         const basqueteEl = document.getElementById('counter-basquete');
         const matematicaEl = document.getElementById('counter-matematica');
         const espacoEl = document.getElementById('counter-espaco');
+        const garrafaEl = document.getElementById('counter-garrafa');
         const totalGamesEl = document.getElementById('counter-total-games');
 
         const cIndex = this.getLocalCount('index');
@@ -861,6 +895,7 @@
         const cBasquete = this.getLocalCount('basquete');
         const cMatematica = this.getLocalCount('matematica');
         const cEspaco = this.getLocalCount('espaco');
+        const cGarrafa = this.getLocalCount('garrafa');
 
         if (indexEl) indexEl.textContent = cIndex.toLocaleString('pt-BR');
         if (aviaoEl) aviaoEl.textContent = cAviao.toLocaleString('pt-BR');
@@ -869,8 +904,9 @@
         if (basqueteEl) basqueteEl.textContent = cBasquete.toLocaleString('pt-BR');
         if (matematicaEl) matematicaEl.textContent = cMatematica.toLocaleString('pt-BR');
         if (espacoEl) espacoEl.textContent = cEspaco.toLocaleString('pt-BR');
+        if (garrafaEl) garrafaEl.textContent = cGarrafa.toLocaleString('pt-BR');
         if (totalGamesEl) {
-          totalGamesEl.textContent = (cAviao + cUno + cXadrez + cBasquete + cMatematica + cEspaco).toLocaleString('pt-BR');
+          totalGamesEl.textContent = (cAviao + cUno + cXadrez + cBasquete + cMatematica + cEspaco + cGarrafa).toLocaleString('pt-BR');
         }
       }
 
@@ -901,7 +937,7 @@
 
       async syncAllCounts() {
         this.updateDOM();
-        for (const key of ['aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco']) {
+        for (const key of ['aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco', 'garrafa']) {
           try {
             const res = await fetch(
               `https://api.counterapi.dev/v1/${this.namespace}/${key}`,
