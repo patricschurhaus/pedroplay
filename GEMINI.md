@@ -39,6 +39,7 @@ c:\Users\patri\Documents\Pedro\
 ├── matematica.html  # Matemática Kids: Contas Armadas de Menos (-) e Mais (+) Mobile-First
 ├── espaco.html      # Corrida de Meteoritos: Ação Espacial & Reflexos em 5 Níveis
 ├── garrafa.html     # Desafio da Garrafa: Bottle Flip de Estante em Estante com Salto Duplo
+├── desfile.html     # Desfile do Estilo: Crie Roupas por Tema, Juízes Interativos e Lojinha de Moedas
 ├── img/
 │   └── logo.png     # Logomarca oficial do canal "Alemãozinho Pedro"
 ├── .gitignore       # Ignora capturas de tela temporárias na raiz
@@ -237,6 +238,23 @@ Jogo estilo *Bottle Flip* mobile-first em rolagem lateral onde a criança contro
 
 ---
 
+### 4.7. Desfile do Estilo — `desfile.html`
+**Título:** *Desfile do Estilo — Alemãozinho Pedro*
+
+Jogo mobile-first de criação de personagens, moda e desfile na passarela onde a criança personaliza meninos e meninas (pele, cabelo, carinha, roupas, acessórios e cores) para 10 temas sorteados, desfila diante de 3 juízes interativos que dão notas e comentários divertidos, e transforma as notas em moedas para comprar roupas especiais e itens lendários na lojinha.
+
+#### Arquitetura Interna e Classes
+- **`DesfileAudio`:** Sintetizador Web Audio API para troca de roupas, pintura de cores, flashes de câmera, revelação dos juízes, moedas, compras e fanfarra de passarela (`desfile_sound_muted`).
+- **`ConfettiEffect`:** Chuva de confetes em Canvas ao finalizar desfiles e comprar itens na lojinha.
+- **`DesfileDoEstiloGame` (Controlador Principal):**
+  - **Personagens Vetoriais SVG (Menino & Menina):** 6 tons de pele, 7 estilos de cabelo com cor livre, 5 expressões faciais e pintura de cor em todas as peças de roupa.
+  - **10 Temas Sorteados:** Dia de Praia, Festa de Gala, Inverno na Neve, Campeão do Esporte, Super-Herói, Viagem ao Espaço, Aventura Pirata, Baile Real, Missão Ninja e Dia de Escola.
+  - **Modos de Tempo no Menu Sanduíche (`☰`):** Escolha entre **Sem Tempo** e **Com Tempo (60s)**.
+  - **Passarela & 3 Juízes Interativos:** Juíza Bela (cores), Juiz Léo (tema) e Juiz Pipoca (acessórios/lendários) avaliam com notas de 6 a 10, reagem ao toque da criança e convertem a pontuação em moedas douradas.
+  - **Lojinha Persistente & Foto PNG:** Compra de trajes temáticos e itens lendários (Coroa Dourada, Capa de Herói, Asas Mágicas, Jetpack, Jaqueta Estrela, Tênis Neon) salvos no `localStorage`, além de exportação de foto do look em PNG.
+
+---
+
 ## 5. Padrões de Estado (`localStorage`)
 
 | Chave `localStorage` | Módulo | Descrição |
@@ -249,6 +267,7 @@ Jogo estilo *Bottle Flip* mobile-first em rolagem lateral onde a criança contro
 | `pedroplay_visits_matematica` | `index.html` | Contador de acessos ao jogo `matematica.html`. |
 | `pedroplay_visits_espaco` | `index.html` | Contador de acessos ao jogo `espaco.html`. |
 | `pedroplay_visits_garrafa` | `index.html` | Contador de acessos ao jogo `garrafa.html`. |
+| `pedroplay_visits_desfile` | `index.html` | Contador de acessos ao jogo `desfile.html`. |
 | `uno_muted` | `uno.html` | Estado de silenciamento do áudio no UNO (`'true'` / `'false'`). |
 | `chess_sound_muted` | `xadrez.html` | Estado de silenciamento do áudio no Xadrez (`'true'` / `'false'`). |
 | `chess_difficulty` | `xadrez.html` | Nível de dificuldade selecionado (`'super_child'`, `'child'`, `'easy'`, `'medium'`, `'hard'`). |
@@ -260,6 +279,11 @@ Jogo estilo *Bottle Flip* mobile-first em rolagem lateral onde a criança contro
 | `pedroplay_math_level` | `matematica.html` | Nível de dificuldade selecionado (`1`, `2`, `3`). |
 | `garrafa_sound_muted` | `garrafa.html` | Estado de silenciamento do áudio no Desafio da Garrafa (`'true'` / `'false'`). |
 | `garrafa_completed_levels` | `garrafa.html` | Lista JSON das fases concluídas no Desafio da Garrafa. |
+| `desfile_coins` | `desfile.html` | Saldo de moedas acumuladas no Desfile do Estilo. |
+| `desfile_unlocked` | `desfile.html` | Lista JSON de roupas e itens lendários comprados na lojinha. |
+| `desfile_stats` | `desfile.html` | Estatísticas de desfiles realizados e melhor nota (`0-30`). |
+| `desfile_sound_muted` | `desfile.html` | Estado de silenciamento do áudio no Desfile do Estilo (`'true'` / `'false'`). |
+| `desfile_timer_mode` | `desfile.html` | Modo de tempo selecionado (`'free'` ou `'timed'`). |
 
 ---
 

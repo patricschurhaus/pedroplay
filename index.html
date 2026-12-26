@@ -599,7 +599,7 @@
         <i class="bi bi-grid-1x2"></i>
         <span>Jogos Disponíveis</span>
       </span>
-      <span><i class="bi bi-keyboard"></i> Atalhos: Teclas 1, 2, 3, 4, 5, 6 e 7</span>
+      <span><i class="bi bi-keyboard"></i> Atalhos: Teclas 1, 2, 3, 4, 5, 6, 7 e 8</span>
     </div>
 
     <div class="games-grid">
@@ -835,6 +835,39 @@
         </div>
       </a>
 
+      <!-- Jogo 8: Desfile do Estilo -->
+      <a href="desfile.html" class="game-card" data-key="8" data-game="desfile">
+        <div>
+          <div class="card-top">
+            <div class="game-icon-wrap" aria-hidden="true">
+              <i class="bi bi-gem"></i>
+            </div>
+            <div class="card-badges">
+              <span class="visit-pill" title="Quantas vezes Desfile do Estilo foi acessado">
+                <i class="bi bi-bar-chart-line"></i>
+                <span class="counter-number" id="counter-desfile">0</span>
+                <span>acessos</span>
+              </span>
+              <span class="key-pill" title="Atalho de teclado: Tecla 8">
+                <i class="bi bi-8-square"></i>
+              </span>
+            </div>
+          </div>
+          <p class="card-category">Moda &amp; Criatividade</p>
+          <h2 class="card-title">Desfile do Estilo</h2>
+          <p class="card-desc">
+            Crie o seu visual de menino ou menina para temas sorteados, desfile na passarela para 3 juízes divertidos e transforme suas notas em moedas para comprar roupas lendárias na lojinha!
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="play-cta">
+            <i class="bi bi-play-circle"></i>
+            <span>Iniciar Jogo</span>
+          </span>
+          <i class="bi bi-arrow-right play-arrow-icon" aria-hidden="true"></i>
+        </div>
+      </a>
+
     </div>
   </main>
 
@@ -863,7 +896,7 @@
     class VisitCounterManager {
       constructor() {
         this.namespace = 'patricschurhaus_pedroplay_v1';
-        this.keys = ['index', 'aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco', 'garrafa'];
+        this.keys = ['index', 'aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco', 'garrafa', 'desfile'];
         this.storagePrefix = 'pedroplay_visits_';
       }
 
@@ -886,6 +919,7 @@
         const matematicaEl = document.getElementById('counter-matematica');
         const espacoEl = document.getElementById('counter-espaco');
         const garrafaEl = document.getElementById('counter-garrafa');
+        const desfileEl = document.getElementById('counter-desfile');
         const totalGamesEl = document.getElementById('counter-total-games');
 
         const cIndex = this.getLocalCount('index');
@@ -896,6 +930,7 @@
         const cMatematica = this.getLocalCount('matematica');
         const cEspaco = this.getLocalCount('espaco');
         const cGarrafa = this.getLocalCount('garrafa');
+        const cDesfile = this.getLocalCount('desfile');
 
         if (indexEl) indexEl.textContent = cIndex.toLocaleString('pt-BR');
         if (aviaoEl) aviaoEl.textContent = cAviao.toLocaleString('pt-BR');
@@ -905,8 +940,9 @@
         if (matematicaEl) matematicaEl.textContent = cMatematica.toLocaleString('pt-BR');
         if (espacoEl) espacoEl.textContent = cEspaco.toLocaleString('pt-BR');
         if (garrafaEl) garrafaEl.textContent = cGarrafa.toLocaleString('pt-BR');
+        if (desfileEl) desfileEl.textContent = cDesfile.toLocaleString('pt-BR');
         if (totalGamesEl) {
-          totalGamesEl.textContent = (cAviao + cUno + cXadrez + cBasquete + cMatematica + cEspaco + cGarrafa).toLocaleString('pt-BR');
+          totalGamesEl.textContent = (cAviao + cUno + cXadrez + cBasquete + cMatematica + cEspaco + cGarrafa + cDesfile).toLocaleString('pt-BR');
         }
       }
 
@@ -937,7 +973,7 @@
 
       async syncAllCounts() {
         this.updateDOM();
-        for (const key of ['aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco', 'garrafa']) {
+        for (const key of ['aviao', 'uno', 'xadrez', 'basquete', 'matematica', 'espaco', 'garrafa', 'desfile']) {
           try {
             const res = await fetch(
               `https://api.counterapi.dev/v1/${this.namespace}/${key}`,

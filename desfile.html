@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Desfile do Estilo — Alemãozinho Pedro</title>
+  <!-- Bootstrap Icons via CDN oficial (zero emojis na UI) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <style>
+    :root {
+      /* Paleta GitHub Dark Mode */
+      --gh-bg-canvas: #0d1117;
+      --gh-bg-subtle: #161b22;
+      --gh-bg-elevated: #1c2128;
+      --gh-bg-overlay: #21262d;
+      --gh-border-default: #30363d;
+      --gh-border-muted: #21262d;
+      --gh-text-primary: #e6edf3;
+      --gh-text-secondary: #8b949e;
+      --gh-text-muted: #6e7681;
+
+      /* Cores da Bandeira da Alemanha */
+      --de-black: #000000;
+      --de-red: #dd0000;
+      --de-gold: #ffce00;
+
+      /* Acentos do Jogo */
+      --accent-green: #3fb950;
+      --accent-blue: #58a6ff;
+      --accent-purple: #bc8cff;
+      --accent-pink: #f778ba;
+
+      --font-brand: 'Georgia', 'Times New Roman', Times, serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--gh-bg-canvas);
+      color: var(--gh-text-primary);
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* ==========================================================================
+       1. Top Bar Mobile-First Minimalista
+       ========================================================================== */
+    .top-bar {
+      background: rgba(13, 17, 23, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gh-border-default);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 40;
+      flex-shrink: 0;
+      height: 52px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .brand-link:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: var(--font-brand);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gh-text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--de-gold);
+    }
+
+    @media (max-width: 520px) {
+      .brand-title {
+        display: none;
+      }
+    }
+
+    .hud-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gh-text-primary);
+      white-space: nowrap;
+    }
+
+    .hud-pill.coins-pill {
+      border-color: rgba(255, 206, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .hud-pill.coins-pill:hover {
+      border-color: var(--de-gold);
+      transform: translateY(-1px);
+    }
+
+    .hud-pill i {
+      font-size: 0.92rem;
+      color: var(--de-gold);
+    }
+
+    .hud-pill.timer-pill {
+      border-color: rgba(88, 166, 255, 0.45);
+    }
+
+    .hud-pill.timer-pill i {
+      color: var(--accent-blue);
+    }
+
+    .hud-pill.timer-pill.urgent {
+      border-color: var(--de-red);
+      color: #ff7b72;
+      animation: pulseUrgent 0.7s infinite;
+    }
+
+    .hud-pill.timer-pill.urgent i {
+      color: var(--de-red);
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--gh-text-primary);
+      font-size: 1.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover {
+      color: var(--de-gold);
+      background-color: var(--gh-bg-overlay);
+    }
+
+    /* ==========================================================================
+       2. Layout Principal Mobile-First (Palco + Guarda-Roupa)
+       ========================================================================== */
+    .studio-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (min-width: 860px) {
+      .studio-layout {
+        flex-direction: row;
+        max-width: 1240px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 14px 18px;
+        gap: 16px;
+      }
+    }
+
+    /* --- Área do Palco / Personagem --- */
+    .stage-panel {
+      position: relative;
+      flex: 0 0 46%;
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px 10px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gh-border-default);
+      background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0d1117 85%);
+      transition: background 0.5s ease;
+    }
+
+    @media (min-width: 860px) {
+      .stage-panel {
+        flex: 1 1 52%;
+        border: 1px solid var(--gh-border-default);
+        border-radius: 14px;
+        padding: 16px 20px;
+      }
+    }
+
+    /* Decoração de fundo do tema */
+    .stage-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    /* Banner do Tema Atual */
+    .theme-banner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(13, 17, 23, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .theme-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .theme-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 206, 0, 0.14);
+      border: 1px solid rgba(255, 206, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--de-gold);
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .theme-texts {
+      min-width: 0;
+    }
+
+    .theme-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gh-text-secondary);
+      font-weight: 700;
+    }
+
+    .theme-name {
+      font-family: var(--font-brand);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gh-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-shuffle-btn {
+      background: var(--gh-bg-overlay);
+      border: 1px solid var(--gh-border-default);
+      color: var(--gh-text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .theme-shuffle-btn:hover {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    /* Palco Central do Personagem */
+    .character-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      padding: 2px 0;
+    }
+
+    .character-svg-wrap {
+      height: 100%;
+      max-height: 220px;
+      aspect-ratio: 260 / 340;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (min-width: 860px) {
+      .character-svg-wrap {
+        max-height: 410px;
+      }
+    }
+
+    .character-svg-wrap.pop {
+      animation: charPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes charPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07) translateY(-5px); }
+      100% { transform: scale(1); }
+    }
+
+    .character-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Ações Flutuantes no Palco */
+    .stage-actions {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-stage-secondary {
+      background: rgba(22, 27, 34, 0.9);
+      border: 1px solid var(--gh-border-default);
+      color: var(--gh-text-primary);
+      border-radius: 10px;
+      height: 40px;
+      padding: 0 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-stage-secondary:hover {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+      background: var(--gh-bg-elevated);
+    }
+
+    .btn-desfilar {
+      flex: 1;
+      max-width: 240px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--de-gold);
+      background: linear-gradient(135deg, #dd0000 0%, #b91c1c 45%, #e5a000 100%);
+      color: #ffffff;
+      font-family: var(--font-brand);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(221, 0, 0, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-desfilar:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 206, 0, 0.4);
+    }
+
+    .btn-desfilar:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       3. Guarda-Roupa & Lojinha (Mobile-First Touch Grid)
+       ========================================================================== */
+    .wardrobe-panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--gh-bg-subtle);
+      overflow: hidden;
+    }
+
+    @media (min-width: 860px) {
+      .wardrobe-panel {
+        flex: 1 1 48%;
+        border: 1px solid var(--gh-border-default);
+        border-radius: 14px;
+      }
+    }
+
+    /* Abas de Categoria */
+    .category-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      padding: 8px 8px 6px;
+      background-color: var(--gh-bg-canvas);
+      border-bottom: 1px solid var(--gh-border-default);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      flex: 1 0 auto;
+      min-width: 58px;
+      background-color: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 9px;
+      padding: 6px 8px;
+      color: var(--gh-text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .cat-tab i {
+      font-size: 1.05rem;
+    }
+
+    .cat-tab.active {
+      background-color: var(--gh-bg-elevated);
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    .cat-tab.shop-tab {
+      border-color: rgba(255, 206, 0, 0.35);
+    }
+
+    .cat-tab.shop-tab.active {
+      background: rgba(255, 206, 0, 0.12);
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    .shop-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--de-red);
+      display: none;
+    }
+
+    .shop-dot.visible {
+      display: block;
+    }
+
+    /* Barra de Cores da Peça Ativa */
+    .color-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background-color: var(--gh-bg-subtle);
+      border-bottom: 1px solid var(--gh-border-muted);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .color-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .color-bar-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gh-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .color-bar-label i {
+      color: var(--de-gold);
+    }
+
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .color-swatch.active {
+      border-color: var(--de-gold);
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px rgba(255, 206, 0, 0.35);
+    }
+
+    /* Grade de Opções / Roupas */
+    .items-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .items-grid {
+        grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+      }
+    }
+
+    .item-card {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 10px;
+      padding: 9px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      transition: border-color 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+      min-height: 92px;
+    }
+
+    .item-card:hover {
+      border-color: var(--gh-text-secondary);
+      background-color: var(--gh-bg-elevated);
+    }
+
+    .item-card:active {
+      transform: scale(0.96);
+    }
+
+    .item-card.selected {
+      border-color: var(--de-gold);
+      background-color: rgba(255, 206, 0, 0.08);
+      box-shadow: 0 0 0 1px rgba(255, 206, 0, 0.35);
+    }
+
+    .item-card.locked {
+      opacity: 0.92;
+      border-style: dashed;
+      border-color: rgba(255, 206, 0, 0.35);
+    }
+
+    .item-card.legendary {
+      border-color: rgba(255, 206, 0, 0.6);
+      background: linear-gradient(180deg, rgba(255, 206, 0, 0.08) 0%, var(--gh-bg-canvas) 100%);
+    }
+
+    .item-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--gh-text-primary);
+    }
+
+    .item-card.selected .item-icon {
+      color: var(--de-gold);
+      border-color: rgba(255, 206, 0, 0.45);
+    }
+
+    .item-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gh-text-primary);
+      line-height: 1.2;
+    }
+
+    .item-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .item-badge.price {
+      background: rgba(255, 206, 0, 0.15);
+      color: var(--de-gold);
+      border: 1px solid rgba(255, 206, 0, 0.35);
+    }
+
+    .item-badge.owned {
+      background: rgba(63, 185, 80, 0.14);
+      color: var(--accent-green);
+    }
+
+    .item-badge.legendary-tag {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--de-gold);
+      color: #000000;
+      font-size: 0.6rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    /* Seções dentro da aba Visual */
+    .visual-section {
+      margin-bottom: 12px;
+    }
+
+    .visual-section-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gh-text-secondary);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .visual-section-title i {
+      color: var(--de-gold);
+    }
+
+    .gender-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pill-choice {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--gh-text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-choice.active {
+      border-color: var(--de-gold);
+      background-color: rgba(255, 206, 0, 0.1);
+      color: var(--de-gold);
+    }
+
+    .skin-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .skin-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gh-border-default);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .skin-swatch.active {
+      border-color: var(--de-gold);
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2px rgba(255, 206, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       4. Overlay da Passarela & Juízes Interativos
+       ========================================================================== */
+    .runway-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: radial-gradient(circle at 50% 25%, #1e293b 0%, #0d1117 85%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 16px;
+      overflow-y: auto;
+    }
+
+    .runway-overlay.open {
+      display: flex;
+    }
+
+    /* Holofotes animados */
+    .spotlight {
+      position: fixed;
+      top: -40px;
+      width: 240px;
+      height: 420px;
+      background: linear-gradient(180deg, rgba(255, 206, 0, 0.18) 0%, transparent 100%);
+      clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+      z-index: 0;
+      transform-origin: top center;
+    }
+
+    .spotlight.left {
+      left: 8%;
+      animation: sweepLeft 3.4s ease-in-out infinite alternate;
+    }
+
+    .spotlight.right {
+      right: 8%;
+      animation: sweepRight 3.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepLeft {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    @keyframes sweepRight {
+      0% { transform: rotate(16deg); }
+      100% { transform: rotate(-18deg); }
+    }
+
+    .camera-flash {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    .camera-flash.flash {
+      animation: flashAnim 0.35s ease-out;
+    }
+
+    @keyframes flashAnim {
+      0% { opacity: 0.65; }
+      100% { opacity: 0; }
+    }
+
+    .runway-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .runway-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 206, 0, 0.14);
+      border: 1px solid rgba(255, 206, 0, 0.45);
+      color: var(--de-gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .runway-title {
+      font-family: var(--font-brand);
+      font-size: clamp(1.2rem, 4vw, 1.7rem);
+      font-weight: 700;
+      color: var(--gh-text-primary);
+    }
+
+    .runway-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    .runway-carpet {
+      width: 82%;
+      max-width: 300px;
+      height: 22px;
+      background: linear-gradient(90deg, #7f1d1d, #dd0000 50%, #7f1d1d);
+      border: 2px solid var(--de-gold);
+      border-radius: 50%;
+      margin-top: -16px;
+      box-shadow: 0 8px 24px rgba(221, 0, 0, 0.45);
+    }
+
+    .runway-char-wrap {
+      width: 165px;
+      height: 215px;
+      z-index: 2;
+      animation: runwayWalk 0.9s ease-out forwards;
+    }
+
+    @media (min-width: 600px) {
+      .runway-char-wrap {
+        width: 195px;
+        height: 255px;
+      }
+    }
+
+    @keyframes runwayWalk {
+      0% { transform: scale(0.65) translateY(-20px); opacity: 0.2; }
+      60% { transform: scale(1.05) translateY(0); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .runway-char-wrap.pose {
+      animation: charPose 0.6s ease-in-out;
+    }
+
+    @keyframes charPose {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      35% { transform: rotate(-4deg) scale(1.06); }
+      70% { transform: rotate(4deg) scale(1.04); }
+    }
+
+    /* Bancada dos 3 Juízes */
+    .judges-row {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .judge-card {
+      background: var(--gh-bg-subtle);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 12px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .judge-card:hover {
+      border-color: var(--de-gold);
+      transform: translateY(-2px);
+    }
+
+    .judge-card.cheer {
+      animation: judgeCheer 0.45s ease;
+      border-color: var(--de-gold);
+    }
+
+    @keyframes judgeCheer {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px) scale(1.04); }
+    }
+
+    .judge-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      border: 2px solid var(--gh-border-default);
+      background: var(--gh-bg-canvas);
+      color: var(--gh-text-primary);
+    }
+
+    .judge-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gh-text-primary);
+    }
+
+    .judge-sign {
+      min-width: 48px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--gh-bg-canvas);
+      border: 2px solid var(--de-gold);
+      color: var(--de-gold);
+      font-family: var(--font-brand);
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.5) translateY(10px);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .judge-sign.revealed {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .judge-comment {
+      font-size: 0.7rem;
+      color: var(--gh-text-secondary);
+      line-height: 1.25;
+      min-height: 28px;
+    }
+
+    /* Resumo das Moedas Ganhas */
+    .reward-box {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      background: var(--gh-bg-subtle);
+      border: 1px solid rgba(255, 206, 0, 0.5);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.4s ease;
+    }
+
+    .reward-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reward-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .reward-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .reward-stat i {
+      color: var(--de-gold);
+      font-size: 1.1rem;
+    }
+
+    .reward-coins-value {
+      color: var(--de-gold);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+    }
+
+    .reward-tip {
+      font-size: 0.78rem;
+      color: var(--gh-text-secondary);
+      text-align: center;
+    }
+
+    .runway-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-gold {
+      background: linear-gradient(135deg, var(--de-gold), #f59e0b);
+      color: #0d1117;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary-gold:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-gh {
+      background: var(--gh-bg-overlay);
+      color: var(--gh-text-primary);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary-gh:hover {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    /* ==========================================================================
+       5. Menu Sanduíche (Drawer) & Toast
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 9, 0.72);
+      z-index: 90;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(310px, 86vw);
+      height: 100%;
+      background-color: var(--gh-bg-subtle);
+      border-left: 1px solid var(--gh-border-default);
+      z-index: 95;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gh-border-default);
+    }
+
+    .drawer-title {
+      font-family: var(--font-brand);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--de-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .drawer-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gh-text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--gh-text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-btn:hover {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+    }
+
+    .drawer-btn .left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .drawer-btn i {
+      color: var(--de-gold);
+      font-size: 1rem;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-opt {
+      background: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 9px;
+      padding: 9px 8px;
+      color: var(--gh-text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .mode-opt.active {
+      border-color: var(--de-gold);
+      color: var(--de-gold);
+      background: rgba(255, 206, 0, 0.1);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--gh-bg-elevated);
+      border: 1px solid var(--de-gold);
+      color: var(--gh-text-primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast i {
+      color: var(--de-gold);
+    }
+
+    /* Confetes Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 110;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="camera-flash" id="cameraFlash"></div>
+
+  <!-- Barra Superior Minimalista Mobile-First -->
+  <header class="top-bar">
+    <a href="index.html" class="brand-link" title="Voltar ao PedroPlay">
+      <img
+        src="https://raw.githubusercontent.com/patricschurhaus/pedroplay/main/img/logo.png"
+        onerror="this.onerror=null;this.src='img/logo.png';"
+        alt="Logo Alemãozinho Pedro"
+        class="brand-logo"
+      />
+      <span class="brand-title">Desfile do <span>Estilo</span></span>
+    </a>
+
+    <div class="hud-center">
+      <button type="button" class="hud-pill coins-pill" id="coinsHudBtn" title="Abrir Lojinha de Roupas">
+        <i class="bi bi-coin"></i>
+        <span id="coinsCount">20</span>
+      </button>
+
+      <div class="hud-pill timer-pill" id="timerHud" style="display: none;">
+        <i class="bi bi-stopwatch"></i>
+        <span id="timerDisplay">60s</span>
+      </div>
+    </div>
+
+    <button type="button" class="menu-btn" id="openMenuBtn" aria-label="Abrir menu">
+      <i class="bi bi-list"></i>
+    </button>
+  </header>
+
+  <!-- Área Principal: Palco + Guarda-Roupa -->
+  <main class="studio-layout">
+    <!-- Palco do Personagem -->
+    <section class="stage-panel" id="stagePanel">
+      <div class="stage-backdrop" id="stageBackdrop"></div>
+
+      <div class="theme-banner">
+        <div class="theme-info">
+          <div class="theme-icon-box" id="themeIconBox">
+            <i class="bi bi-stars"></i>
+          </div>
+          <div class="theme-texts">
+            <div class="theme-label">Tema do Desfile</div>
+            <div class="theme-name" id="themeName">Dia de Praia</div>
+          </div>
+        </div>
+        <button type="button" class="theme-shuffle-btn" id="shuffleThemeBtn" title="Sortear outro tema">
+          <i class="bi bi-shuffle"></i>
+        </button>
+      </div>
+
+      <div class="character-stage">
+        <div class="character-svg-wrap" id="characterWrap">
+          <!-- SVG do personagem renderizado dinamicamente -->
+        </div>
+      </div>
+
+      <div class="stage-actions">
+        <button type="button" class="btn-stage-secondary" id="randomLookBtn" title="Misturar visual aleatório">
+          <i class="bi bi-magic"></i>
+          <span>Surpresa</span>
+        </button>
+        <button type="button" class="btn-desfilar" id="startRunwayBtn">
+          <i class="bi bi-stars"></i>
+          <span>Desfilar!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Guarda-Roupa & Lojinha -->
+    <section class="wardrobe-panel">
+      <nav class="category-tabs" id="categoryTabs" aria-label="Categorias de roupas">
+        <button type="button" class="cat-tab active" data-cat="visual">
+          <i class="bi bi-person-smile"></i>
+          <span>Visual</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="top">
+          <i class="bi bi-suit-heart"></i>
+          <span>Cima</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="bottom">
+          <i class="bi bi-layers"></i>
+          <span>Baixo</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="shoes">
+          <i class="bi bi-lightning-charge"></i>
+          <span>Tênis</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="hat">
+          <i class="bi bi-award"></i>
+          <span>Cabeça</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="accessory">
+          <i class="bi bi-eyeglasses"></i>
+          <span>Extras</span>
+        </button>
+        <button type="button" class="cat-tab shop-tab" data-cat="shop">
+          <span class="shop-dot" id="shopDot"></span>
+          <i class="bi bi-bag-heart"></i>
+          <span>Lojinha</span>
+        </button>
+      </nav>
+
+      <!-- Barra de Cores -->
+      <div class="color-bar" id="colorBar">
+        <span class="color-bar-label">
+          <i class="bi bi-palette"></i>
+          <span id="colorBarLabel">Cor:</span>
+        </span>
+        <!-- Swatches inseridos via JS -->
+      </div>
+
+      <!-- Grade de Itens -->
+      <div class="items-scroll" id="itemsScroll">
+        <!-- Conteúdo dinâmico da aba -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay da Passarela & Juízes -->
+  <div class="runway-overlay" id="runwayOverlay" role="dialog" aria-modal="true" aria-label="Passarela do Desfile">
+    <div class="spotlight left"></div>
+    <div class="spotlight right"></div>
+
+    <div class="runway-header">
+      <div class="runway-badge">
+        <i class="bi bi-camera"></i>
+        <span id="runwayThemeLabel">Desfile: Dia de Praia</span>
+      </div>
+      <h2 class="runway-title" id="runwayTitle">Hora do Desfile!</h2>
+    </div>
+
+    <div class="runway-stage">
+      <div class="runway-char-wrap" id="runwayCharWrap"></div>
+      <div class="runway-carpet"></div>
+    </div>
+
+    <div class="judges-row" id="judgesRow">
+      <div class="judge-card" data-judge="0" title="Toque para interagir com a Juíza Bela">
+        <div class="judge-avatar" style="border-color: #f778ba; color: #f778ba;">
+          <i class="bi bi-palette-fill"></i>
+        </div>
+        <div class="judge-name">Juíza Bela</div>
+        <div class="judge-sign" id="judgeSign0">--</div>
+        <div class="judge-comment" id="judgeComment0">Observando as cores...</div>
+      </div>
+
+      <div class="judge-card" data-judge="1" title="Toque para interagir com o Juiz Léo">
+        <div class="judge-avatar" style="border-color: #58a6ff; color: #58a6ff;">
+          <i class="bi bi-award-fill"></i>
+        </div>
+        <div class="judge-name">Juiz Léo</div>
+        <div class="judge-sign" id="judgeSign1">--</div>
+        <div class="judge-comment" id="judgeComment1">Conferindo o tema...</div>
+      </div>
+
+      <div class="judge-card" data-judge="2" title="Toque para interagir com o Juiz Pipoca">
+        <div class="judge-avatar" style="border-color: #ffce00; color: #ffce00;">
+          <i class="bi bi-emoji-sunglasses-fill"></i>
+        </div>
+        <div class="judge-name">Juiz Pipoca</div>
+        <div class="judge-sign" id="judgeSign2">--</div>
+        <div class="judge-comment" id="judgeComment2">Preparando a nota...</div>
+      </div>
+    </div>
+
+    <div class="reward-box" id="rewardBox">
+      <div class="reward-stats">
+        <span class="reward-stat">
+          <i class="bi bi-star-fill"></i>
+          Nota Total: <strong id="totalScoreDisplay">0 / 30</strong>
+        </span>
+        <span class="reward-stat">
+          <i class="bi bi-coin"></i>
+          Ganhou: <span class="reward-coins-value" id="earnedCoinsDisplay">+0</span> moedas!
+        </span>
+      </div>
+      <div class="reward-tip" id="rewardTip">Toque nos juízes para ver eles comemorarem!</div>
+      <div class="runway-actions">
+        <button type="button" class="btn-primary-gold" id="nextThemeBtn">
+          <i class="bi bi-arrow-right-circle-fill"></i>
+          <span>Próximo Tema</span>
+        </button>
+        <button type="button" class="btn-secondary-gh" id="goShopFromRunwayBtn">
+          <i class="bi bi-bag-heart-fill"></i>
+          <span>Ir na Lojinha</span>
+        </button>
+        <button type="button" class="btn-secondary-gh" id="savePhotoRunwayBtn">
+          <i class="bi bi-camera-fill"></i>
+          <span>Foto</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Sanduíche (Drawer) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="menuDrawer" aria-label="Menu de opções">
+    <div class="drawer-header">
+      <span class="drawer-title">Menu do Desfile</span>
+      <button type="button" class="menu-btn" id="closeMenuBtn" aria-label="Fechar menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Modo de Tempo</div>
+      <div class="mode-switch">
+        <button type="button" class="mode-opt active" id="modeFreeBtn">
+          <i class="bi bi-infinity"></i>
+          <span>Sem Tempo</span>
+        </button>
+        <button type="button" class="mode-opt" id="modeTimedBtn">
+          <i class="bi bi-stopwatch"></i>
+          <span>Com Tempo (60s)</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Ações Rápidas</div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button type="button" class="drawer-btn" id="drawerSoundBtn">
+          <span class="left">
+            <i class="bi bi-volume-up-fill" id="drawerSoundIcon"></i>
+            <span id="drawerSoundText">Som: Ligado</span>
+          </span>
+        </button>
+        <button type="button" class="drawer-btn" id="drawerPhotoBtn">
+          <span class="left">
+            <i class="bi bi-camera-fill"></i>
+            <span>Salvar Foto do Look</span>
+          </span>
+        </button>
+        <button type="button" class="drawer-btn" id="drawerNewThemeBtn">
+          <span class="left">
+            <i class="bi bi-shuffle"></i>
+            <span>Sortear Novo Tema</span>
+          </span>
+        </button>
+        <a href="index.html" class="drawer-btn">
+          <span class="left">
+            <i class="bi bi-controller"></i>
+            <span>Voltar ao PedroPlay</span>
+          </span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--gh-border-muted); font-size: 0.78rem; color: var(--gh-text-secondary);">
+      <div><i class="bi bi-trophy-fill" style="color: var(--de-gold);"></i> Desfiles feitos: <strong id="statShows">0</strong></div>
+      <div style="margin-top: 4px;"><i class="bi bi-star-fill" style="color: var(--de-gold);"></i> Melhor nota: <strong id="statBest">0 / 30</strong></div>
+    </div>
+  </aside>
+
+  <!-- Toast de Feedback -->
+  <div class="toast" id="toast">
+    <i class="bi bi-check-circle-fill"></i>
+    <span id="toastText">Roupa comprada!</span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. Áudio Sintetizado (Web Audio API — zero arquivos externos)
+       ========================================================================== */
+    class DesfileAudio {
+      constructor() {
+        this.ctx = null;
+        this.muted = localStorage.getItem('desfile_sound_muted') === 'true';
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        localStorage.setItem('desfile_sound_muted', String(this.muted));
+        return this.muted;
+      }
+
+      tone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      pop() {
+        this.tone(460, 0.08, 'triangle', 0.07);
+        this.tone(680, 0.07, 'sine', 0.05, 0.04);
+      }
+
+      paint() {
+        this.tone(540, 0.06, 'sine', 0.06);
+        this.tone(760, 0.08, 'sine', 0.05, 0.04);
+      }
+
+      coin() {
+        this.tone(987.77, 0.09, 'triangle', 0.09, 0);
+        this.tone(1318.51, 0.18, 'triangle', 0.09, 0.08);
+      }
+
+      buy() {
+        this.tone(523.25, 0.1, 'triangle', 0.08, 0);
+        this.tone(659.25, 0.1, 'triangle', 0.08, 0.08);
+        this.tone(783.99, 0.12, 'triangle', 0.09, 0.16);
+        this.tone(1046.5, 0.25, 'triangle', 0.1, 0.25);
+      }
+
+      error() {
+        this.tone(240, 0.14, 'sawtooth', 0.05, 0);
+        this.tone(190, 0.18, 'sawtooth', 0.05, 0.11);
+      }
+
+      flash() {
+        this.tone(1200, 0.05, 'sine', 0.06, 0);
+        this.tone(820, 0.08, 'triangle', 0.04, 0.04);
+      }
+
+      judgeReveal(index) {
+        const base = [523.25, 659.25, 783.99][index] || 659.25;
+        this.tone(base, 0.12, 'triangle', 0.09, 0);
+        this.tone(base * 1.25, 0.2, 'sine', 0.08, 0.09);
+      }
+
+      fanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        const delays = [0, 0.1, 0.2, 0.3, 0.45, 0.58];
+        notes.forEach((n, i) => this.tone(n, 0.22, 'triangle', 0.09, delays[i]));
+      }
+    }
+
+    /* ==========================================================================
+       2. Confetes em Canvas
+       ========================================================================== */
+    class ConfettiEffect {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.particles = [];
+        this.running = false;
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      burst(count = 75) {
+        const colors = ['#ffce00', '#dd0000', '#58a6ff', '#3fb950', '#f778ba', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: this.canvas.width * (0.2 + Math.random() * 0.6),
+            y: this.canvas.height * 0.3,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -4 - Math.random() * 8,
+            size: 5 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 12,
+            life: 1
+          });
+        }
+        if (!this.running) {
+          this.running = true;
+          this.loop();
+        }
+      }
+
+      loop() {
+        if (!this.running) return;
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles = this.particles.filter((p) => p.life > 0.02 && p.y < this.canvas.height + 20);
+        for (const p of this.particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.rot += p.vrot;
+          p.life -= 0.011;
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(0, p.life);
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+          this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          this.ctx.restore();
+        }
+        if (this.particles.length > 0) {
+          requestAnimationFrame(() => this.loop());
+        } else {
+          this.running = false;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       3. Catálogo de Temas, Roupas, Cores e Itens Lendários
+       ========================================================================== */
+    const PALETTE = [
+      '#e63946', '#ffce00', '#2a9d8f', '#3b82f6', '#8b5cf6', '#ec4899',
+      '#f97316', '#22c55e', '#06b6d4', '#f8fafc', '#334155', '#111827'
+    ];
+
+    const SKIN_TONES = [
+      { id: 's1', color: '#fde2c4' },
+      { id: 's2', color: '#f3c69f' },
+      { id: 's3', color: '#d99b66' },
+      { id: 's4', color: '#a86b3e' },
+      { id: 's5', color: '#704224' },
+      { id: 's6', color: '#4a2a16' }
+    ];
+
+    const EXPRESSIONS = [
+      { id: 'happy', name: 'Feliz', icon: 'bi-emoji-smile' },
+      { id: 'wink', name: 'Piscando', icon: 'bi-emoji-wink' },
+      { id: 'star', name: 'Brilhando', icon: 'bi-stars' },
+      { id: 'cool', name: 'Descolado', icon: 'bi-emoji-sunglasses' },
+      { id: 'wow', name: 'Surpreso', icon: 'bi-emoji-surprise' }
+    ];
+
+    const HAIRS = [
+      { id: 'spiky', name: 'Arrepiado', icon: 'bi-lightning' },
+      { id: 'bob', name: 'Liso Curto', icon: 'bi-person' },
+      { id: 'curly', name: 'Cachinhos', icon: 'bi-cloud' },
+      { id: 'long', name: 'Longo', icon: 'bi-water' },
+      { id: 'ponytail', name: 'Rabo de Cavalo', icon: 'bi-wind' },
+      { id: 'buns', name: 'Coque Duplo', icon: 'bi-circle-half' },
+      { id: 'mohawk', name: 'Topete', icon: 'bi-fire' }
+    ];
+
+    const THEMES = [
+      {
+        id: 'praia',
+        name: 'Dia de Praia',
+        icon: 'bi-sun-fill',
+        bg: 'radial-gradient(circle at 50% 20%, #0369a1 0%, #0f172a 82%)',
+        hint: 'Roupas fresquinhas, chinelo, chapéu de sol ou óculos combinam muito!'
+      },
+      {
+        id: 'festa',
+        name: 'Festa de Gala',
+        icon: 'bi-gem',
+        bg: 'radial-gradient(circle at 50% 20%, #581c87 0%, #0d1117 82%)',
+        hint: 'Vestido, sapato elegante, brilho ou jaqueta estrela arrasam na festa!'
+      },
+      {
+        id: 'inverno',
+        name: 'Inverno na Neve',
+        icon: 'bi-snow',
+        bg: 'radial-gradient(circle at 50% 20%, #1e3a5f 0%, #0d1117 82%)',
+        hint: 'Casaco quentinho, gorro, cachecol e botas deixam o visual perfeito!'
+      },
+      {
+        id: 'esporte',
+        name: 'Campeão do Esporte',
+        icon: 'bi-trophy-fill',
+        bg: 'radial-gradient(circle at 50% 20%, #14532d 0%, #0d1117 82%)',
+        hint: 'Camisa esportiva, short, tênis de corrida, boné e medalha!'
+      },
+      {
+        id: 'heroi',
+        name: 'Super-Herói',
+        icon: 'bi-lightning-charge-fill',
+        bg: 'radial-gradient(circle at 50% 20%, #7f1d1d 0%, #0d1117 82%)',
+        hint: 'Traje de herói, capa poderosa, botas e óculos estilosos!'
+      },
+      {
+        id: 'espaco',
+        name: 'Viagem ao Espaço',
+        icon: 'bi-rocket-takeoff-fill',
+        bg: 'radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090d16 82%)',
+        hint: 'Traje espacial, capacete de astronauta, jetpack ou tênis neon!'
+      },
+      {
+        id: 'pirata',
+        name: 'Aventura Pirata',
+        icon: 'bi-compass-fill',
+        bg: 'radial-gradient(circle at 50% 20%, #713f12 0%, #0d1117 82%)',
+        hint: 'Casaco pirata, chapéu de capitão, botas e tapa-olho!'
+      },
+      {
+        id: 'real',
+        name: 'Baile Real',
+        icon: 'bi-award-fill',
+        bg: 'radial-gradient(circle at 50% 20%, #78350f 0%, #0d1117 82%)',
+        hint: 'Coroa dourada, roupa real, asas mágicas ou vestido elegante!'
+      },
+      {
+        id: 'ninja',
+        name: 'Missão Ninja',
+        icon: 'bi-shield-shaded',
+        bg: 'radial-gradient(circle at 50% 20%, #374151 0%, #0d1117 82%)',
+        hint: 'Roupa ninja, faixa na cabeça, calça ágil e visual misterioso!'
+      },
+      {
+        id: 'escola',
+        name: 'Dia de Escola',
+        icon: 'bi-book-fill',
+        bg: 'radial-gradient(circle at 50% 20%, #1e3a8a 0%, #0d1117 82%)',
+        hint: 'Blusa escolar, jeans, tênis casual e mochila nas costas!'
+      }
+    ];
+
+    const CATALOG = {
+      top: [
+        { id: 'tshirt', name: 'Camiseta', icon: 'bi-person-square', price: 0, tags: ['escola', 'praia', 'esporte'] },
+        { id: 'sport_jersey', name: 'Camisa Esporte', icon: 'bi-dribbble', price: 0, tags: ['esporte'] },
+        { id: 'beach_tank', name: 'Regata Praia', icon: 'bi-sun', price: 0, tags: ['praia'] },
+        { id: 'winter_coat', name: 'Casaco Neve', icon: 'bi-snow', price: 0, tags: ['inverno'] },
+        { id: 'school_polo', name: 'Blusa Escola', icon: 'bi-book', price: 0, tags: ['escola'] },
+        { id: 'party_dress', name: 'Vestido Festa', icon: 'bi-gem', price: 0, isDress: true, tags: ['festa', 'real'] },
+        { id: 'hero_suit', name: 'Traje Herói', icon: 'bi-lightning-fill', price: 30, tags: ['heroi'] },
+        { id: 'space_suit', name: 'Traje Espacial', icon: 'bi-rocket-takeoff', price: 35, tags: ['espaco'] },
+        { id: 'pirate_coat', name: 'Casaco Pirata', icon: 'bi-compass', price: 30, tags: ['pirata'] },
+        { id: 'ninja_top', name: 'Traje Ninja', icon: 'bi-shield-shaded', price: 35, tags: ['ninja'] },
+        { id: 'royal_robe', name: 'Traje Real', icon: 'bi-award', price: 45, legendary: true, isDress: true, tags: ['real', 'festa'] },
+        { id: 'star_jacket', name: 'Jaqueta Estrela', icon: 'bi-stars', price: 60, legendary: true, tags: ['festa', 'heroi', 'escola'] }
+      ],
+      bottom: [
+        { id: 'jeans', name: 'Calça Jeans', icon: 'bi-layers', price: 0, tags: ['escola', 'inverno', 'pirata'] },
+        { id: 'beach_shorts', name: 'Bermuda Praia', icon: 'bi-sun', price: 0, tags: ['praia'] },
+        { id: 'sport_shorts', name: 'Short Esporte', icon: 'bi-trophy', price: 0, tags: ['esporte', 'praia'] },
+        { id: 'skirt', name: 'Saia Rodada', icon: 'bi-flower1', price: 0, tags: ['festa', 'escola', 'real'] },
+        { id: 'formal_pants', name: 'Calça Social', icon: 'bi-suit-club', price: 0, tags: ['festa', 'real'] },
+        { id: 'snow_pants', name: 'Calça Neve', icon: 'bi-snow2', price: 25, tags: ['inverno', 'espaco'] },
+        { id: 'ninja_pants', name: 'Calça Ninja', icon: 'bi-wind', price: 30, tags: ['ninja', 'pirata', 'heroi'] },
+        { id: 'galaxy_pants', name: 'Calça Galáxia', icon: 'bi-stars', price: 40, legendary: true, tags: ['espaco', 'heroi', 'festa'] }
+      ],
+      shoes: [
+        { id: 'sneakers', name: 'Tênis Casual', icon: 'bi-check2-circle', price: 0, tags: ['escola', 'esporte'] },
+        { id: 'flipflops', name: 'Chinelo Praia', icon: 'bi-sun', price: 0, tags: ['praia'] },
+        { id: 'runner', name: 'Tênis Corrida', icon: 'bi-lightning', price: 0, tags: ['esporte'] },
+        { id: 'formal_shoes', name: 'Sapato Gala', icon: 'bi-gem', price: 0, tags: ['festa', 'real'] },
+        { id: 'winter_boots', name: 'Bota de Neve', icon: 'bi-snow', price: 25, tags: ['inverno', 'pirata'] },
+        { id: 'hero_boots', name: 'Bota Herói', icon: 'bi-shield-fill', price: 35, tags: ['heroi', 'espaco', 'ninja'] },
+        { id: 'neon_shoes', name: 'Tênis Neon', icon: 'bi-stars', price: 50, legendary: true, tags: ['festa', 'espaco', 'esporte', 'heroi'] }
+      ],
+      hat: [
+        { id: 'none', name: 'Sem Chapéu', icon: 'bi-slash-circle', price: 0, tags: [] },
+        { id: 'cap', name: 'Boné Esporte', icon: 'bi-trophy', price: 0, tags: ['esporte', 'escola', 'praia'] },
+        { id: 'sunhat', name: 'Chapéu Praia', icon: 'bi-sun-fill', price: 0, tags: ['praia'] },
+        { id: 'beanie', name: 'Gorro Neve', icon: 'bi-snow', price: 0, tags: ['inverno'] },
+        { id: 'tiara', name: 'Tiara Brilho', icon: 'bi-gem', price: 0, tags: ['festa', 'real'] },
+        { id: 'pirate_hat', name: 'Chapéu Pirata', icon: 'bi-compass-fill', price: 30, tags: ['pirata'] },
+        { id: 'ninja_band', name: 'Faixa Ninja', icon: 'bi-shield-shaded', price: 30, tags: ['ninja'] },
+        { id: 'space_helmet', name: 'Capacete Espaço', icon: 'bi-rocket-takeoff-fill', price: 40, tags: ['espaco'] },
+        { id: 'gold_crown', name: 'Coroa Dourada', icon: 'bi-award-fill', price: 65, legendary: true, tags: ['real', 'festa'] }
+      ],
+      accessory: [
+        { id: 'none', name: 'Sem Extra', icon: 'bi-slash-circle', price: 0, tags: [] },
+        { id: 'sunglasses', name: 'Óculos Sol', icon: 'bi-sunglasses', price: 0, tags: ['praia', 'festa', 'esporte'] },
+        { id: 'backpack', name: 'Mochila', icon: 'bi-backpack', price: 0, tags: ['escola'] },
+        { id: 'scarf', name: 'Cachecol', icon: 'bi-snow', price: 0, tags: ['inverno'] },
+        { id: 'medal', name: 'Medalha Ouro', icon: 'bi-award', price: 0, tags: ['esporte', 'real'] },
+        { id: 'pirate_patch', name: 'Tapa-Olho', icon: 'bi-eye-slash-fill', price: 25, tags: ['pirata'] },
+        { id: 'neon_glasses', name: 'Óculos Neon', icon: 'bi-eyeglasses', price: 35, tags: ['festa', 'espaco', 'heroi'] },
+        { id: 'hero_cape', name: 'Capa de Herói', icon: 'bi-lightning-charge-fill', price: 45, legendary: true, tags: ['heroi', 'real', 'ninja'] },
+        { id: 'jetpack', name: 'Jetpack', icon: 'bi-rocket-fill', price: 55, legendary: true, tags: ['espaco', 'heroi'] },
+        { id: 'magic_wings', name: 'Asas Mágicas', icon: 'bi-stars', price: 70, legendary: true, tags: ['real', 'festa', 'heroi'] }
+      ]
+    };
+
+    const JUDGE_CHEERS = [
+      ['Adorei as cores!', 'Que estilo lindo!', 'Super colorido e alegre!'],
+      ['Arrasou na passarela!', 'Look nota dez!', 'Que criatividade incrível!'],
+      ['Uau, quero um igual!', 'Brilhou demais!', 'Sensacional, parabéns!']
+    ];
+
+    /* ==========================================================================
+       4. Controlador Principal do Jogo
+       ========================================================================== */
+    class DesfileDoEstiloGame {
+      constructor() {
+        this.audio = new DesfileAudio();
+        this.confetti = new ConfettiEffect(document.getElementById('confettiCanvas'));
+
+        this.coins = this.loadNumber('desfile_coins', 20);
+        this.unlocked = this.loadJSON('desfile_unlocked', []);
+        this.stats = this.loadJSON('desfile_stats', { shows: 0, bestScore: 0 });
+        this.timerMode = localStorage.getItem('desfile_timer_mode') || 'free';
+
+        this.activeCat = 'visual';
+        this.currentThemeIndex = Math.floor(Math.random() * THEMES.length);
+        this.timerSeconds = 60;
+        this.timerInterval = null;
+        this.runwayActive = false;
+
+        this.look = {
+          gender: 'boy',
+          skin: SKIN_TONES[1].color,
+          expression: 'happy',
+          hair: 'spiky',
+          hairColor: '#3b2416',
+          top: 'tshirt',
+          topColor: '#3b82f6',
+          bottom: 'jeans',
+          bottomColor: '#1e3a8a',
+          shoes: 'sneakers',
+          shoesColor: '#e63946',
+          hat: 'none',
+          hatColor: '#ffce00',
+          accessory: 'none',
+          accessoryColor: '#dd0000'
+        };
+
+        this.bindUI();
+        this.applyTheme();
+        this.updateCoinsUI();
+        this.updateTimerModeUI();
+        this.updateStatsUI();
+        this.updateSoundUI();
+        this.renderCharacter();
+        this.renderColorBar();
+        this.renderCategoryItems();
+      }
+
+      loadNumber(key, fallback) {
+        const v = parseInt(localStorage.getItem(key), 10);
+        return Number.isNaN(v) ? fallback : v;
+      }
+
+      loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      saveProgress() {
+        localStorage.setItem('desfile_coins', String(this.coins));
+        localStorage.setItem('desfile_unlocked', JSON.stringify(this.unlocked));
+        localStorage.setItem('desfile_stats', JSON.stringify(this.stats));
+      }
+
+      isUnlocked(cat, item) {
+        return item.price === 0 || this.unlocked.includes(`${cat}:${item.id}`);
+      }
+
+      bindUI() {
+        // Abas de categoria
+        document.querySelectorAll('.cat-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.audio.pop();
+            this.activeCat = btn.getAttribute('data-cat');
+            document.querySelectorAll('.cat-tab').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            this.renderColorBar();
+            this.renderCategoryItems();
+          });
+        });
+
+        // Botão de moedas abre a lojinha
+        document.getElementById('coinsHudBtn').addEventListener('click', () => {
+          this.openShopTab();
+        });
+
+        // Sortear tema
+        document.getElementById('shuffleThemeBtn').addEventListener('click', () => {
+          this.audio.pop();
+          this.nextTheme();
+          this.showToast('Novo tema sorteado!');
+        });
+
+        // Look surpresa
+        document.getElementById('randomLookBtn').addEventListener('click', () => {
+          this.audio.paint();
+          this.randomizeLook();
+        });
+
+        // Botão Desfilar
+        document.getElementById('startRunwayBtn').addEventListener('click', () => {
+          this.startRunwayShow();
+        });
+
+        // Ações da passarela
+        document.getElementById('nextThemeBtn').addEventListener('click', () => {
+          this.audio.pop();
+          this.closeRunwayShow();
+          this.nextTheme();
+        });
+
+        document.getElementById('goShopFromRunwayBtn').addEventListener('click', () => {
+          this.audio.pop();
+          this.closeRunwayShow();
+          this.openShopTab();
+        });
+
+        document.getElementById('savePhotoRunwayBtn').addEventListener('click', () => {
+          this.audio.flash();
+          this.saveLookPhoto();
+        });
+
+        // Interação ao tocar nos juízes
+        document.querySelectorAll('.judge-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const idx = parseInt(card.getAttribute('data-judge'), 10);
+            this.audio.judgeReveal(idx);
+            card.classList.remove('cheer');
+            void card.offsetWidth;
+            card.classList.add('cheer');
+            const pool = JUDGE_CHEERS[idx];
+            const msg = pool[Math.floor(Math.random() * pool.length)];
+            document.getElementById(`judgeComment${idx}`).textContent = msg;
+            const charWrap = document.getElementById('runwayCharWrap');
+            charWrap.classList.remove('pose');
+            void charWrap.offsetWidth;
+            charWrap.classList.add('pose');
+          });
+        });
+
+        // Menu sanduíche
+        const openDrawer = () => {
+          this.audio.pop();
+          document.getElementById('drawerBackdrop').classList.add('open');
+          document.getElementById('menuDrawer').classList.add('open');
+        };
+        const closeDrawer = () => {
+          document.getElementById('drawerBackdrop').classList.remove('open');
+          document.getElementById('menuDrawer').classList.remove('open');
+        };
+
+        document.getElementById('openMenuBtn').addEventListener('click', openDrawer);
+        document.getElementById('closeMenuBtn').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+        document.getElementById('modeFreeBtn').addEventListener('click', () => {
+          this.setTimerMode('free');
+          closeDrawer();
+        });
+        document.getElementById('modeTimedBtn').addEventListener('click', () => {
+          this.setTimerMode('timed');
+          closeDrawer();
+        });
+
+        document.getElementById('drawerSoundBtn').addEventListener('click', () => {
+          this.audio.toggleMute();
+          this.updateSoundUI();
+        });
+
+        document.getElementById('drawerPhotoBtn').addEventListener('click', () => {
+          closeDrawer();
+          this.audio.flash();
+          this.saveLookPhoto();
+        });
+
+        document.getElementById('drawerNewThemeBtn').addEventListener('click', () => {
+          closeDrawer();
+          this.audio.pop();
+          this.nextTheme();
+          this.showToast('Novo tema sorteado!');
+        });
+      }
+
+      openShopTab() {
+        this.audio.pop();
+        this.activeCat = 'shop';
+        document.querySelectorAll('.cat-tab').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-cat') === 'shop');
+        });
+        this.renderColorBar();
+        this.renderCategoryItems();
+      }
+
+      setTimerMode(mode) {
+        this.timerMode = mode;
+        localStorage.setItem('desfile_timer_mode', mode);
+        this.updateTimerModeUI();
+        this.showToast(mode === 'timed' ? 'Modo Com Tempo: 60 segundos!' : 'Modo Sem Tempo ativado!');
+      }
+
+      updateTimerModeUI() {
+        document.getElementById('modeFreeBtn').classList.toggle('active', this.timerMode === 'free');
+        document.getElementById('modeTimedBtn').classList.toggle('active', this.timerMode === 'timed');
+        const timerHud = document.getElementById('timerHud');
+        this.stopTimer();
+        if (this.timerMode === 'timed') {
+          timerHud.style.display = 'inline-flex';
+          this.startTimer();
+        } else {
+          timerHud.style.display = 'none';
+        }
+      }
+
+      startTimer() {
+        this.stopTimer();
+        this.timerSeconds = 60;
+        this.updateTimerText();
+        this.timerInterval = setInterval(() => {
+          if (this.runwayActive) return;
+          this.timerSeconds--;
+          this.updateTimerText();
+          if (this.timerSeconds <= 0) {
+            this.stopTimer();
+            this.startRunwayShow();
+          }
+        }, 1000);
+      }
+
+      stopTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+      }
+
+      updateTimerText() {
+        const hud = document.getElementById('timerHud');
+        const disp = document.getElementById('timerDisplay');
+        disp.textContent = `${this.timerSeconds}s`;
+        hud.classList.toggle('urgent', this.timerSeconds <= 10);
+      }
+
+      updateSoundUI() {
+        const icon = document.getElementById('drawerSoundIcon');
+        const text = document.getElementById('drawerSoundText');
+        if (this.audio.muted) {
+          icon.className = 'bi bi-volume-mute-fill';
+          text.textContent = 'Som: Desligado';
+        } else {
+          icon.className = 'bi bi-volume-up-fill';
+          text.textContent = 'Som: Ligado';
+        }
+      }
+
+      updateCoinsUI() {
+        document.getElementById('coinsCount').textContent = this.coins.toLocaleString('pt-BR');
+        // Mostra pontinho vermelho na Lojinha se houver algum item bloqueado que o jogador já pode comprar
+        let canBuyAny = false;
+        for (const cat of Object.keys(CATALOG)) {
+          for (const item of CATALOG[cat]) {
+            if (!this.isUnlocked(cat, item) && this.coins >= item.price) {
+              canBuyAny = true;
+              break;
+            }
+          }
+          if (canBuyAny) break;
+        }
+        document.getElementById('shopDot').classList.toggle('visible', canBuyAny);
+      }
+
+      updateStatsUI() {
+        document.getElementById('statShows').textContent = this.stats.shows;
+        document.getElementById('statBest').textContent = `${this.stats.bestScore} / 30`;
+      }
+
+      getCurrentTheme() {
+        return THEMES[this.currentThemeIndex];
+      }
+
+      nextTheme() {
+        this.currentThemeIndex = (this.currentThemeIndex + 1 + Math.floor(Math.random() * 2)) % THEMES.length;
+        this.applyTheme();
+        if (this.timerMode === 'timed') {
+          this.startTimer();
+        }
+      }
+
+      applyTheme() {
+        const theme = this.getCurrentTheme();
+        document.getElementById('themeName').textContent = theme.name;
+        document.getElementById('themeIconBox').innerHTML = `<i class="bi ${theme.icon}"></i>`;
+        document.getElementById('stagePanel').style.background = theme.bg;
+      }
+
+      randomizeLook() {
+        const pickUnlocked = (cat) => {
+          const list = CATALOG[cat].filter((item) => this.isUnlocked(cat, item));
+          return list[Math.floor(Math.random() * list.length)].id;
+        };
+        this.look.hair = HAIRS[Math.floor(Math.random() * HAIRS.length)].id;
+        this.look.expression = EXPRESSIONS[Math.floor(Math.random() * EXPRESSIONS.length)].id;
+        this.look.top = pickUnlocked('top');
+        this.look.bottom = pickUnlocked('bottom');
+        this.look.shoes = pickUnlocked('shoes');
+        this.look.hat = pickUnlocked('hat');
+        this.look.accessory = pickUnlocked('accessory');
+        this.look.topColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        this.look.bottomColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        this.look.shoesColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        this.look.hatColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        this.look.accessoryColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        this.renderCharacter(true);
+        this.renderCategoryItems();
+        this.renderColorBar();
+      }
+
+      /* ------------------------------------------------------------------------
+         Renderização da Barra de Cores
+         ------------------------------------------------------------------------ */
+      renderColorBar() {
+        const bar = document.getElementById('colorBar');
+        const colorKeyMap = {
+          visual: { key: 'hairColor', label: 'Cor do Cabelo:' },
+          top: { key: 'topColor', label: 'Cor de Cima:' },
+          bottom: { key: 'bottomColor', label: 'Cor de Baixo:' },
+          shoes: { key: 'shoesColor', label: 'Cor do Tênis:' },
+          hat: { key: 'hatColor', label: 'Cor da Cabeça:' },
+          accessory: { key: 'accessoryColor', label: 'Cor do Extra:' }
+        };
+
+        const info = colorKeyMap[this.activeCat];
+        if (!info) {
+          bar.style.display = 'none';
+          return;
+        }
+        bar.style.display = 'flex';
+        bar.innerHTML = `<span class="color-bar-label"><i class="bi bi-palette"></i><span>${info.label}</span></span>`;
+
+        const colors = this.activeCat === 'visual'
+          ? ['#231709', '#4a2c15', '#8d5524', '#d9a441', '#c0392b', '#1e293b', '#ec4899', '#3b82f6', '#8b5cf6', '#22c55e', '#f8fafc']
+          : PALETTE;
+
+        colors.forEach((hex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'color-swatch' + (this.look[info.key] === hex ? ' active' : '');
+          btn.style.backgroundColor = hex;
+          btn.setAttribute('aria-label', `Selecionar cor ${hex}`);
+          btn.addEventListener('click', () => {
+            this.audio.paint();
+            this.look[info.key] = hex;
+            this.renderColorBar();
+            this.renderCharacter(true);
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         Renderização do Guarda-Roupa e da Lojinha
+         ------------------------------------------------------------------------ */
+      renderCategoryItems() {
+        const container = document.getElementById('itemsScroll');
+        container.innerHTML = '';
+
+        if (this.activeCat === 'visual') {
+          this.renderVisualTab(container);
+          return;
+        }
+
+        if (this.activeCat === 'shop') {
+          this.renderShopTab(container);
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'items-grid';
+        const items = CATALOG[this.activeCat] || [];
+
+        items.forEach((item) => {
+          const unlocked = this.isUnlocked(this.activeCat, item);
+          const selected = this.look[this.activeCat] === item.id;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'item-card'
+            + (selected ? ' selected' : '')
+            + (!unlocked ? ' locked' : '')
+            + (item.legendary ? ' legendary' : '');
+
+          card.innerHTML = `
+            ${item.legendary ? '<span class="item-badge legendary-tag">Lendário</span>' : ''}
+            <div class="item-icon"><i class="bi ${item.icon}"></i></div>
+            <div class="item-name">${item.name}</div>
+            ${unlocked
+              ? `<span class="item-badge owned"><i class="bi bi-check-lg"></i>${selected ? 'Usando' : 'Livre'}</span>`
+              : `<span class="item-badge price"><i class="bi bi-coin"></i>${item.price}</span>`
+            }
+          `;
+
+          card.addEventListener('click', () => {
+            if (unlocked) {
+              this.audio.pop();
+              this.look[this.activeCat] = item.id;
+              this.renderCharacter(true);
+              this.renderCategoryItems();
+            } else {
+              this.tryBuyItem(this.activeCat, item);
+            }
+          });
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+      }
+
+      renderVisualTab(container) {
+        // 1. Menino ou Menina
+        const s1 = document.createElement('div');
+        s1.className = 'visual-section';
+        s1.innerHTML = `
+          <div class="visual-section-title"><i class="bi bi-people-fill"></i> Personagem</div>
+          <div class="gender-row">
+            <button type="button" class="pill-choice ${this.look.gender === 'boy' ? 'active' : ''}" data-gender="boy">
+              <i class="bi bi-person-standing"></i> Menino
+            </button>
+            <button type="button" class="pill-choice ${this.look.gender === 'girl' ? 'active' : ''}" data-gender="girl">
+              <i class="bi bi-person-standing-dress"></i> Menina
+            </button>
+          </div>
+        `;
+        s1.querySelectorAll('[data-gender]').forEach((b) => {
+          b.addEventListener('click', () => {
+            this.audio.pop();
+            this.look.gender = b.getAttribute('data-gender');
+            if (this.look.gender === 'girl' && this.look.hair === 'spiky') {
+              this.look.hair = 'long';
+            } else if (this.look.gender === 'boy' && this.look.hair === 'long') {
+              this.look.hair = 'spiky';
+            }
+            this.renderCharacter(true);
+            this.renderCategoryItems();
+          });
+        });
+        container.appendChild(s1);
+
+        // 2. Tom de Pele
+        const s2 = document.createElement('div');
+        s2.className = 'visual-section';
+        s2.innerHTML = `<div class="visual-section-title"><i class="bi bi-droplet-fill"></i> Tom de Pele</div><div class="skin-row"></div>`;
+        const skinRow = s2.querySelector('.skin-row');
+        SKIN_TONES.forEach((st) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'skin-swatch' + (this.look.skin === st.color ? ' active' : '');
+          btn.style.backgroundColor = st.color;
+          btn.addEventListener('click', () => {
+            this.audio.paint();
+            this.look.skin = st.color;
+            this.renderCharacter(true);
+            this.renderCategoryItems();
+          });
+          skinRow.appendChild(btn);
+        });
+        container.appendChild(s2);
+
+        // 3. Cabelo
+        const s3 = document.createElement('div');
+        s3.className = 'visual-section';
+        s3.innerHTML = `<div class="visual-section-title"><i class="bi bi-scissors"></i> Estilo de Cabelo</div><div class="items-grid"></div>`;
+        const hairGrid = s3.querySelector('.items-grid');
+        HAIRS.forEach((h) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'item-card' + (this.look.hair === h.id ? ' selected' : '');
+          card.innerHTML = `<div class="item-icon"><i class="bi ${h.icon}"></i></div><div class="item-name">${h.name}</div>`;
+          card.addEventListener('click', () => {
+            this.audio.pop();
+            this.look.hair = h.id;
+            this.renderCharacter(true);
+            this.renderCategoryItems();
+          });
+          hairGrid.appendChild(card);
+        });
+        container.appendChild(s3);
+
+        // 4. Expressão do Rosto
+        const s4 = document.createElement('div');
+        s4.className = 'visual-section';
+        s4.innerHTML = `<div class="visual-section-title"><i class="bi bi-emoji-smile-fill"></i> Carinha</div><div class="items-grid"></div>`;
+        const expGrid = s4.querySelector('.items-grid');
+        EXPRESSIONS.forEach((ex) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'item-card' + (this.look.expression === ex.id ? ' selected' : '');
+          card.innerHTML = `<div class="item-icon"><i class="bi ${ex.icon}"></i></div><div class="item-name">${ex.name}</div>`;
+          card.addEventListener('click', () => {
+            this.audio.pop();
+            this.look.expression = ex.id;
+            this.renderCharacter(true);
+            this.renderCategoryItems();
+          });
+          expGrid.appendChild(card);
+        });
+        container.appendChild(s4);
+      }
+
+      renderShopTab(container) {
+        const header = document.createElement('div');
+        header.className = 'visual-section-title';
+        header.innerHTML = `<i class="bi bi-bag-heart-fill"></i> Lojinha de Roupas &amp; Itens Lendários`;
+        container.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'items-grid';
+
+        const paidItems = [];
+        for (const cat of Object.keys(CATALOG)) {
+          for (const item of CATALOG[cat]) {
+            if (item.price > 0) {
+              paidItems.push({ cat, item });
+            }
+          }
+        }
+        // Ordena: não comprados mais baratos primeiro, depois já comprados
+        paidItems.sort((a, b) => {
+          const ua = this.isUnlocked(a.cat, a.item) ? 1 : 0;
+          const ub = this.isUnlocked(b.cat, b.item) ? 1 : 0;
+          if (ua !== ub) return ua - ub;
+          return a.item.price - b.item.price;
+        });
+
+        paidItems.forEach(({ cat, item }) => {
+          const unlocked = this.isUnlocked(cat, item);
+          const selected = this.look[cat] === item.id;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'item-card'
+            + (selected ? ' selected' : '')
+            + (!unlocked ? ' locked' : '')
+            + (item.legendary ? ' legendary' : '');
+
+          card.innerHTML = `
+            ${item.legendary ? '<span class="item-badge legendary-tag">Lendário</span>' : ''}
+            <div class="item-icon"><i class="bi ${item.icon}"></i></div>
+            <div class="item-name">${item.name}</div>
+            ${unlocked
+              ? `<span class="item-badge owned"><i class="bi bi-check-circle-fill"></i>Comprado</span>`
+              : `<span class="item-badge price"><i class="bi bi-coin"></i>${item.price} moedas</span>`
+            }
+          `;
+
+          card.addEventListener('click', () => {
+            if (unlocked) {
+              this.audio.pop();
+              this.look[cat] = item.id;
+              this.renderCharacter(true);
+              this.renderCategoryItems();
+              this.showToast(`${item.name} vestido!`);
+            } else {
+              this.tryBuyItem(cat, item);
+            }
+          });
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+      }
+
+      tryBuyItem(cat, item) {
+        if (this.coins < item.price) {
+          this.audio.error();
+          const missing = item.price - this.coins;
+          this.showToast(`Faltam ${missing} moedas! Faça mais um desfile!`);
+          return;
+        }
+        this.coins -= item.price;
+        this.unlocked.push(`${cat}:${item.id}`);
+        this.look[cat] = item.id;
+        this.saveProgress();
+        this.updateCoinsUI();
+        this.audio.buy();
+        this.confetti.burst(45);
+        this.renderCharacter(true);
+        this.renderCategoryItems();
+        this.showToast(`Você comprou: ${item.name}!`);
+      }
+
+      /* ------------------------------------------------------------------------
+         Renderização Vetorial SVG do Personagem (Menino & Menina)
+         ------------------------------------------------------------------------ */
+      buildCharacterSVG() {
+        const L = this.look;
+        const isGirl = L.gender === 'girl';
+        const topItem = CATALOG.top.find((x) => x.id === L.top) || CATALOG.top[0];
+        const isDress = Boolean(topItem.isDress);
+
+        // Acessórios de fundo (atrás do corpo)
+        let backAcc = '';
+        if (L.accessory === 'hero_cape') {
+          backAcc = `
+            <path d="M 88 142 Q 52 205 46 278 Q 130 296 214 278 Q 208 205 172 142 Z"
+                  fill="${L.accessoryColor}" stroke="#0d1117" stroke-width="3" opacity="0.95"/>
+            <path d="M 96 146 Q 130 162 164 146" fill="none" stroke="#ffce00" stroke-width="4" stroke-linecap="round"/>
+          `;
+        } else if (L.accessory === 'magic_wings') {
+          backAcc = `
+            <g fill="${L.accessoryColor}" stroke="#ffce00" stroke-width="3" opacity="0.92">
+              <path d="M 94 155 C 34 115, 18 178, 56 208 C 36 226, 62 252, 96 218 Z"/>
+              <path d="M 166 155 C 226 115, 242 178, 204 208 C 224 226, 198 252, 164 218 Z"/>
+            </g>
+          `;
+        } else if (L.accessory === 'backpack') {
+          backAcc = `
+            <rect x="66" y="148" width="128" height="72" rx="18" fill="${L.accessoryColor}" stroke="#0d1117" stroke-width="3"/>
+          `;
+        } else if (L.accessory === 'jetpack') {
+          backAcc = `
+            <g>
+              <rect x="64" y="146" width="26" height="72" rx="12" fill="#cbd5e1" stroke="#0d1117" stroke-width="3"/>
+              <rect x="170" y="146" width="26" height="72" rx="12" fill="#cbd5e1" stroke="#0d1117" stroke-width="3"/>
+              <polygon points="69,218 85,218 77,246" fill="#ffce00"/>
+              <polygon points="175,218 191,218 183,246" fill="#ffce00"/>
+            </g>
+          `;
+        }
+
+        // Cabelo de fundo (para cabelos longos)
+        let backHair = '';
+        if (L.hair === 'long') {
+          backHair = `<path d="M 76 74 C 66 120, 68 170, 82 186 L 178 186 C 192 170, 194 120, 184 74 Z" fill="${L.hairColor}" stroke="#0d1117" stroke-width="3"/>`;
+        } else if (L.hair === 'ponytail') {
+          backHair = `<path d="M 166 76 C 206 78, 212 130, 192 162 C 176 146, 174 114, 166 96 Z" fill="${L.hairColor}" stroke="#0d1117" stroke-width="3"/>`;
+        } else if (L.hair === 'buns') {
+          backHair = `
+            <circle cx="82" cy="58" r="20" fill="${L.hairColor}" stroke="#0d1117" stroke-width="3"/>
+            <circle cx="178" cy="58" r="20" fill="${L.hairColor}" stroke="#0d1117" stroke-width="3"/>
+          `;
+        }
+
+        // Cabelo da frente
+        let frontHair = '';
+        if (L.hair === 'spiky') {
+          frontHair = `<path d="M 80 86 C 78 52, 98 34, 130 34 C 162 34, 182 52, 180 86 L 166 64 L 152 74 L 136 56 L 120 74 L 104 60 L 92 74 Z" fill="${L.hairColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>`;
+        } else if (L.hair === 'bob' || L.hair === 'long' || L.hair === 'ponytail' || L.hair === 'buns') {
+          frontHair = `<path d="M 79 90 C 79 48, 102 36, 130 36 C 158 36, 181 48, 181 90 C 165 66, 148 62, 130 66 C 112 62, 95 66, 79 90 Z" fill="${L.hairColor}" stroke="#0d1117" stroke-width="3"/>`;
+        } else if (L.hair === 'curly') {
+          frontHair = `
+            <g fill="${L.hairColor}" stroke="#0d1117" stroke-width="2.5">
+              <circle cx="90" cy="68" r="16"/><circle cx="108" cy="52" r="17"/>
+              <circle cx="130" cy="46" r="18"/><circle cx="152" cy="52" r="17"/>
+              <circle cx="170" cy="68" r="16"/>
+            </g>
+          `;
+        } else if (L.hair === 'mohawk') {
+          frontHair = `<path d="M 114 64 L 122 24 L 134 42 L 146 22 L 150 64 Q 130 56 114 64 Z" fill="${L.hairColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>`;
+        }
+
+        // Expressão Facial
+        let face = '';
+        if (L.expression === 'happy') {
+          face = `
+            <circle cx="111" cy="94" r="5.2" fill="#0d1117"/>
+            <circle cx="149" cy="94" r="5.2" fill="#0d1117"/>
+            <circle cx="113" cy="92" r="1.8" fill="#ffffff"/>
+            <circle cx="151" cy="92" r="1.8" fill="#ffffff"/>
+            <path d="M 114 112 Q 130 126 146 112" fill="none" stroke="#0d1117" stroke-width="3.5" stroke-linecap="round"/>
+          `;
+        } else if (L.expression === 'wink') {
+          face = `
+            <circle cx="111" cy="94" r="5.2" fill="#0d1117"/>
+            <circle cx="113" cy="92" r="1.8" fill="#ffffff"/>
+            <path d="M 142 94 Q 149 88 156 94" fill="none" stroke="#0d1117" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 115 112 Q 130 125 146 111" fill="none" stroke="#0d1117" stroke-width="3.5" stroke-linecap="round"/>
+          `;
+        } else if (L.expression === 'star') {
+          face = `
+            <polygon points="111,86 113,92 119,92 114,96 116,102 111,98 106,102 108,96 103,92 109,92" fill="#ffce00" stroke="#0d1117" stroke-width="1.5"/>
+            <polygon points="149,86 151,92 157,92 152,96 154,102 149,98 144,102 146,96 141,92 147,92" fill="#ffce00" stroke="#0d1117" stroke-width="1.5"/>
+            <path d="M 113 111 Q 130 128 147 111 Z" fill="#dd0000" stroke="#0d1117" stroke-width="2.5"/>
+          `;
+        } else if (L.expression === 'cool') {
+          face = `
+            <circle cx="111" cy="94" r="4.8" fill="#0d1117"/>
+            <circle cx="149" cy="94" r="4.8" fill="#0d1117"/>
+            <line x1="103" y1="84" x2="119" y2="86" stroke="#0d1117" stroke-width="3" stroke-linecap="round"/>
+            <line x1="141" y1="86" x2="157" y2="84" stroke="#0d1117" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 118 114 Q 133 120 146 110" fill="none" stroke="#0d1117" stroke-width="3.5" stroke-linecap="round"/>
+          `;
+        } else {
+          face = `
+            <circle cx="111" cy="93" r="5.5" fill="#0d1117"/>
+            <circle cx="149" cy="93" r="5.5" fill="#0d1117"/>
+            <circle cx="113" cy="91" r="2" fill="#ffffff"/>
+            <circle cx="151" cy="91" r="2" fill="#ffffff"/>
+            <ellipse cx="130" cy="115" rx="7" ry="9" fill="#dd0000" stroke="#0d1117" stroke-width="2.5"/>
+          `;
+        }
+
+        // Bochechas fofas
+        const cheeks = `
+          <ellipse cx="97" cy="105" rx="7" ry="4" fill="#f778ba" opacity="0.38"/>
+          <ellipse cx="163" cy="105" rx="7" ry="4" fill="#f778ba" opacity="0.38"/>
+        `;
+
+        // Parte de Baixo (se não for vestido)
+        let bottomSvg = '';
+        if (!isDress) {
+          if (L.bottom === 'beach_shorts' || L.bottom === 'sport_shorts') {
+            bottomSvg = `
+              <path d="M 94 218 L 166 218 L 172 258 L 136 258 L 130 242 L 124 258 L 88 258 Z"
+                    fill="${L.bottomColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>
+              ${L.bottom === 'sport_shorts' ? '<line x1="94" y1="224" x2="90" y2="255" stroke="#ffffff" stroke-width="3"/><line x1="166" y1="224" x2="170" y2="255" stroke="#ffffff" stroke-width="3"/>' : ''}
+            `;
+          } else if (L.bottom === 'skirt') {
+            bottomSvg = `
+              <path d="M 94 216 L 166 216 L 182 268 Q 130 278 78 268 Z"
+                    fill="${L.bottomColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>
+            `;
+          } else {
+            // Calça longa (jeans, social, neve, ninja, galáxia)
+            bottomSvg = `
+              <path d="M 94 218 L 166 218 L 164 298 L 136 298 L 130 248 L 124 298 L 96 298 Z"
+                    fill="${L.bottomColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>
+              ${L.bottom === 'galaxy_pants' ? '<circle cx="110" cy="252" r="3" fill="#ffce00"/><circle cx="150" cy="268" r="3" fill="#ffce00"/><circle cx="114" cy="280" r="2.5" fill="#58a6ff"/>' : ''}
+            `;
+          }
+        }
+
+        // Parte de Cima (ou Vestido)
+        let topSvg = '';
+        if (isDress) {
+          topSvg = `
+            <path d="M 96 144 L 164 144 L 188 268 Q 130 282 72 268 Z"
+                  fill="${L.topColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M 94 214 Q 130 222 166 214" fill="none" stroke="#ffce00" stroke-width="5"/>
+            ${L.top === 'royal_robe' ? '<polygon points="130,162 134,172 144,172 136,178 139,188 130,182 121,188 124,178 116,172 126,172" fill="#ffce00"/>' : ''}
+          `;
+        } else {
+          const isTank = L.top === 'beach_tank';
+          const sleeves = isTank ? '' : `
+            <path d="M 94 146 L 66 176 L 80 188 L 98 168 Z" fill="${L.topColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M 166 146 L 194 176 L 180 188 L 162 168 Z" fill="${L.topColor}" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>
+          `;
+          let detail = '';
+          if (L.top === 'sport_jersey') {
+            detail = `<text x="130" y="192" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-weight="700" font-size="24">10</text>`;
+          } else if (L.top === 'hero_suit') {
+            detail = `<polygon points="130,158 142,174 130,192 118,174" fill="#ffce00" stroke="#0d1117" stroke-width="2"/>`;
+          } else if (L.top === 'space_suit') {
+            detail = `<rect x="114" y="162" width="32" height="22" rx="5" fill="#e2e8f0" stroke="#0d1117" stroke-width="2"/><circle cx="123" cy="173" r="3" fill="#dd0000"/><circle cx="137" cy="173" r="3" fill="#3fb950"/>`;
+          } else if (L.top === 'pirate_coat') {
+            detail = `<line x1="130" y1="146" x2="130" y2="218" stroke="#ffce00" stroke-width="4"/><circle cx="120" cy="168" r="3" fill="#ffce00"/><circle cx="140" cy="168" r="3" fill="#ffce00"/>`;
+          } else if (L.top === 'ninja_top') {
+            detail = `<path d="M 102 146 L 158 214 M 158 146 L 102 214" stroke="#dd0000" stroke-width="5" opacity="0.85"/>`;
+          } else if (L.top === 'star_jacket') {
+            detail = `<polygon points="130,158 134,168 145,168 136,174 139,185 130,178 121,185 124,174 115,168 126,168" fill="#ffce00"/>`;
+          } else if (L.top === 'winter_coat') {
+            detail = `<line x1="130" y1="146" x2="130" y2="220" stroke="#ffffff" stroke-width="3" stroke-dasharray="5 5"/>`;
+          }
+          topSvg = `
+            ${sleeves}
+            <rect x="92" y="144" width="76" height="78" rx="14" fill="${L.topColor}" stroke="#0d1117" stroke-width="3"/>
+            ${detail}
+          `;
+        }
+
+        // Calçados
+        let shoesSvg = '';
+        if (L.shoes === 'flipflops') {
+          shoesSvg = `
+            <rect x="93" y="302" width="32" height="12" rx="6" fill="${L.shoesColor}" stroke="#0d1117" stroke-width="2.5"/>
+            <rect x="135" y="302" width="32" height="12" rx="6" fill="${L.shoesColor}" stroke="#0d1117" stroke-width="2.5"/>
+          `;
+        } else if (L.shoes === 'winter_boots' || L.shoes === 'hero_boots') {
+          shoesSvg = `
+            <path d="M 94 280 L 124 280 L 124 312 L 88 312 Q 86 298 94 296 Z" fill="${L.shoesColor}" stroke="#0d1117" stroke-width="3"/>
+            <path d="M 136 280 L 166 280 L 166 296 Q 174 298 172 312 L 136 312 Z" fill="${L.shoesColor}" stroke="#0d1117" stroke-width="3"/>
+            ${L.shoes === 'winter_boots' ? '<rect x="93" y="276" width="32" height="8" rx="4" fill="#ffffff"/><rect x="135" y="276" width="32" height="8" rx="4" fill="#ffffff"/>' : ''}
+          `;
+        } else {
+          const neonGlow = L.shoes === 'neon_shoes' ? 'stroke="#ffce00" stroke-width="3.5"' : 'stroke="#0d1117" stroke-width="3"';
+          shoesSvg = `
+            <rect x="88" y="294" width="38" height="20" rx="9" fill="${L.shoesColor}" ${neonGlow}/>
+            <rect x="134" y="294" width="38" height="20" rx="9" fill="${L.shoesColor}" ${neonGlow}/>
+            <line x1="92" y1="309" x2="122" y2="309" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="138" y1="309" x2="168" y2="309" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          `;
+        }
+
+        // Chapéus
+        let hatSvg = '';
+        if (L.hat === 'cap') {
+          hatSvg = `
+            <path d="M 80 68 C 82 36, 178 36, 180 68 Z" fill="${L.hatColor}" stroke="#0d1117" stroke-width="3"/>
+            <path d="M 76 68 L 194 68 Q 198 76 182 77 L 80 74 Z" fill="${L.hatColor}" stroke="#0d1117" stroke-width="3"/>
+          `;
+        } else if (L.hat === 'sunhat') {
+          hatSvg = `
+            <ellipse cx="130" cy="64" rx="74" ry="14" fill="${L.hatColor}" stroke="#0d1117" stroke-width="3"/>
+            <path d="M 92 62 C 94 34, 166 34, 168 62 Z" fill="${L.hatColor}" stroke="#0d1117" stroke-width="3"/>
+          `;
+        } else if (L.hat === 'beanie') {
+          hatSvg = `
+            <circle cx="130" cy="30" r="11" fill="#ffffff" stroke="#0d1117" stroke-width="2.5"/>
+            <path d="M 80 72 C 80 34, 180 34, 180 72 Z" fill="${L.hatColor}" stroke="#0d1117" stroke-width="3"/>
+            <rect x="78" y="62" width="104" height="14" rx="7" fill="${L.hatColor}" stroke="#0d1117" stroke-width="3"/>
+          `;
+        } else if (L.hat === 'tiara') {
+          hatSvg = `
+            <path d="M 96 62 L 108 42 L 122 54 L 130 34 L 138 54 L 152 42 L 164 62 Z" fill="${L.hatColor}" stroke="#0d1117" stroke-width="2.5"/>
+            <circle cx="130" cy="48" r="4" fill="#ffffff"/>
+          `;
+        } else if (L.hat === 'pirate_hat') {
+          hatSvg = `
+            <path d="M 64 70 Q 130 14 196 70 Q 130 58 64 70 Z" fill="#1e293b" stroke="#ffce00" stroke-width="3"/>
+            <circle cx="130" cy="48" r="7" fill="#ffffff"/>
+          `;
+        } else if (L.hat === 'ninja_band') {
+          hatSvg = `
+            <rect x="78" y="62" width="104" height="14" rx="5" fill="${L.hatColor}" stroke="#0d1117" stroke-width="2.5"/>
+            <rect x="114" y="64" width="32" height="10" rx="3" fill="#cbd5e1" stroke="#0d1117" stroke-width="2"/>
+          `;
+        } else if (L.hat === 'space_helmet') {
+          hatSvg = `
+            <circle cx="130" cy="92" r="64" fill="rgba(56, 189, 248, 0.22)" stroke="#e2e8f0" stroke-width="5"/>
+            <path d="M 88 68 Q 106 46 138 48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          `;
+        } else if (L.hat === 'gold_crown') {
+          hatSvg = `
+            <path d="M 92 64 L 96 28 L 116 48 L 130 20 L 144 48 L 164 28 L 168 64 Z" fill="#ffce00" stroke="#0d1117" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="130" cy="46" r="5" fill="#dd0000"/>
+            <circle cx="108" cy="52" r="3.5" fill="#58a6ff"/>
+            <circle cx="152" cy="52" r="3.5" fill="#58a6ff"/>
+          `;
+        }
+
+        // Acessórios da frente
+        let frontAcc = '';
+        if (L.accessory === 'sunglasses') {
+          frontAcc = `
+            <g>
+              <rect x="93" y="84" width="32" height="19" rx="6" fill="#0d1117" stroke="${L.accessoryColor}" stroke-width="3"/>
+              <rect x="135" y="84" width="32" height="19" rx="6" fill="#0d1117" stroke="${L.accessoryColor}" stroke-width="3"/>
+              <line x1="125" y1="92" x2="135" y2="92" stroke="${L.accessoryColor}" stroke-width="3"/>
+            </g>
+          `;
+        } else if (L.accessory === 'neon_glasses') {
+          frontAcc = `
+            <g>
+              <polygon points="109,78 114,88 125,88 116,95 119,105 109,99 99,105 102,95 93,88 104,88" fill="${L.accessoryColor}" stroke="#ffce00" stroke-width="2.5"/>
+              <polygon points="151,78 156,88 167,88 158,95 161,105 151,99 141,105 144,95 135,88 146,88" fill="${L.accessoryColor}" stroke="#ffce00" stroke-width="2.5"/>
+              <line x1="124" y1="92" x2="136" y2="92" stroke="#ffce00" stroke-width="3"/>
+            </g>
+          `;
+        } else if (L.accessory === 'pirate_patch') {
+          frontAcc = `
+            <line x1="86" y1="74" x2="174" y2="104" stroke="#0d1117" stroke-width="3"/>
+            <ellipse cx="149" cy="94" rx="12" ry="10" fill="#0d1117"/>
+          `;
+        } else if (L.accessory === 'scarf') {
+          frontAcc = `
+            <rect x="96" y="136" width="68" height="18" rx="9" fill="${L.accessoryColor}" stroke="#0d1117" stroke-width="2.5"/>
+            <rect x="140" y="148" width="18" height="36" rx="6" fill="${L.accessoryColor}" stroke="#0d1117" stroke-width="2.5"/>
+          `;
+        } else if (L.accessory === 'medal') {
+          frontAcc = `
+            <path d="M 114 144 L 130 176 L 146 144" fill="none" stroke="#dd0000" stroke-width="5"/>
+            <circle cx="130" cy="184" r="11" fill="#ffce00" stroke="#0d1117" stroke-width="2.5"/>
+          `;
+        }
+
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 340">
+            <!-- Sombra no chão -->
+            <ellipse cx="130" cy="316" rx="56" ry="11" fill="rgba(0,0,0,0.35)"/>
+            ${backAcc}
+            ${backHair}
+
+            <!-- Braços -->
+            <path d="M 90 156 L 64 206" stroke="${L.skin}" stroke-width="18" stroke-linecap="round"/>
+            <path d="M 170 156 L 196 206" stroke="${L.skin}" stroke-width="18" stroke-linecap="round"/>
+
+            <!-- Pernas -->
+            <rect x="99" y="220" width="22" height="82" rx="10" fill="${L.skin}" stroke="#0d1117" stroke-width="2.5"/>
+            <rect x="139" y="220" width="22" height="82" rx="10" fill="${L.skin}" stroke="#0d1117" stroke-width="2.5"/>
+
+            <!-- Pescoço -->
+            <rect x="119" y="128" width="22" height="22" rx="8" fill="${L.skin}" stroke="#0d1117" stroke-width="2.5"/>
+
+            <!-- Roupas -->
+            ${bottomSvg}
+            ${topSvg}
+            ${shoesSvg}
+
+            <!-- Orelhas -->
+            <circle cx="79" cy="96" r="10" fill="${L.skin}" stroke="#0d1117" stroke-width="2.5"/>
+            <circle cx="181" cy="96" r="10" fill="${L.skin}" stroke="#0d1117" stroke-width="2.5"/>
+
+            <!-- Cabeça -->
+            <ellipse cx="130" cy="92" rx="51" ry="50" fill="${L.skin}" stroke="#0d1117" stroke-width="3"/>
+            ${isGirl ? '<path d="M 103 87 L 99 84 M 157 87 L 161 84" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round"/>' : ''}
+            ${cheeks}
+            ${face}
+            ${frontHair}
+            ${frontAcc}
+            ${hatSvg}
+          </svg>
+        `;
+      }
+
+      renderCharacter(animate = false) {
+        const wrap = document.getElementById('characterWrap');
+        wrap.innerHTML = this.buildCharacterSVG();
+        if (animate) {
+          wrap.classList.remove('pop');
+          void wrap.offsetWidth;
+          wrap.classList.add('pop');
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         Passarela & Avaliação dos 3 Juízes + Conversão em Moedas
+         ------------------------------------------------------------------------ */
+      evaluateLook() {
+        const theme = this.getCurrentTheme();
+        const topItem = CATALOG.top.find((x) => x.id === this.look.top);
+        const bottomItem = CATALOG.bottom.find((x) => x.id === this.look.bottom);
+        const shoesItem = CATALOG.shoes.find((x) => x.id === this.look.shoes);
+        const hatItem = CATALOG.hat.find((x) => x.id === this.look.hat);
+        const accItem = CATALOG.accessory.find((x) => x.id === this.look.accessory);
+
+        // 1. Juíza Bela (Cores & Combinação): 7 a 10
+        const distinctColors = new Set([this.look.topColor, this.look.bottomColor, this.look.shoesColor]).size;
+        const scoreBela = Math.min(10, 7 + distinctColors);
+        const commentBela = scoreBela >= 10
+          ? 'Cores perfeitas! Você tem olho de artista!'
+          : scoreBela === 9
+            ? 'Adorei essa combinação de cores!'
+            : 'Ficou legal! Misturar mais cores deixa ainda mais bonito!';
+
+        // 2. Juiz Léo (Tema do Desfile): 6 a 10
+        let themeMatches = 0;
+        [topItem, bottomItem, shoesItem, hatItem, accItem].forEach((it) => {
+          if (it && it.tags && it.tags.includes(theme.id)) themeMatches++;
+        });
+        const scoreLeo = Math.min(10, 6 + themeMatches * 1 + (themeMatches >= 2 ? 1 : 0));
+        const commentLeo = scoreLeo >= 9
+          ? `Acertou em cheio no tema ${theme.name}!`
+          : scoreLeo >= 8
+            ? `Combinou super bem com ${theme.name}!`
+            : `Ficou criativo! Na Lojinha tem roupas incríveis para ${theme.name}!`;
+
+        // 3. Juiz Pipoca (Acessórios, Chapéu & Itens Lendários): 7 a 10
+        let extras = 0;
+        if (this.look.hat !== 'none') extras++;
+        if (this.look.accessory !== 'none') extras++;
+        const hasLegendary = [topItem, bottomItem, shoesItem, hatItem, accItem].some((it) => it && it.legendary);
+        if (hasLegendary) extras += 2;
+        const scorePipoca = Math.min(10, 7 + extras);
+        const commentPipoca = hasLegendary
+          ? 'UAU! Um item LENDÁRIO na passarela! Nota máxima!'
+          : scorePipoca >= 9
+            ? 'Amei os acessórios! Brilhou demais!'
+            : 'Que legal! Colocar chapéu ou extra dá mais pontos!';
+
+        const total = scoreBela + scoreLeo + scorePipoca;
+        const earnedCoins = total + (total >= 27 ? 10 : 0);
+
+        return {
+          scores: [scoreBela, scoreLeo, scorePipoca],
+          comments: [commentBela, commentLeo, commentPipoca],
+          total,
+          earnedCoins
+        };
+      }
+
+      startRunwayShow() {
+        this.runwayActive = true;
+        this.stopTimer();
+
+        const overlay = document.getElementById('runwayOverlay');
+        const theme = this.getCurrentTheme();
+        document.getElementById('runwayThemeLabel').textContent = `Tema: ${theme.name}`;
+        document.getElementById('runwayTitle').textContent = 'Entrando na Passarela!';
+        document.getElementById('runwayCharWrap').innerHTML = this.buildCharacterSVG();
+
+        const rewardBox = document.getElementById('rewardBox');
+        rewardBox.classList.remove('visible');
+
+        for (let i = 0; i < 3; i++) {
+          const sign = document.getElementById(`judgeSign${i}`);
+          sign.classList.remove('revealed');
+          sign.textContent = '--';
+          document.getElementById(`judgeComment${i}`).textContent = 'Avaliando o seu visual...';
+        }
+
+        overlay.classList.add('open');
+        this.triggerFlash();
+
+        const result = this.evaluateLook();
+
+        // Revela cada juiz com suspense divertido!
+        [0, 1, 2].forEach((idx) => {
+          setTimeout(() => {
+            this.audio.judgeReveal(idx);
+            const sign = document.getElementById(`judgeSign${idx}`);
+            const card = document.querySelector(`.judge-card[data-judge="${idx}"]`);
+            sign.textContent = String(result.scores[idx]);
+            sign.classList.add('revealed');
+            card.classList.remove('cheer');
+            void card.offsetWidth;
+            card.classList.add('cheer');
+            document.getElementById(`judgeComment${idx}`).textContent = result.comments[idx];
+            if (idx === 1) this.triggerFlash();
+          }, 700 + idx * 750);
+        });
+
+        // Mostra moedas ganhas e confetes!
+        setTimeout(() => {
+          this.coins += result.earnedCoins;
+          this.stats.shows += 1;
+          if (result.total > this.stats.bestScore) {
+            this.stats.bestScore = result.total;
+          }
+          this.saveProgress();
+          this.updateCoinsUI();
+          this.updateStatsUI();
+
+          document.getElementById('runwayTitle').textContent =
+            result.total >= 27 ? 'Desfile Espetacular!' : 'Parabéns pelo Desfile!';
+          document.getElementById('totalScoreDisplay').textContent = `${result.total} / 30`;
+          document.getElementById('earnedCoinsDisplay').textContent = `+${result.earnedCoins}`;
+          document.getElementById('rewardTip').textContent =
+            'Suas notas viraram moedas! Toque nos juízes para interagir ou visite a Lojinha!';
+
+          rewardBox.classList.add('visible');
+          this.audio.fanfare();
+          setTimeout(() => this.audio.coin(), 350);
+          this.confetti.burst(95);
+        }, 3050);
+      }
+
+      triggerFlash() {
+        this.audio.flash();
+        const flash = document.getElementById('cameraFlash');
+        flash.classList.remove('flash');
+        void flash.offsetWidth;
+        flash.classList.add('flash');
+      }
+
+      closeRunwayShow() {
+        this.runwayActive = false;
+        document.getElementById('runwayOverlay').classList.remove('open');
+      }
+
+      /* ------------------------------------------------------------------------
+         Salvar Foto do Look (PNG)
+         ------------------------------------------------------------------------ */
+      saveLookPhoto() {
+        const svgStr = this.buildCharacterSVG();
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 520;
+          canvas.height = 680;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0d1117';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 20, 520, 640);
+          ctx.fillStyle = '#ffce00';
+          ctx.font = 'bold 24px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`Desfile do Estilo — ${this.getCurrentTheme().name}`, 260, 42);
+          URL.revokeObjectURL(url);
+
+          const link = document.createElement('a');
+          link.download = `desfile-do-estilo-${this.getCurrentTheme().id}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          this.showToast('Foto salva no seu aparelho!');
+        };
+        img.src = url;
+      }
+
+      showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+    }
+
+    // Inicializa o jogo
+    window.addEventListener('DOMContentLoaded', () => {
+      window.desfileGame = new DesfileDoEstiloGame();
+    });
+  </script>
+</body>
+</html>
